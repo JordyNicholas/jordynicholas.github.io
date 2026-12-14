@@ -2,9 +2,15 @@
 
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
 import { fontVars } from "@/theme/fontTokens";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0 },
+};
 
 export function HeroSection() {
   const t = useTranslations("Hero");
@@ -31,8 +37,18 @@ export function HeroSection() {
                linear-gradient(165deg, ${theme.palette.background.paper} 0%, ${theme.palette.background.default} 70%)`,
       })}
     >
-      <Stack spacing={{ xs: 3, md: 4 }} sx={{ maxWidth: 920 }}>
-        <Box>
+      <Stack
+        component={motion.div}
+        spacing={{ xs: 3, md: 4 }}
+        sx={{ maxWidth: 920 }}
+        initial="hidden"
+        animate="show"
+        variants={{
+          hidden: {},
+          show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+        }}
+      >
+        <Box component={motion.div} variants={fadeUp}>
           <Typography
             component="h1"
             sx={{
@@ -67,7 +83,14 @@ export function HeroSection() {
           </Typography>
         </Box>
 
-        <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
+        <Stack
+          component={motion.div}
+          variants={fadeUp}
+          direction="row"
+          useFlexGap
+          spacing={1}
+          sx={{ flexWrap: "wrap" }}
+        >
           {stackChips.map((chip) => (
             <Chip
               key={chip}
@@ -80,6 +103,8 @@ export function HeroSection() {
         </Stack>
 
         <Stack
+          component={motion.div}
+          variants={fadeUp}
           direction={{ xs: "column", sm: "row" }}
           spacing={1.5}
           useFlexGap

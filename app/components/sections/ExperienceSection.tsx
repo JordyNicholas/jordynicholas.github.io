@@ -38,6 +38,18 @@ export async function ExperienceSection() {
               sx={{
                 p: { xs: 2.5, md: 3 },
                 bgcolor: "background.paper",
+                transition: "transform 180ms ease, box-shadow 180ms ease",
+                "@media (prefers-reduced-motion: reduce)": {
+                  transition: "none",
+                },
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: 3,
+                  "@media (prefers-reduced-motion: reduce)": {
+                    transform: "none",
+                    boxShadow: 1,
+                  },
+                },
               }}
             >
               <Stack spacing={1.5}>
