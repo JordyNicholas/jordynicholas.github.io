@@ -18,7 +18,10 @@
     "language": "Idioma",
     "skipToContent": "Ir para o conteúdo",
     "themeToLight": "Mudar para modo claro",
-    "themeToDark": "Mudar para modo escuro"
+    "themeToDark": "Mudar para modo escuro",
+    "more": "Mais",
+    "menu": "Menu",
+    "primaryNav": "Principal"
   },
   "Shell": {
     "placeholder": "Placeholder — conteúdo em breve."

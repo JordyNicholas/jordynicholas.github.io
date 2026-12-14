@@ -14,11 +14,16 @@ export function CvDownloadButton() {
     <Button
       href={href}
       download
-      color="inherit"
+      variant="contained"
       size="small"
       startIcon={<DownloadOutlinedIcon />}
       aria-label={t("cv")}
-      sx={{ minHeight: 44, textTransform: "none" }}
+      sx={{
+        minHeight: 40,
+        textTransform: "none",
+        fontWeight: 700,
+        display: { xs: "none", sm: "inline-flex" },
+      }}
     >
       {t("cv")}
     </Button>

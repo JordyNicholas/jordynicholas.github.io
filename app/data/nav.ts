@@ -9,3 +9,17 @@ export const navItems = [
 ] as const;
 
 export type NavItemId = (typeof navItems)[number]["id"];
+
+/** Always visible in the desktop app bar. */
+export const primaryNavItems = navItems.filter((item) =>
+  item.id === "about" || item.id === "projects" || item.id === "contact",
+);
+
+/** Desktop “More” menu + still listed in the mobile drawer. */
+export const moreNavItems = navItems.filter(
+  (item) =>
+    item.id === "experience" ||
+    item.id === "education" ||
+    item.id === "skills" ||
+    item.id === "personal",
+);
