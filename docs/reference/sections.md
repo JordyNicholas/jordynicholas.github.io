@@ -14,7 +14,8 @@ How home-page sections are composed and what each owns.
 | About | `AboutSection` | `about` | Spoken-monologue paragraphs; comfortable measure (`~40em`). |
 | Experience | `ExperienceSection` | `experience` | Six outlined cards; Description → Bullets from `experience.ts` + messages. |
 | Education | `EducationSection` | `education` | Four entries (PUC, UNISAL, Bayswater, ETEC) with optional focus/highlights. |
-| Skills–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
+| Skills | `SkillsSection` | `skills` | Five groups with subgroup chip walls from `skills.ts` (v3 inventory). |
+| Projects–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
 
 ## Related
 
