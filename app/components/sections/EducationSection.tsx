@@ -1,16 +1,7 @@
-import {
-  Box,
-  List,
-  ListItem,
-  ListItemText,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, List, ListItem, ListItemText, Stack, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { educationEntries } from "@/app/data/education";
 import { SectionFrame } from "./SectionFrame";
-import { sectionCardSx } from "./sectionCardSx";
 
 type EducationItemMessages = {
   school: string;
@@ -27,45 +18,62 @@ export async function EducationSection() {
 
   return (
     <SectionFrame id="education" title={t("title")}>
-      <Stack spacing={2.5}>
+      <Stack
+        spacing={0}
+        divider={<Box sx={{ borderTop: "1px solid", borderColor: "divider" }} />}
+      >
         {educationEntries.map((entry) => {
           const itemPath = entry.messageKey.replace(/^Education\./, "");
           const item = t.raw(itemPath) as EducationItemMessages;
           const detailBullets = item.focus ?? item.highlights ?? [];
 
           return (
-            <Paper key={entry.id} component="article" elevation={0} sx={sectionCardSx}>
+            <Box
+              key={entry.id}
+              component="article"
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", md: "11rem 1fr" },
+                gap: { xs: 1.5, md: 4 },
+                py: { xs: 3.5, md: 4 },
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ fontWeight: 600 }}
+                >
+                  {item.period}
+                </Typography>
+                {item.grade ? (
+                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                    {item.grade}
+                  </Typography>
+                ) : null}
+              </Box>
               <Stack spacing={1.5}>
                 <Box>
-                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
+                  <Typography
+                    component="h3"
+                    sx={{ fontWeight: 700, fontSize: "1.2rem", letterSpacing: "-0.02em" }}
+                  >
                     {item.school}
                   </Typography>
-                  <Typography variant="subtitle1" color="primary" sx={{ fontWeight: 600 }}>
+                  <Typography color="primary" sx={{ fontWeight: 600, mt: 0.25 }}>
                     {item.degree}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {item.period}
-                    {item.grade ? ` · ${item.grade}` : null}
-                  </Typography>
                 </Box>
-                <Typography
-                  variant="body1"
-                  color="text.secondary"
-                  sx={{ lineHeight: 1.65 }}
-                >
+                <Typography color="text.secondary" sx={{ lineHeight: 1.65, maxWidth: "42em" }}>
                   {item.description}
                 </Typography>
                 {detailBullets.length > 0 ? (
-                  <List
-                    dense
-                    disablePadding
-                    sx={{ listStyleType: "disc", pl: 2.5 }}
-                  >
+                  <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
                     {detailBullets.map((bullet) => (
                       <ListItem
                         key={bullet.slice(0, 64)}
                         disableGutters
-                        sx={{ display: "list-item", py: 0.5, pl: 0 }}
+                        sx={{ display: "list-item", py: 0.4, pl: 0 }}
                       >
                         <ListItemText
                           primary={bullet}
@@ -73,7 +81,7 @@ export async function EducationSection() {
                             primary: {
                               variant: "body2",
                               color: "text.secondary",
-                              sx: { lineHeight: 1.6 },
+                              sx: { lineHeight: 1.55 },
                             },
                           }}
                         />
@@ -82,7 +90,7 @@ export async function EducationSection() {
                   </List>
                 ) : null}
               </Stack>
-            </Paper>
+            </Box>
           );
         })}
       </Stack>
