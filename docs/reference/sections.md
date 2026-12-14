@@ -1,0 +1,20 @@
+# Landing sections
+
+How home-page sections are composed and what each owns.
+
+## Lead
+
+`app/[locale]/page.tsx` composes section components inside `PageContainer`. Each real section owns its `id` (nav hash target) and pulls copy from `messages/` + `app/data/` as needed.
+
+## Sections
+
+| Section | Component | `id` | Notes |
+| --- | --- | --- | --- |
+| Hero | `HeroSection` | `hero` | Name dominant; CTAs → `#projects`, CV download, `#contact`. Not in app-bar nav. |
+| About–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
+
+## Related
+
+- [Content boundaries](../explanation/content-boundaries.md)
+- [i18n](i18n.md)
+- [Project structure](project-structure.md)

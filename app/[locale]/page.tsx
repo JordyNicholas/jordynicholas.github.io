@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/app/components/layout/AppShell";
 import PageContainer from "@/app/components/layout/PageContainer";
+import { HeroSection } from "@/app/components/sections/HeroSection";
 import { SectionPlaceholder } from "@/app/components/sections/SectionPlaceholder";
 import { navItems } from "@/app/data/nav";
 
@@ -19,6 +20,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <AppShell />
       <PageContainer>
+        <HeroSection />
         {navItems.map((item) => (
           <SectionPlaceholder
             key={item.id}
