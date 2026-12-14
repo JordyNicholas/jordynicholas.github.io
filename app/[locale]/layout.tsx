@@ -14,7 +14,8 @@ type Props = {
 };
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jordynicholas.github.io";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://jordynicholas-github-io.vercel.app";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

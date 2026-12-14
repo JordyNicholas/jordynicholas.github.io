@@ -13,7 +13,7 @@ Locale-aware document and Open Graph tags for the portfolio landing.
 | `title` / `description` | `Meta.title`, `Meta.description` |
 | Open Graph | `Meta.ogTitle`, `Meta.ogDescription`, `Meta.siteName` |
 | `alternates.languages` | `/en`, `/pt`, `x-default` → `/en` |
-| Absolute URLs | `metadataBase` from `NEXT_PUBLIC_SITE_URL` (fallback `https://jordynicholas.github.io`) |
+| Absolute URLs | `metadataBase` from `NEXT_PUBLIC_SITE_URL` (production: `https://jordynicholas-github-io.vercel.app`; local fallback `https://jordynicholas.github.io`) |
 
 Portrait OG images are optional for v1; text brand metadata is enough until a photo is supplied.
 
