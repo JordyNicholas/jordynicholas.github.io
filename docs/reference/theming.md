@@ -4,7 +4,9 @@ How dark/light MUI themes and fonts are wired in this portfolio.
 
 ## Lead
 
-Brand colors, status colors, and typography live under `theme/`. The app defaults to the dark theme.
+Brand colors, status colors, surfaces, and typography live under `theme/`. The app defaults to the dark theme.
+
+Locked surfaces (v1.1 polish): dark background `#0F1419` / paper `#1A222C`; light background `#F7F9FC` / paper `#FFFFFF`. Primary remains `#1E90FF` (dark) / `#3D8FD9` (light).
 
 ## Layout
 
