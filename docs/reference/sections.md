@@ -16,7 +16,8 @@ How home-page sections are composed and what each owns.
 | Education | `EducationSection` | `education` | Four entries (PUC, UNISAL, Bayswater, ETEC) with optional focus/highlights. |
 | Skills | `SkillsSection` | `skills` | Five groups with subgroup chip walls from `skills.ts` (v3 inventory). |
 | Projects | `ProjectsSection` | `projects` | Name + status pill → Description → Bullets → Stack → GitHub; Monokit family. |
-| Personal–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
+| Personal | `PersonalSection` | `personal` | Hobbies paragraph + Retrogaming / Fighting games / Anime labels. |
+| Contact | placeholder until C3.8 | `contact` | Professional links only. |
 
 ## Related
 
