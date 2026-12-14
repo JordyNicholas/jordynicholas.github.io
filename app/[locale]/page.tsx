@@ -2,11 +2,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/app/components/layout/AppShell";
 import PageContainer from "@/app/components/layout/PageContainer";
 import { AboutSection } from "@/app/components/sections/AboutSection";
+import { ExperienceSection } from "@/app/components/sections/ExperienceSection";
 import { HeroSection } from "@/app/components/sections/HeroSection";
 import { SectionPlaceholder } from "@/app/components/sections/SectionPlaceholder";
 import { navItems } from "@/app/data/nav";
 
-const remainingNavItems = navItems.filter((item) => item.id !== "about");
+const remainingNavItems = navItems.filter(
+  (item) => item.id !== "about" && item.id !== "experience",
+);
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -25,6 +28,7 @@ export default async function HomePage({ params }: Props) {
       <PageContainer>
         <HeroSection />
         <AboutSection />
+        <ExperienceSection />
         {remainingNavItems.map((item) => (
           <SectionPlaceholder
             key={item.id}
