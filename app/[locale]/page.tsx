@@ -5,6 +5,7 @@ import { AboutSection } from "@/app/components/sections/AboutSection";
 import { EducationSection } from "@/app/components/sections/EducationSection";
 import { ExperienceSection } from "@/app/components/sections/ExperienceSection";
 import { HeroSection } from "@/app/components/sections/HeroSection";
+import { SkillsSection } from "@/app/components/sections/SkillsSection";
 import { SectionPlaceholder } from "@/app/components/sections/SectionPlaceholder";
 import { navItems } from "@/app/data/nav";
 
@@ -12,7 +13,8 @@ const remainingNavItems = navItems.filter(
   (item) =>
     item.id !== "about" &&
     item.id !== "experience" &&
-    item.id !== "education",
+    item.id !== "education" &&
+    item.id !== "skills",
 );
 
 type Props = {
@@ -34,6 +36,7 @@ export default async function HomePage({ params }: Props) {
         <AboutSection />
         <ExperienceSection />
         <EducationSection />
+        <SkillsSection />
         {remainingNavItems.map((item) => (
           <SectionPlaceholder
             key={item.id}
