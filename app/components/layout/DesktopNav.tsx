@@ -1,15 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Button,
-  Menu,
-  MenuItem,
-  Stack,
-} from "@mui/material";
+import { Box, ButtonBase, Menu, MenuItem, Stack } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTranslations } from "next-intl";
 import { moreNavItems, primaryNavItems } from "@/app/data/nav";
+
+const linkSx = {
+  minHeight: 40,
+  px: 1,
+  borderRadius: 0.5,
+  color: "text.secondary",
+  fontWeight: 500,
+  fontSize: "0.9rem",
+  letterSpacing: "0.01em",
+  "&:hover": { color: "text.primary" },
+} as const;
 
 export function DesktopNav() {
   const t = useTranslations("Nav");
@@ -19,34 +25,30 @@ export function DesktopNav() {
   return (
     <Stack
       direction="row"
-      spacing={0.5}
-      sx={{ display: { xs: "none", md: "flex" }, alignItems: "center" }}
+      spacing={0.25}
+      sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", ml: 1 }}
       component="nav"
       aria-label={t("primaryNav")}
     >
       {primaryNavItems.map((item) => (
-        <Button
+        <ButtonBase
           key={item.id}
           href={item.href}
-          color="inherit"
-          size="small"
-          sx={{ minHeight: 40, px: 1.5, fontWeight: 600 }}
+          sx={linkSx}
         >
           {t(item.id)}
-        </Button>
+        </ButtonBase>
       ))}
-      <Button
-        color="inherit"
-        size="small"
-        endIcon={<KeyboardArrowDownIcon />}
+      <ButtonBase
         aria-haspopup="menu"
         aria-expanded={moreOpen ? "true" : undefined}
         aria-controls={moreOpen ? "nav-more-menu" : undefined}
         onClick={(event) => setAnchorEl(event.currentTarget)}
-        sx={{ minHeight: 40, px: 1.5, fontWeight: 600 }}
+        sx={{ ...linkSx, gap: 0.25 }}
       >
         {t("more")}
-      </Button>
+        <KeyboardArrowDownIcon sx={{ fontSize: 18, opacity: 0.7 }} />
+      </ButtonBase>
       <Menu
         id="nav-more-menu"
         anchorEl={anchorEl}
@@ -54,6 +56,18 @@ export function DesktopNav() {
         onClose={() => setAnchorEl(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{
+          paper: {
+            sx: {
+              mt: 1,
+              minWidth: 160,
+              bgcolor: "background.paper",
+              backgroundImage: "none",
+              border: "1px solid",
+              borderColor: "divider",
+            },
+          },
+        }}
       >
         {moreNavItems.map((item) => (
           <MenuItem
@@ -61,11 +75,14 @@ export function DesktopNav() {
             component="a"
             href={item.href}
             onClick={() => setAnchorEl(null)}
+            sx={{ fontSize: "0.9rem" }}
           >
             {t(item.id)}
           </MenuItem>
         ))}
       </Menu>
+      {/* spacer for layout balance on wide screens */}
+      <Box sx={{ display: "none" }} />
     </Stack>
   );
 }

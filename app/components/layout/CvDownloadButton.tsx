@@ -1,7 +1,6 @@
 "use client";
 
-import { Button } from "@mui/material";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { Link } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
 
@@ -11,21 +10,24 @@ export function CvDownloadButton() {
   const href = cvPathForLocale(locale === "pt" ? "pt" : "en");
 
   return (
-    <Button
+    <Link
       href={href}
       download
-      variant="contained"
-      size="small"
-      startIcon={<DownloadOutlinedIcon />}
+      underline="hover"
       aria-label={t("cv")}
       sx={{
-        minHeight: 40,
-        textTransform: "none",
-        fontWeight: 700,
         display: { xs: "none", sm: "inline-flex" },
+        alignItems: "center",
+        minHeight: 40,
+        px: 0.5,
+        fontWeight: 600,
+        fontSize: "0.875rem",
+        color: "text.secondary",
+        textDecoration: "none",
+        "&:hover": { color: "primary.main" },
       }}
     >
       {t("cv")}
-    </Button>
+    </Link>
   );
 }
