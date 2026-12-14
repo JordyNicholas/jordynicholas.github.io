@@ -1,17 +1,14 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/app/components/layout/AppShell";
 import PageContainer from "@/app/components/layout/PageContainer";
 import { AboutSection } from "@/app/components/sections/AboutSection";
+import { ContactSection } from "@/app/components/sections/ContactSection";
 import { EducationSection } from "@/app/components/sections/EducationSection";
 import { ExperienceSection } from "@/app/components/sections/ExperienceSection";
 import { HeroSection } from "@/app/components/sections/HeroSection";
 import { PersonalSection } from "@/app/components/sections/PersonalSection";
 import { ProjectsSection } from "@/app/components/sections/ProjectsSection";
 import { SkillsSection } from "@/app/components/sections/SkillsSection";
-import { SectionPlaceholder } from "@/app/components/sections/SectionPlaceholder";
-import { navItems } from "@/app/data/nav";
-
-const remainingNavItems = navItems.filter((item) => item.id === "contact");
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -20,9 +17,6 @@ type Props = {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-
-  const tNav = await getTranslations("Nav");
-  const tShell = await getTranslations("Shell");
 
   return (
     <>
@@ -35,14 +29,7 @@ export default async function HomePage({ params }: Props) {
         <SkillsSection />
         <ProjectsSection />
         <PersonalSection />
-        {remainingNavItems.map((item) => (
-          <SectionPlaceholder
-            key={item.id}
-            id={item.id}
-            title={tNav(item.id)}
-            description={tShell("placeholder")}
-          />
-        ))}
+        <ContactSection />
       </PageContainer>
     </>
   );

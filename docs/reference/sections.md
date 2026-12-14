@@ -17,7 +17,7 @@ How home-page sections are composed and what each owns.
 | Skills | `SkillsSection` | `skills` | Five groups with subgroup chip walls from `skills.ts` (v3 inventory). |
 | Projects | `ProjectsSection` | `projects` | Name + status pill → Description → Bullets → Stack → GitHub; Monokit family. |
 | Personal | `PersonalSection` | `personal` | Hobbies paragraph + Retrogaming / Fighting games / Anime labels. |
-| Contact | placeholder until C3.8 | `contact` | Professional links only. |
+| Contact | `ContactSection` | `contact` | LinkedIn, Email, WhatsApp, GitHub, CV — no Instagram. |
 
 ## Related
 
