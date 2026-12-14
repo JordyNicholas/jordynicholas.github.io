@@ -1,40 +1,15 @@
 "use client";
 
-import { Button, Stack } from "@mui/material";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import { Link, Stack } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import { cvPathForLocale, site, type SiteLocale } from "@/app/data/site";
 import { SectionFrame } from "./SectionFrame";
 
 const professionalLinks = [
-  {
-    id: "linkedIn" as const,
-    href: site.links.linkedIn,
-    icon: <LinkedInIcon />,
-    external: true,
-  },
-  {
-    id: "email" as const,
-    href: site.links.email,
-    icon: <EmailOutlinedIcon />,
-    external: false,
-  },
-  {
-    id: "whatsApp" as const,
-    href: site.links.whatsApp,
-    icon: <WhatsAppIcon />,
-    external: true,
-  },
-  {
-    id: "gitHub" as const,
-    href: site.links.gitHub,
-    icon: <GitHubIcon />,
-    external: true,
-  },
+  { id: "linkedIn" as const, href: site.links.linkedIn, external: true },
+  { id: "email" as const, href: site.links.email, external: false },
+  { id: "whatsApp" as const, href: site.links.whatsApp, external: true },
+  { id: "gitHub" as const, href: site.links.gitHub, external: true },
 ];
 
 export function ContactSection() {
@@ -45,43 +20,42 @@ export function ContactSection() {
   return (
     <SectionFrame id="contact" title={t("title")}>
       <Stack
-        direction={{ xs: "column", sm: "row" }}
+        direction="row"
         useFlexGap
-        spacing={1.5}
-        sx={{ flexWrap: "wrap", alignItems: { xs: "stretch", sm: "center" } }}
+        spacing={{ xs: 2, sm: 3 }}
+        sx={{ flexWrap: "wrap", alignItems: "center" }}
       >
         {professionalLinks.map((link) => (
-          <Button
+          <Link
             key={link.id}
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noopener noreferrer" : undefined}
-            variant="outlined"
-            size="large"
-            startIcon={link.icon}
+            underline="hover"
             sx={{
-              minHeight: 48,
-              justifyContent: { xs: "flex-start", sm: "center" },
               fontWeight: 600,
+              fontSize: "1.05rem",
+              color: "text.secondary",
+              py: 1,
+              "&:hover": { color: "primary.main" },
             }}
           >
             {t(`links.${link.id}`)}
-          </Button>
+          </Link>
         ))}
-        <Button
+        <Link
           href={cvHref}
           download
-          variant="contained"
-          size="large"
-          startIcon={<DownloadOutlinedIcon />}
+          underline="hover"
           sx={{
-            minHeight: 48,
-            justifyContent: { xs: "flex-start", sm: "center" },
             fontWeight: 700,
+            fontSize: "1.05rem",
+            color: "primary.main",
+            py: 1,
           }}
         >
           {t("links.cv")}
-        </Button>
+        </Link>
       </Stack>
     </SectionFrame>
   );

@@ -58,7 +58,11 @@ export function SkillsSection() {
                         variant="outlined"
                         sx={{
                           borderRadius: 1,
-                          borderColor: "divider",
+                          border: "none",
+                          bgcolor: (theme) =>
+                            theme.palette.mode === "dark"
+                              ? "rgba(255,255,255,0.04)"
+                              : "rgba(26,34,44,0.04)",
                           color: "text.secondary",
                         }}
                       />
