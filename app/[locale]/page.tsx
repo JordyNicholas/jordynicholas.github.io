@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/app/components/layout/AppShell";
 import PageContainer from "@/app/components/layout/PageContainer";
+import { Reveal } from "@/app/components/motion/Reveal";
 import { AboutSection } from "@/app/components/sections/AboutSection";
 import { ContactSection } from "@/app/components/sections/ContactSection";
 import { EducationSection } from "@/app/components/sections/EducationSection";
@@ -23,13 +24,27 @@ export default async function HomePage({ params }: Props) {
       <AppShell />
       <PageContainer>
         <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <EducationSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <PersonalSection />
-        <ContactSection />
+        <Reveal>
+          <AboutSection />
+        </Reveal>
+        <Reveal>
+          <ExperienceSection />
+        </Reveal>
+        <Reveal>
+          <EducationSection />
+        </Reveal>
+        <Reveal>
+          <SkillsSection />
+        </Reveal>
+        <Reveal>
+          <ProjectsSection />
+        </Reveal>
+        <Reveal>
+          <PersonalSection />
+        </Reveal>
+        <Reveal>
+          <ContactSection />
+        </Reveal>
       </PageContainer>
     </>
   );
