@@ -9,6 +9,8 @@ import {
 } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { educationEntries } from "@/app/data/education";
+import { SectionFrame } from "./SectionFrame";
+import { sectionCardSx } from "./sectionCardSx";
 
 type EducationItemMessages = {
   school: string;
@@ -24,17 +26,7 @@ export async function EducationSection() {
   const t = await getTranslations("Education");
 
   return (
-    <Box
-      component="section"
-      id="education"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
+    <SectionFrame id="education" title={t("title")}>
       <Stack spacing={2.5}>
         {educationEntries.map((entry) => {
           const itemPath = entry.messageKey.replace(/^Education\./, "");
@@ -42,15 +34,7 @@ export async function EducationSection() {
           const detailBullets = item.focus ?? item.highlights ?? [];
 
           return (
-            <Paper
-              key={entry.id}
-              component="article"
-              variant="outlined"
-              sx={{
-                p: { xs: 2.5, md: 3 },
-                bgcolor: "background.paper",
-              }}
-            >
+            <Paper key={entry.id} component="article" elevation={0} sx={sectionCardSx}>
               <Stack spacing={1.5}>
                 <Box>
                   <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
@@ -102,6 +86,6 @@ export async function EducationSection() {
           );
         })}
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }

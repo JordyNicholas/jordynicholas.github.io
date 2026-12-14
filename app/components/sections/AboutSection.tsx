@@ -1,22 +1,13 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Stack, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
+import { SectionFrame } from "./SectionFrame";
 
 export async function AboutSection() {
   const t = await getTranslations("About");
   const paragraphs = t.raw("paragraphs") as string[];
 
   return (
-    <Box
-      component="section"
-      id="about"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
+    <SectionFrame id="about" title={t("title")}>
       <Stack spacing={2.5} sx={{ maxWidth: "40em" }}>
         {paragraphs.map((paragraph) => (
           <Typography
@@ -29,6 +20,6 @@ export async function AboutSection() {
           </Typography>
         ))}
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }

@@ -15,6 +15,8 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { useTranslations } from "next-intl";
 import { projects, type Project } from "@/app/data/projects";
 import { ProjectStatusPill } from "./ProjectStatusPill";
+import { SectionFrame } from "./SectionFrame";
+import { sectionCardSx } from "./sectionCardSx";
 
 function ProjectCard({
   project,
@@ -29,33 +31,21 @@ function ProjectCard({
   return (
     <Paper
       component="article"
-      variant="outlined"
-      sx={{
-        p: { xs: 2.5, md: 3 },
-        bgcolor: "background.paper",
-        height: "100%",
-        transition: "transform 180ms ease, box-shadow 180ms ease",
-        "@media (prefers-reduced-motion: reduce)": {
-          transition: "none",
-        },
-        "&:hover": {
-          transform: "translateY(-2px)",
-          boxShadow: 3,
-          "@media (prefers-reduced-motion: reduce)": {
-            transform: "none",
-            boxShadow: 1,
-          },
-        },
-      }}
+      elevation={0}
+      sx={{ ...(sectionCardSx as object), height: "100%" }}
     >
-      <Stack spacing={1.5}>
+      <Stack spacing={2}>
         <Stack
           direction="row"
           spacing={1}
           useFlexGap
           sx={{ alignItems: "center", flexWrap: "wrap" }}
         >
-          <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
+          <Typography
+            variant="h5"
+            component="h3"
+            sx={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1.35rem" }}
+          >
             {t(`${itemPath}.name`)}
           </Typography>
           <ProjectStatusPill status={project.status} />
@@ -64,7 +54,7 @@ function ProjectCard({
         <Typography
           variant="body1"
           color="text.secondary"
-          sx={{ lineHeight: 1.65 }}
+          sx={{ lineHeight: 1.7, maxWidth: "40em" }}
         >
           {t(`${itemPath}.description`)}
         </Typography>
@@ -74,7 +64,7 @@ function ProjectCard({
             <ListItem
               key={bullet.slice(0, 64)}
               disableGutters
-              sx={{ display: "list-item", py: 0.5, pl: 0 }}
+              sx={{ display: "list-item", py: 0.4, pl: 0 }}
             >
               <ListItemText
                 primary={bullet}
@@ -82,7 +72,7 @@ function ProjectCard({
                   primary: {
                     variant: "body2",
                     color: "text.secondary",
-                    sx: { lineHeight: 1.6 },
+                    sx: { lineHeight: 1.55 },
                   },
                 }}
               />
@@ -90,14 +80,20 @@ function ProjectCard({
           ))}
         </List>
 
-        <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
+        <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap" }}>
           {project.stack.map((tech) => (
             <Chip
               key={tech}
               label={tech}
               size="small"
               variant="outlined"
-              sx={{ borderRadius: 1 }}
+              sx={{
+                borderRadius: 1,
+                borderColor: "divider",
+                color: "text.secondary",
+                height: 26,
+                "& .MuiChip-label": { px: 0.9, fontSize: "0.75rem" },
+              }}
             />
           ))}
         </Stack>
@@ -111,8 +107,9 @@ function ProjectCard({
             display: "inline-flex",
             alignItems: "center",
             gap: 0.5,
-            fontWeight: 600,
+            fontWeight: 700,
             width: "fit-content",
+            pt: 0.5,
           }}
         >
           {t("github")}
@@ -129,19 +126,8 @@ export function ProjectsSection() {
   const monokit = projects.filter((project) => project.family === "monokit");
 
   return (
-    <Box
-      component="section"
-      id="projects"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
-
-      <Stack spacing={3}>
+    <SectionFrame id="projects" title={t("title")} intro={t("intro")}>
+      <Stack spacing={4}>
         <Box
           sx={{
             display: "grid",
@@ -158,7 +144,7 @@ export function ProjectsSection() {
           <Typography
             variant="h5"
             component="h3"
-            sx={{ fontWeight: 700, mb: 2 }}
+            sx={{ fontWeight: 700, letterSpacing: "-0.02em", mb: 2.5 }}
           >
             {t("monokitFamily")}
           </Typography>
@@ -175,6 +161,6 @@ export function ProjectsSection() {
           </Box>
         </Box>
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }

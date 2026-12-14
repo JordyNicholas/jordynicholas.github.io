@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Button, Stack, Typography } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -8,6 +8,7 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import { useLocale, useTranslations } from "next-intl";
 import { cvPathForLocale, site, type SiteLocale } from "@/app/data/site";
+import { SectionFrame } from "./SectionFrame";
 
 const professionalLinks = [
   {
@@ -42,17 +43,7 @@ export function ContactSection() {
   const cvHref = cvPathForLocale(locale === "pt" ? "pt" : "en");
 
   return (
-    <Box
-      component="section"
-      id="contact"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
+    <SectionFrame id="contact" title={t("title")}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
         useFlexGap
@@ -68,7 +59,11 @@ export function ContactSection() {
             variant="outlined"
             size="large"
             startIcon={link.icon}
-            sx={{ minHeight: 44, justifyContent: { xs: "flex-start", sm: "center" } }}
+            sx={{
+              minHeight: 48,
+              justifyContent: { xs: "flex-start", sm: "center" },
+              fontWeight: 600,
+            }}
           >
             {t(`links.${link.id}`)}
           </Button>
@@ -79,11 +74,15 @@ export function ContactSection() {
           variant="contained"
           size="large"
           startIcon={<DownloadOutlinedIcon />}
-          sx={{ minHeight: 44, justifyContent: { xs: "flex-start", sm: "center" } }}
+          sx={{
+            minHeight: 48,
+            justifyContent: { xs: "flex-start", sm: "center" },
+            fontWeight: 700,
+          }}
         >
           {t("links.cv")}
         </Button>
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }
