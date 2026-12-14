@@ -261,6 +261,7 @@
   },
   "Projects": {
     "title": "Projects",
+    "intro": "Selected public work — what it is, what’s inside, and where to open it.",
     "status": {
       "ongoing": "Ongoing",
       "complete": "Complete"

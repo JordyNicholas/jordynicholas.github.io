@@ -14,13 +14,11 @@ export const sectionCardSx: SxProps<Theme> = {
   },
   "&:hover": {
     transform: "translateY(-2px)",
-    boxShadow: (theme) =>
-      theme.palette.mode === "dark"
-        ? "0 12px 32px rgba(0,0,0,0.35)"
-        : "0 12px 28px rgba(26,34,44,0.08)",
+    boxShadow: "0 12px 32px rgba(0,0,0,0.28)",
     borderColor: "primary.main",
     "@media (prefers-reduced-motion: reduce)": {
       transform: "none",
+      boxShadow: "none",
     },
   },
 };

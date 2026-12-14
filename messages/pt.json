@@ -261,6 +261,7 @@
   },
   "Projects": {
     "title": "Projetos",
+    "intro": "Trabalho público selecionado — o que é, o que tem dentro, e onde abrir.",
     "status": {
       "ongoing": "Em andamento",
       "complete": "Concluído"

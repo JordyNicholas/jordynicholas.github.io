@@ -9,49 +9,21 @@ import {
 } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { experienceEntries } from "@/app/data/experience";
+import { SectionFrame } from "./SectionFrame";
+import { sectionCardSx } from "./sectionCardSx";
 
 export async function ExperienceSection() {
   const t = await getTranslations("Experience");
 
   return (
-    <Box
-      component="section"
-      id="experience"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
+    <SectionFrame id="experience" title={t("title")}>
       <Stack spacing={2.5}>
         {experienceEntries.map((entry) => {
           const itemPath = entry.messageKey.replace(/^Experience\./, "");
           const bullets = t.raw(`${itemPath}.bullets`) as string[];
 
           return (
-            <Paper
-              key={entry.id}
-              component="article"
-              variant="outlined"
-              sx={{
-                p: { xs: 2.5, md: 3 },
-                bgcolor: "background.paper",
-                transition: "transform 180ms ease, box-shadow 180ms ease",
-                "@media (prefers-reduced-motion: reduce)": {
-                  transition: "none",
-                },
-                "&:hover": {
-                  transform: "translateY(-2px)",
-                  boxShadow: 3,
-                  "@media (prefers-reduced-motion: reduce)": {
-                    transform: "none",
-                    boxShadow: 1,
-                  },
-                },
-              }}
-            >
+            <Paper key={entry.id} component="article" elevation={0} sx={sectionCardSx}>
               <Stack spacing={1.5}>
                 <Box>
                   <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
@@ -98,6 +70,6 @@ export async function ExperienceSection() {
           );
         })}
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }

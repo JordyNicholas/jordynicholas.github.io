@@ -1,5 +1,6 @@
-import { Box, Chip, Stack, Typography } from "@mui/material";
+import { Chip, Stack, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
+import { SectionFrame } from "./SectionFrame";
 
 const labelKeys = ["retrogaming", "fightingGames", "anime"] as const;
 
@@ -7,17 +8,7 @@ export async function PersonalSection() {
   const t = await getTranslations("Personal");
 
   return (
-    <Box
-      component="section"
-      id="personal"
-      sx={{
-        scrollMarginTop: 16,
-        py: { xs: 5, md: 8 },
-      }}
-    >
-      <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 3 }}>
-        {t("title")}
-      </Typography>
+    <SectionFrame id="personal" title={t("title")}>
       <Typography
         variant="body1"
         color="text.secondary"
@@ -37,10 +28,10 @@ export async function PersonalSection() {
             label={t(`labels.${key}`)}
             size="small"
             variant="outlined"
-            sx={{ borderRadius: 1 }}
+            sx={{ borderRadius: 1, borderColor: "divider" }}
           />
         ))}
       </Stack>
-    </Box>
+    </SectionFrame>
   );
 }
