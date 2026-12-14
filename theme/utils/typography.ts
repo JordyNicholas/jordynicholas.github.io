@@ -1,26 +1,20 @@
-import { Sora, Source_Sans_3 } from "next/font/google";
+import { fontVars } from "../fontTokens";
 
-export const soraSans = Sora({
-  variable: "--font-sora-sans",
-  subsets: ["latin"],
-});
+const soraFamily = `var(${fontVars.sora}), sans-serif`;
+const sourceSans3Family = `var(${fontVars.sourceSans3}), sans-serif`;
 
-export const sourceSans3 = Source_Sans_3({
-  variable: "--font-source-sans-3",
-  subsets: ["latin"],
-});
-
-const soraSansFamily: string = `var(${soraSans.variable}), sans-serif`;
-const sourceSans3Family: string = `var(${sourceSans3.variable}), sans-serif`;
-
+/**
+ * MUI typography — client-safe. Reads CSS variables set by theme/fonts.ts on <html>.
+ */
 export const typography = {
   fontFamily: sourceSans3Family,
-  h1: { fontFamily: soraSansFamily },
-  h2: { fontFamily: soraSansFamily },
-  h3: { fontFamily: soraSansFamily },
-  h4: { fontFamily: soraSansFamily },
-  h5: { fontFamily: soraSansFamily },
-  h6: { fontFamily: soraSansFamily },
-  button: { fontFamily: soraSansFamily, textTransform: "none" as const }
-}
+  h1: { fontFamily: soraFamily },
+  h2: { fontFamily: soraFamily },
+  h3: { fontFamily: soraFamily },
+  h4: { fontFamily: soraFamily },
+  h5: { fontFamily: soraFamily },
+  h6: { fontFamily: soraFamily },
+  button: { fontFamily: soraFamily, textTransform: "none" as const },
+};
+
 export type Typography = typeof typography;
