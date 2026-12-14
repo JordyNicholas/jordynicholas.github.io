@@ -22,7 +22,12 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <AppShell />
-      <PageContainer>
+      <PageContainer
+        component="main"
+        id="main-content"
+        tabIndex={-1}
+        sx={{ outline: "none" }}
+      >
         <HeroSection />
         <Reveal>
           <AboutSection />

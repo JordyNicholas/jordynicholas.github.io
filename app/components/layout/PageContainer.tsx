@@ -3,7 +3,7 @@ import React from "react";
 
 type PageContainerProps = {
   children?: React.ReactNode;
-} & Pick<ContainerProps, "sx" | "component">;
+} & Pick<ContainerProps, "sx" | "component" | "id" | "tabIndex">;
 
 export default function PageContainer({ children, sx, ...props }: PageContainerProps) {
   return (
