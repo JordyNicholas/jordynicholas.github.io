@@ -11,7 +11,8 @@ How home-page sections are composed and what each owns.
 | Section | Component | `id` | Notes |
 | --- | --- | --- | --- |
 | Hero | `HeroSection` | `hero` | Name dominant; CTAs → `#projects`, CV download, `#contact`. Not in app-bar nav. |
-| About–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
+| About | `AboutSection` | `about` | Spoken-monologue paragraphs; comfortable measure (`~40em`). |
+| Experience–Contact | placeholders until C3.x | nav `id`s | Replaced one PR at a time |
 
 ## Related
 
