@@ -1,16 +1,28 @@
 "use client";
 
 import { ThemeProvider, CssBaseline } from "@mui/material";
-import { darkTheme } from "./index";
+import { ColorModeProvider, useColorMode } from "./ColorModeContext";
+import { darkTheme, lightTheme } from "./index";
 
-/**
- * C1.1: dark theme only. C1.2 adds mode toggle + persistence using lightTheme.
- */
-export function ThemeRegistry({ children }: { children: React.ReactNode }) {
+function ThemedApp({ children }: { children: React.ReactNode }) {
+  const { mode } = useColorMode();
+  const theme = mode === "light" ? lightTheme : darkTheme;
+
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
       {children}
     </ThemeProvider>
+  );
+}
+
+/**
+ * Color mode context + MUI theme. Default mode is dark; C1.2 persists via localStorage.
+ */
+export function ThemeRegistry({ children }: { children: React.ReactNode }) {
+  return (
+    <ColorModeProvider>
+      <ThemedApp>{children}</ThemedApp>
+    </ColorModeProvider>
   );
 }

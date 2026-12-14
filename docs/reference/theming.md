@@ -29,6 +29,18 @@ Font variable **classes** from `theme/fonts.ts` are applied on `<html>`. MUI rea
 
 Palette custom keys (see `theme/utils/theme.d.ts`): `status.onGoing`, `status.completed`.
 
+## Color mode toggle
+
+| Piece | Role |
+| --- | --- |
+| `theme/colorMode.ts` | Storage key + `ColorMode` type |
+| `theme/ColorModeContext.tsx` | React context; reads/writes `localStorage` |
+| `app/components/layout/ThemeToggle.tsx` | App bar control (44×44 touch target) |
+
+- First visit (no stored value): **dark**
+- Stored value: `light` or `dark` under `portfolio-color-mode`
+- First client paint may briefly show dark before hydration applies a stored light preference (acceptable FOUC)
+
 ## Related
 
 - [Stack](stack.md)
