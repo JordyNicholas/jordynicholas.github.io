@@ -36,6 +36,7 @@ export function LocaleToggle() {
     } catch {
       // ignore
     }
+    window.dispatchEvent(new Event("portfolio-locale-change"));
     // C2.1: navigate to `/${next}` instead of storage-only.
   };
 
