@@ -35,7 +35,7 @@ docs/                         # Diátaxis documentation
 | React UI | `app/components/` | Layout vs sections vs small `ui/` |
 | Theme & fonts | `theme/` | Font loaders stay off the client import path |
 | Translated UI copy | `messages/` | next-intl catalogs |
-| Shared structured data | `app/data/` | Nav items, `site.ts` links/CV paths |
+| Shared structured data | `app/data/` | Nav, `site.ts`, experience, education, projects, skills |
 | Config & helpers | `lib/` | e.g. next-intl config |
 | Static assets | `public/` | PDFs, images, favicon |
 
