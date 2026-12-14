@@ -16,7 +16,9 @@
     "contact": "Contato",
     "cv": "CV",
     "language": "Idioma",
-    "skipToContent": "Ir para o conteúdo"
+    "skipToContent": "Ir para o conteúdo",
+    "themeToLight": "Mudar para modo claro",
+    "themeToDark": "Mudar para modo escuro"
   },
   "Shell": {
     "placeholder": "Placeholder — conteúdo em breve."
