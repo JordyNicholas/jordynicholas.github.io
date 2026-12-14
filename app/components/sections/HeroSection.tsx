@@ -2,22 +2,19 @@
 
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
-import { motion, useReducedMotion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
 import { fontVars } from "@/theme/fontTokens";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0 },
-};
-
+/**
+ * Hero stays fully visible on first paint (no opacity-0 Motion SSR).
+ * Section Reveal wrappers still handle scroll entrance below the fold.
+ */
 export function HeroSection() {
   const t = useTranslations("Hero");
   const locale = useLocale() as SiteLocale;
   const cvHref = cvPathForLocale(locale === "pt" ? "pt" : "en");
   const stackChips = t.raw("stackChips") as string[];
-  const reduceMotion = useReducedMotion();
 
   return (
     <Box
@@ -44,25 +41,10 @@ export function HeroSection() {
       })}
     >
       <Stack
-        component={motion.div}
         spacing={{ xs: 3.5, md: 4 }}
         sx={{ maxWidth: 880, width: "100%", px: { xs: 2, sm: 3 } }}
-        initial={reduceMotion ? false : "hidden"}
-        animate="show"
-        variants={{
-          hidden: {},
-          show: {
-            transition: reduceMotion
-              ? { duration: 0 }
-              : { staggerChildren: 0.1, delayChildren: 0.04 },
-          },
-        }}
       >
-        <Box
-          component={motion.div}
-          variants={reduceMotion ? undefined : fadeUp}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <Box>
           <Typography
             component="h1"
             sx={{
@@ -102,15 +84,7 @@ export function HeroSection() {
           </Typography>
         </Box>
 
-        <Stack
-          component={motion.div}
-          variants={reduceMotion ? undefined : fadeUp}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          direction="row"
-          useFlexGap
-          spacing={1}
-          sx={{ flexWrap: "wrap" }}
-        >
+        <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
           {stackChips.map((chip) => (
             <Chip
               key={chip}
@@ -130,9 +104,6 @@ export function HeroSection() {
         </Stack>
 
         <Stack
-          component={motion.div}
-          variants={reduceMotion ? undefined : fadeUp}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           direction={{ xs: "column", sm: "row" }}
           spacing={1.5}
           useFlexGap
