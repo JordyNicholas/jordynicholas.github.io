@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
+import { Box, ButtonBase, Typography } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -11,28 +11,42 @@ export function LocaleToggle() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const handleChange = (
-    _event: React.MouseEvent<HTMLElement>,
-    next: AppLocale | null,
-  ) => {
-    if (!next || next === locale) return;
-    router.replace(pathname, { locale: next });
-  };
-
   return (
-    <ToggleButtonGroup
-      exclusive
-      size="small"
-      value={locale}
-      onChange={handleChange}
+    <Box
+      component="div"
+      role="group"
       aria-label={t("language")}
-      sx={{ height: 44 }}
+      sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}
     >
-      {routing.locales.map((code) => (
-        <ToggleButton key={code} value={code} aria-label={code.toUpperCase()}>
-          {code.toUpperCase()}
-        </ToggleButton>
+      {routing.locales.map((code, index) => (
+        <Box key={code} sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
+          {index > 0 ? (
+            <Typography component="span" variant="caption" color="text.secondary" aria-hidden>
+              |
+            </Typography>
+          ) : null}
+          <ButtonBase
+            onClick={() => {
+              if (code === locale) return;
+              router.replace(pathname, { locale: code });
+            }}
+            aria-current={code === locale ? "true" : undefined}
+            aria-label={code.toUpperCase()}
+            sx={{
+              minHeight: 40,
+              px: 0.5,
+              borderRadius: 0.5,
+              color: code === locale ? "text.primary" : "text.secondary",
+              fontWeight: code === locale ? 700 : 500,
+              fontSize: "0.8rem",
+              letterSpacing: "0.04em",
+              "&:hover": { color: "primary.main" },
+            }}
+          >
+            {code.toUpperCase()}
+          </ButtonBase>
+        </Box>
       ))}
-    </ToggleButtonGroup>
+    </Box>
   );
 }

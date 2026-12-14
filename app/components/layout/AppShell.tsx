@@ -1,6 +1,6 @@
 "use client";
 
-import { AppBar, Stack, Toolbar, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import { site } from "@/app/data/site";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
@@ -14,43 +14,54 @@ export function AppShell() {
   return (
     <>
       <SkipLink />
-      <AppBar
-        position="sticky"
-        color="transparent"
-        elevation={0}
+      <Box
+        component="header"
         sx={{
-          borderBottom: 1,
-          borderColor: "divider",
-          bgcolor: (theme) =>
-            theme.palette.mode === "dark"
-              ? "rgba(15, 20, 25, 0.72)"
-              : "rgba(247, 249, 252, 0.78)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
+          position: "sticky",
+          top: 0,
+          zIndex: (theme) => theme.zIndex.appBar,
+          px: { xs: 0, md: 2 },
+          pt: { xs: 0, md: 1.5 },
         }}
       >
-        <Toolbar
+        <Box
           sx={{
+            maxWidth: { md: 1120 },
+            mx: "auto",
+            display: "flex",
+            alignItems: "center",
             gap: 1,
-            flexWrap: "nowrap",
-            minHeight: { xs: 64, md: 72 },
-            px: { xs: 2, md: 3 },
+            minHeight: { xs: 64, md: 56 },
+            px: { xs: 2, md: 2 },
+            py: { xs: 1, md: 0.5 },
+            borderRadius: { xs: 0, md: 3 },
+            border: "1px solid",
+            borderColor: "divider",
+            borderLeftColor: { xs: "transparent", md: "divider" },
+            borderRightColor: { xs: "transparent", md: "divider" },
+            borderTopColor: { xs: "transparent", md: "divider" },
+            bgcolor: (theme) =>
+              theme.palette.mode === "dark"
+                ? "rgba(15, 20, 25, 0.78)"
+                : "rgba(247, 249, 252, 0.82)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            boxShadow: { xs: "none", md: "0 8px 32px rgba(0,0,0,0.18)" },
           }}
         >
           <Typography
-            variant="h6"
             component="a"
             href="#hero"
             sx={{
               flexGrow: { xs: 1, md: 0 },
-              mr: { md: 2 },
+              mr: { md: 1 },
               minWidth: 0,
-              color: "inherit",
+              color: "text.primary",
               textDecoration: "none",
               fontFamily: `var(${fontVars.sora})`,
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: "-0.02em",
-              fontSize: { xs: "1.05rem", md: "1.15rem" },
+              fontSize: { xs: "1rem", md: "1.05rem" },
             }}
           >
             {site.name}
@@ -58,7 +69,7 @@ export function AppShell() {
           <DesktopNav />
           <Stack
             direction="row"
-            spacing={0.5}
+            spacing={1}
             sx={{ alignItems: "center", ml: "auto" }}
           >
             <LocaleToggle />
@@ -66,8 +77,8 @@ export function AppShell() {
             <ThemeToggle />
             <MobileNav />
           </Stack>
-        </Toolbar>
-      </AppBar>
+        </Box>
+      </Box>
     </>
   );
 }
