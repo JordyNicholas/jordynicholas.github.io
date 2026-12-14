@@ -1,0 +1,35 @@
+# Theming
+
+How dark/light MUI themes and fonts are wired in this portfolio.
+
+## Lead
+
+Brand colors, status colors, and typography live under `theme/`. The app defaults to the dark theme.
+
+## Layout
+
+| File | Role |
+| --- | --- |
+| `theme/fonts.ts` | `next/font` loaders — Server Components only; `variable` must be a string **literal** |
+| `theme/fontTokens.ts` | Same CSS names for MUI `var(--…)` — keep in sync with `fonts.ts` literals |
+| `theme/utils/typography.ts` | MUI `typography` using `var(--font-…)` — safe for client theme modules |
+| `theme/utils/tokens.ts` | Brand primaries and status colors |
+| `theme/index.ts` | `darkTheme` and `lightTheme` via `createTheme` |
+| `theme/ThemeRegistry.tsx` | Client `ThemeProvider` + `CssBaseline` |
+
+Provider order in `app/layout.tsx`:
+
+```text
+AppRouterCacheProvider → ThemeRegistry → children
+```
+
+Font variable **classes** from `theme/fonts.ts` are applied on `<html>`. MUI reads the same names through `var(...)` in typography.
+
+## Status colors
+
+Palette custom keys (see `theme/utils/theme.d.ts`): `status.onGoing`, `status.completed`.
+
+## Related
+
+- [Stack](stack.md)
+- [Project structure](project-structure.md)

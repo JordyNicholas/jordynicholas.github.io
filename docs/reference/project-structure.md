@@ -9,18 +9,15 @@ app/
   [locale]/                 # next-intl locale segment
     layout.tsx
     page.tsx                  # composes section components
-  styles/fonts/               # next/font exports
+  components/                 # colocated UI (layout, sections, ui)
+  data/                       # nav and other structured data
   globals.css
-components/
-  layout/                     # providers, app bar, page width
-  sections/                   # Hero, About, Experience, …
-  ui/                         # small shared UI (e.g. status pill)
-data/                         # structured data (not translated prose)
-  projects.ts
-  site.ts                     # contact URLs, CV paths
-  experience.ts               # optional
-  education.ts                # optional
-  skills.ts                   # optional
+theme/
+  fontTokens.ts               # CSS variable name constants (shared)
+  fonts.ts                    # next/font loaders (Server Components only)
+  ThemeRegistry.tsx           # ThemeProvider + CssBaseline (client)
+  index.ts                    # createTheme dark + light
+  utils/                      # tokens, typography, theme.d.ts
 messages/                     # next-intl message catalogs
   en.json
   pt.json
@@ -35,9 +32,10 @@ docs/                         # Diátaxis documentation
 | Concern | Folder | Notes |
 | --- | --- | --- |
 | Routes, root providers | `app/` | Keep `page.tsx` thin |
-| React UI | `components/` | Layout vs sections vs small `ui/` |
+| React UI | `app/components/` | Layout vs sections vs small `ui/` |
+| Theme & fonts | `theme/` | Font loaders stay off the client import path |
 | Translated UI copy | `messages/` | next-intl catalogs |
-| Shared structured data | `data/` | Same in every language |
+| Shared structured data | `app/data/` | Same in every language |
 | Config & helpers | `lib/` | e.g. next-intl config |
 | Static assets | `public/` | PDFs, images, favicon |
 

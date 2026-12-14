@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { soraSans, sourceSans3 } from "@/theme/utils/typography";
+import { soraSans, sourceSans3 } from "@/theme/fonts";
 import { ThemeRegistry } from "@/theme/ThemeRegistry";
 
 export const metadata: Metadata = {
