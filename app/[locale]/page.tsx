@@ -1,0 +1,33 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppShell } from "@/app/components/layout/AppShell";
+import PageContainer from "@/app/components/layout/PageContainer";
+import { SectionPlaceholder } from "@/app/components/sections/SectionPlaceholder";
+import { navItems } from "@/app/data/nav";
+
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const tNav = await getTranslations("Nav");
+  const tShell = await getTranslations("Shell");
+
+  return (
+    <>
+      <AppShell />
+      <PageContainer>
+        {navItems.map((item) => (
+          <SectionPlaceholder
+            key={item.id}
+            id={item.id}
+            title={tNav(item.id)}
+            description={tShell("placeholder")}
+          />
+        ))}
+      </PageContainer>
+    </>
+  );
+}

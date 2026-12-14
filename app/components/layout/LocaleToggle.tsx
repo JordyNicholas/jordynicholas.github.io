@@ -1,43 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ToggleButton, ToggleButtonGroup } from "@mui/material";
-import {
-  LOCALE_STORAGE_KEY,
-  type SiteLocale,
-} from "@/app/data/site";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
 
-/**
- * Stub locale control for C1.3. Persists preference; C2.1 will drive App Router
- * `[locale]` from this (or replace with next-intl navigation).
- */
 export function LocaleToggle() {
-  const [locale, setLocale] = useState<SiteLocale>("en");
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (stored === "en" || stored === "pt") {
-        setLocale(stored);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
+  const t = useTranslations("Nav");
+  const locale = useLocale() as AppLocale;
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleChange = (
     _event: React.MouseEvent<HTMLElement>,
-    next: SiteLocale | null,
+    next: AppLocale | null,
   ) => {
-    if (!next) return;
-    setLocale(next);
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // ignore
-    }
-    window.dispatchEvent(new Event("portfolio-locale-change"));
-    // C2.1: navigate to `/${next}` instead of storage-only.
+    if (!next || next === locale) return;
+    router.replace(pathname, { locale: next });
   };
 
   return (
@@ -46,15 +25,14 @@ export function LocaleToggle() {
       size="small"
       value={locale}
       onChange={handleChange}
-      aria-label="Language"
+      aria-label={t("language")}
       sx={{ height: 44 }}
     >
-      <ToggleButton value="en" aria-label="English">
-        EN
-      </ToggleButton>
-      <ToggleButton value="pt" aria-label="Português">
-        PT
-      </ToggleButton>
+      {routing.locales.map((code) => (
+        <ToggleButton key={code} value={code} aria-label={code.toUpperCase()}>
+          {code.toUpperCase()}
+        </ToggleButton>
+      ))}
     </ToggleButtonGroup>
   );
 }

@@ -1,0 +1,20 @@
+{
+  "Meta": {
+    "title": "Jordy Nicholas — Engenheiro de Software",
+    "description": "Engenheiro de software construindo backends serverless, produtos full-stack e sistemas com cuidado—AWS, TypeScript e clean architecture."
+  },
+  "Nav": {
+    "about": "Sobre",
+    "experience": "Experiência",
+    "education": "Educação",
+    "skills": "Competências",
+    "projects": "Projetos",
+    "personal": "Pessoal",
+    "contact": "Contato",
+    "cv": "CV",
+    "language": "Idioma"
+  },
+  "Shell": {
+    "placeholder": "Placeholder — conteúdo em breve."
+  }
+}

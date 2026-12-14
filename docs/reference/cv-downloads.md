@@ -9,7 +9,7 @@ Static AmplifyIT Base PDFs served from `public/cv/`.
 | English | `/cv/jordy-nicholas-en.pdf` |
 | Portuguese | `/cv/jordy-nicholas-pt.pdf` |
 
-Paths are declared in `app/data/site.ts`. The app bar `CvDownloadButton` picks the file from the current locale preference (`portfolio-locale` in `localStorage` until App Router `[locale]` is live).
+Paths are declared in `app/data/site.ts`. The app bar `CvDownloadButton` picks the file from the active next-intl locale (`en` → EN PDF, `pt` → PT PDF).
 
 ## Refreshing PDFs
 

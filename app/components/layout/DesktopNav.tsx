@@ -1,8 +1,12 @@
 "use client";
-import { navItems, navLabel } from "@/app/data/nav";
+
 import { Button, Stack } from "@mui/material";
+import { useTranslations } from "next-intl";
+import { navItems } from "@/app/data/nav";
 
 export function DesktopNav() {
+  const t = useTranslations("Nav");
+
   return (
     <Stack
       direction="row"
@@ -11,14 +15,14 @@ export function DesktopNav() {
       component="nav"
       aria-label="Primary"
     >
-      { navItems.map((item) => (
+      {navItems.map((item) => (
         <Button
           key={item.id}
           href={item.href}
           color="inherit"
           size="small"
         >
-          {navLabel(item.id)}
+          {t(item.id)}
         </Button>
       ))}
     </Stack>

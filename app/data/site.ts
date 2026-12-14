@@ -1,6 +1,6 @@
 /**
  * Locale-invariant site links and asset paths.
- * Visible labels come from messages/ once next-intl is wired (C2).
+ * Visible labels come from `messages/`.
  */
 export const site = {
   name: "Jordy Nicholas",
@@ -17,9 +17,6 @@ export const site = {
 } as const;
 
 export type SiteLocale = keyof typeof site.cv;
-
-/** Temporary until next-intl locale is the source of truth (C2.1). */
-export const LOCALE_STORAGE_KEY = "portfolio-locale";
 
 export function cvPathForLocale(locale: SiteLocale): string {
   return site.cv[locale];
