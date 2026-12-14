@@ -5,11 +5,7 @@ export const navItems = [
   { id: "skills", href: "#skills" },
   { id: "projects", href: "#projects" },
   { id: "personal", href: "#personal" },
-  { id: "contact", href: "#contact" }
-]
+  { id: "contact", href: "#contact" },
+] as const;
 
-export type NavItem = (typeof navItems)[number];
-
-export function navLabel(id: string): string {
-  return id.charAt(0).toUpperCase() + id.slice(1);
-}
+export type NavItemId = (typeof navItems)[number]["id"];
