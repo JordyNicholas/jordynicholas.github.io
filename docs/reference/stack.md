@@ -8,7 +8,7 @@ Delivery board: [Portfolio v1 Delivery](https://github.com/users/JordyNicholas/p
 
 | Piece | Choice |
 | --- | --- |
-| Framework | Next.js (App Router) |
+| Framework | Next.js 16.5.1 (App Router) |
 | Language | TypeScript |
 | UI | MUI + Emotion (`@mui/material`, `@mui/material-nextjs`) |
 | i18n | next-intl (`messages/en.json`, `messages/pt.json`) |
