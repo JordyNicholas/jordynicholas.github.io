@@ -50,5 +50,7 @@ Docs describe **this portfolio** (how to run it, how it is structured, why). The
 | [Sections](reference/sections.md) | Reference |
 | [Motion](reference/motion.md) | Reference |
 | [Accessibility](reference/accessibility.md) | Reference |
+| [Visual polish design](superpowers/specs/2026-12-14-visual-polish-design.md) | Spec |
+| [Visual polish plan](superpowers/plans/2026-12-14-visual-polish.md) | Plan |
 | [Why this portfolio shape](explanation/portfolio-v1.md) | Explanation |
 | [Why `data/` and `messages/`](explanation/content-boundaries.md) | Explanation |
