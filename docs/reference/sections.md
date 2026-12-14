@@ -6,6 +6,8 @@ How home-page sections are composed and what each owns.
 
 `app/[locale]/page.tsx` composes section components inside `PageContainer`. Each real section owns its `id` (nav hash target) and pulls copy from `messages/` + `app/data/` as needed.
 
+Desktop app bar highlights About · Projects · Contact; Experience / Education / Skills / Personal live under **More** (still in the mobile drawer). Prefer `SectionFrame` for shared section rhythm.
+
 ## Sections
 
 | Section | Component | `id` | Notes |
