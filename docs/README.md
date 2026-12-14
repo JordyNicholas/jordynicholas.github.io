@@ -46,5 +46,7 @@ Docs describe **this portfolio** (how to run it, how it is structured, why). The
 | [Theming](reference/theming.md) | Reference |
 | [CV downloads](reference/cv-downloads.md) | Reference |
 | [Internationalization](reference/i18n.md) | Reference |
+| [SEO metadata](reference/seo.md) | Reference |
+| [Sections](reference/sections.md) | Reference |
 | [Why this portfolio shape](explanation/portfolio-v1.md) | Explanation |
 | [Why `data/` and `messages/`](explanation/content-boundaries.md) | Explanation |

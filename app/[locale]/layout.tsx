@@ -1,7 +1,8 @@
 import "../globals.css";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { routing } from "@/i18n/routing";
 import { soraSans, sourceSans3 } from "@/theme/fonts";
@@ -12,8 +13,40 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jordynicholas.github.io";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: Pick<Props, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Meta" });
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: t("title"),
+    description: t("description"),
+    openGraph: {
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+      siteName: t("siteName"),
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+      type: "website",
+      url: `/${locale}`,
+    },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        en: "/en",
+        pt: "/pt",
+        "x-default": "/en",
+      },
+    },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
