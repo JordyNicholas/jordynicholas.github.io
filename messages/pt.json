@@ -15,7 +15,8 @@
     "personal": "Pessoal",
     "contact": "Contato",
     "cv": "CV",
-    "language": "Idioma"
+    "language": "Idioma",
+    "skipToContent": "Ir para o conteúdo"
   },
   "Shell": {
     "placeholder": "Placeholder — conteúdo em breve."
