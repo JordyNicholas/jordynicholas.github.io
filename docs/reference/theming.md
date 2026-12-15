@@ -8,6 +8,10 @@ Brand colors, status colors, surfaces, and typography live under `theme/`. The a
 
 Locked surfaces (v1.1 polish): dark background `#0F1419` / paper `#1A222C`; light background `#F7F9FC` / paper `#FFFFFF`. Primary remains `#1E90FF` (dark) / `#3D8FD9` (light).
 
+**Typography (blend craft):** Fraunces = display/brand · IBM Plex Sans = body/UI · IBM Plex Mono = accents. CSS vars: `--font-fraunces`, `--font-ibm-plex-sans`, `--font-ibm-plex-mono`.
+
+**Atmosphere:** `Atmosphere` is a fixed full-bleed radial/grain layer; `PageContainer` stays transparent so content does not paint a lighter “column.” Scrollbars are visually hidden via `html` + CssBaseline.
+
 ## Layout
 
 | File | Role |

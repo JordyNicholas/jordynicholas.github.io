@@ -18,36 +18,16 @@ export function HeroSection() {
     <Box
       component="section"
       id="hero"
-      sx={(theme) => ({
+      sx={{
         position: "relative",
-        scrollMarginTop: 96,
-        minHeight: { xs: "calc(100svh - 64px)", md: "calc(100svh - 88px)" },
+        scrollMarginTop: 80,
+        minHeight: { xs: "calc(100svh - 56px)", md: "calc(100svh - 72px)" },
         display: "flex",
         alignItems: "center",
         py: { xs: 8, md: 10 },
-        mx: { xs: -2, sm: -3 },
-        px: { xs: 2, sm: 3 },
         overflow: "hidden",
-        background:
-          theme.palette.mode === "dark"
-            ? `radial-gradient(70% 55% at 8% 20%, ${theme.palette.primary.main}33 0%, transparent 58%),
-               radial-gradient(50% 45% at 92% 70%, ${theme.palette.primary.main}14 0%, transparent 55%),
-               radial-gradient(40% 35% at 55% 0%, ${theme.palette.primary.main}0d 0%, transparent 50%),
-               linear-gradient(180deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 100%)`
-            : `radial-gradient(70% 55% at 8% 20%, ${theme.palette.primary.main}24 0%, transparent 58%),
-               radial-gradient(50% 45% at 92% 70%, ${theme.palette.primary.main}12 0%, transparent 55%),
-               linear-gradient(180deg, ${theme.palette.background.default} 0%, ${theme.palette.background.paper} 100%)`,
-        "&::after": {
-          content: '""',
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          opacity: theme.palette.mode === "dark" ? 0.35 : 0.2,
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E\")",
-          mixBlendMode: "overlay",
-        },
-      })}
+        background: "transparent",
+      }}
     >
       <Stack
         spacing={{ xs: 3, md: 3.5 }}
@@ -63,7 +43,7 @@ export function HeroSection() {
           <Typography
             component="h1"
             sx={{
-              fontFamily: `var(${fontVars.sora})`,
+              fontFamily: `var(${fontVars.fraunces})`,
               fontWeight: 700,
               letterSpacing: "-0.045em",
               fontSize: { xs: "3rem", sm: "4.25rem", md: "5.25rem" },
@@ -76,7 +56,8 @@ export function HeroSection() {
           <Typography
             component="p"
             sx={{
-              fontFamily: `var(${fontVars.sora})`,
+              fontFamily: `var(${fontVars.fraunces})`,
+              fontStyle: "italic",
               fontWeight: 500,
               color: "primary.main",
               mb: 3,

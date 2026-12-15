@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { routing } from "@/i18n/routing";
-import { soraSans, sourceSans3 } from "@/theme/fonts";
+import { fraunces, ibmPlexMono, ibmPlexSans } from "@/theme/fonts";
 import { ThemeRegistry } from "@/theme/ThemeRegistry";
 
 type Props = {
@@ -62,7 +62,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${soraSans.variable} ${sourceSans3.variable}`}
+      className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
         <AppRouterCacheProvider>

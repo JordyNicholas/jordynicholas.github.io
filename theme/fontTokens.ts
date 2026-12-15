@@ -6,8 +6,9 @@
  * only accepts literals at the loader call site).
  */
 export const fontVars = {
-  sora: "--font-sora-sans",
-  sourceSans3: "--font-source-sans-3",
+  fraunces: "--font-fraunces",
+  plexSans: "--font-ibm-plex-sans",
+  plexMono: "--font-ibm-plex-mono",
 } as const;
 
 export type FontVarName = (typeof fontVars)[keyof typeof fontVars];

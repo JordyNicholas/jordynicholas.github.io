@@ -19,7 +19,7 @@ Tutorial: [docs/tutorials/getting-started.md](docs/tutorials/getting-started.md)
 
 ## Stack
 
-Next.js · TypeScript · MUI · next-intl · Motion · Sora + Source Sans 3 (`next/font`)
+Next.js · TypeScript · MUI · next-intl · Motion · Fraunces + IBM Plex Sans/Mono (`next/font`)
 
 Reference: [docs/reference/stack.md](docs/reference/stack.md) · folders: [docs/reference/project-structure.md](docs/reference/project-structure.md).
 
