@@ -355,7 +355,7 @@
   },
   "Projects": {
     "title": "Projetos",
-    "intro": "Trabalho público selecionado — abra um card para a história completa.",
+    "intro": "Trabalho público que eu tô construindo ou já entreguei. Clica no card se quiser a história mais longa.",
     "status": {
       "ongoing": "Em andamento",
       "complete": "Concluído"
@@ -365,54 +365,51 @@
     "items": {
       "specwright": {
         "name": "Specwright",
-        "description": "Projeto de estudo multiagente que transforma intenção de produto bagunçada num SpecPack de engenharia com citações—requisitos, opções de arquitetura, riscos e esboço de implementação.",
+        "description": "Ferramenta de estudo que orquestra agentes de IA por um projeto de software—do prompt da ideia até proposta, arquitetura, requisitos e um team charter que você aceita—vira pasta de projeto e um ciclo de desenvolvimento. Agentes rascunham; você aceita. Não é um modelo de linguagem em si.",
         "bullets": [
-          "Foco produto/requisitos: intenção nebulosa → SpecPack estruturado (requisitos, opções de arquitetura, riscos, esboço de implementação)",
-          "Scaffold FastAPI no ar: quality gates e `/health`",
-          "Caminho do currículo: schemas de domínio, RAG híbrido + citações, crew CrewAI, supervisor LangGraph + HITL, evals/guardrails, demo React",
+          "Scaffold no ar hoje: quality gates FastAPI e `/health`—o product pass está especificado, ainda não construído",
+          "Caminho previsto: LangGraph ordena o trabalho, LangChain chama o modelo, e opcionalmente um crew CrewAI dentro de um estágio",
+          "Docs em Diátaxis; o trabalho ordenado mora no product backlog",
           "Portfólio de estudo em engenharia de IA—não é claim de SaaS em produção"
         ]
       },
       "tokenforge": {
         "name": "TokenForge",
-        "description": "AI Coding FinOps para empresa—detectar contexto caro e de baixo valor no IDE/repo, aplicar policy packs enxutos nativos do provedor e provar tokens/$ economizados.",
+        "description": "AI Coding FinOps pra times: pegar contexto caro e de baixo valor no IDE/repo, aplicar instruções enxutas nativas do provedor via adapters, e provar tokens/$ economizados. Categoria é FinOps—não memória de assistente.",
         "bullets": [
-          "Produto + system design: brief de categoria FinOps, solution design e board por fases (épicos/stories) antes do corte de MVP",
-          "Monorepo TypeScript: CLI de scan, extensão Context Guard (VS Code/Cursor), dashboard React de ROI",
           "Loop central: Token Risk → Policy Pack → Savings Proof",
-          "Scan heurístico por padrão; enriquecimento híbrido opcional via LLM (ex.: Ollama)",
-          "Ports-and-adapters: Detect/Prove agnósticos ao provedor; Fix pluga em Copilot, Cursor, Claude, generic"
+          "Monorepo TypeScript: CLI de scan, extensão Context Guard (VS Code/Cursor), dashboard React de ROI, risk-core compartilhado",
+          "Detect/Prove agnósticos ao provedor; Fix pluga em Copilot, Cursor, Claude/Codex ou generic",
+          "Scan heurístico por padrão; enriquecimento híbrido opcional via LLM local (ex.: Ollama)"
         ]
       },
       "keynest": {
         "name": "Keynest",
-        "description": "Libs de senha embutíveis mais o Keynest Manager—um vault que usa as mesmas APIs públicas que um integrador usaria (sem atalho privado).",
+        "description": "Vault de senha self-hosted (Manager) mais libs Java pra gerar, validar e criptografar senhas. O Manager deve chamar as mesmas APIs públicas que um integrador usaria—sem atalho privado.",
         "bullets": [
-          "Grooming de produto + ADRs: visão, threat model, roadmap por fases e decisões de cripto/policy escritas antes do build",
-          "Duas ofertas: Keynest Tools (libs Java: seal, policy, generate) e Manager (UI Angular + API Spring Boot)",
-          "Cripto de propósito chata: Argon2id, AES-256-GCM, policies de senha com schema",
-          "Auth + CRUD de vault selado no ar (H2 local / Postgres via Compose)",
-          "Ainda no roadmap: polish do shell Material, fluxos de notify/expiração, sample consumer, caminho de ship"
+          "Duas ofertas: Keynest Tools (libs Java) e Manager (UI Angular + API Spring Boot)",
+          "Cripto de propósito chata: Argon2id, selagem estilo AES, policies de senha com schema (ver docs de segurança)",
+          "Auth + CRUD de vault selado rodam local (Postgres no Compose ou H2 só na API)",
+          "Pacote publicado v0.1.1 sob Apache-2.0; docs cobrem modelo de segurança, keyring e runbooks de operação"
         ]
       },
       "monokitApi": {
         "name": "Monokit API",
-        "description": "Starter de API modular-monolith tipada—limites DDD/clean, contrato OpenAPI, pronto pra fork e crescer.",
+        "description": "Starter de API modular-monolith tipada—limites DDD/clean, Fastify + Prisma + Zod, contrato OpenAPI commitado, pronto pra fork e crescer.",
         "bullets": [
-          "Arquitetura de software como o produto: modular monolith DDD/clean com ADRs e rule book documentados",
-          "Módulos Fastify + Prisma + Zod com inversão de dependência (regra de negócio longe do framework)",
+          "Regra de negócio longe do framework via inversão de dependência; módulo dá pra extrair depois se precisar",
           "Auth multi-tenant, Postgres no Docker, filas BullMQ/Redis + worker opcionais",
-          "Contrato OpenAPI commitado consumido pelo Monokit Web",
-          "CLI de scaffold de módulo; extrai um bounded context depois se precisar sair do monolito"
+          "Contrato OpenAPI commitado e checado no CI; o Monokit Web consome",
+          "CLI de scaffold de módulo mais ADRs / rule book na docs"
         ]
       },
       "monokitWeb": {
         "name": "Monokit Web",
-        "description": "Console Next.js pareado com o Monokit API—cliente tipado via OpenAPI, fluxos de auth e tenant switcher pra exercitar multi-tenancy.",
+        "description": "Console Next.js pro Monokit API—cliente tipado via OpenAPI, auth, reports e tenant switcher pra exercitar multi-tenancy.",
         "bullets": [
           "Expõe health/ready/metrics, register/login/refresh, profile e reports",
-          "Tipos gerados do snapshot OpenAPI da API (sem duplicar shape na mão)",
-          "Dev: modo API direta; produção: BFF opcional com cookie httpOnly",
+          "Tipos gerados do snapshot OpenAPI da API—sem duplicar shape na mão",
+          "No dev dá pra falar direto com a API; em produção dá pra virar BFF com cookie httpOnly",
           "Shell mobile-friendly, dark mode do sistema, estados compartilhados de loading/erro/vazio"
         ]
       }
@@ -422,7 +419,7 @@
   },
   "Personal": {
     "title": "Pessoal",
-    "body": "Fora do trabalho eu tô fundo em retrogaming, fighting games e anime—o tipo de hobby que mantém reconhecimento de padrão afiado e build de madrugada estranhamente divertido. O site fica profissional de propósito; esse canto é só quem eu sou quando o IDE tá fechado.",
+    "body": "Fora do trabalho eu tô fundo em retrogaming, fighting games e anime. Mantém reconhecimento de padrão afiado e build de madrugada estranhamente divertido. O resto do site fica profissional de propósito—esse canto é só quem eu sou quando o IDE tá fechado.",
     "labels": {
       "retrogaming": "Retrogaming",
       "fightingGames": "Fighting games",
@@ -438,7 +435,7 @@
       "gitHub": "GitHub",
       "cv": "Baixar CV"
     },
-    "invite": "LinkedIn costuma ser o caminho mais fácil. Email, WhatsApp, GitHub e download do CV também estão aqui."
+    "invite": "Se quiser conversar, LinkedIn costuma ser o caminho mais fácil. E-mail, WhatsApp, GitHub e CV pra download também estão bem aqui."
   },
   "Footer": {
     "wordmark": "Jordy Nicholas",
