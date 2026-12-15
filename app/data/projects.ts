@@ -5,6 +5,7 @@ export type ProjectVisualKind =
   | "abstract-cli"
   | "abstract-vault"
   | "abstract-web"
+  | "abstract-studio"
   | "screenshot";
 
 export type StackScopeId =
@@ -16,7 +17,8 @@ export type StackScopeId =
   | "tooling"
   | "extension"
   | "crypto"
-  | "testing";
+  | "testing"
+  | "desktop";
 
 export type StackItem = {
   label: string;
@@ -34,6 +36,8 @@ export type Project = {
   slug: string;
   status: ProjectStatus;
   github: string;
+  /** Public live demo / product URL when one exists. */
+  liveUrl?: string;
   /** Scoped stack from each repo README — no invented tech. */
   stackGroups: readonly StackGroup[];
   family?: "monokit";
@@ -44,7 +48,137 @@ export type Project = {
   messageKey: `Projects.items.${string}`;
 };
 
+/**
+ * Showcase order: last push among curated repos
+ * (Keynest → Intro → Monokit-API → Specwright → TokenForge → Monokit-Web).
+ */
 export const projects: readonly Project[] = [
+  {
+    id: "keynest",
+    slug: "keynest",
+    status: "ongoing",
+    github: "https://github.com/JordyNicholas/Keynest",
+    liveUrl: "https://keynest-manager.vercel.app",
+    messageKey: "Projects.items.keynest",
+    visualKind: "abstract-vault",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "Java 21", iconId: "java" },
+          { label: "Spring Boot", iconId: "spring" },
+          { label: "Maven", iconId: "maven" },
+        ],
+      },
+      {
+        scope: "frontend",
+        items: [
+          { label: "Angular", iconId: "angular" },
+          { label: "Angular Material" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [{ label: "PostgreSQL", iconId: "postgresql" }],
+      },
+      {
+        scope: "infra",
+        items: [{ label: "Docker", iconId: "docker" }],
+      },
+      {
+        scope: "crypto",
+        items: [{ label: "Argon2id" }, { label: "AES-256-GCM" }],
+      },
+    ],
+  },
+  {
+    id: "intro",
+    slug: "intro",
+    status: "ongoing",
+    github: "https://github.com/JordyNicholas/Intro",
+    messageKey: "Projects.items.intro",
+    visualKind: "abstract-studio",
+    stackGroups: [
+      {
+        scope: "frontend",
+        items: [
+          { label: "SvelteKit", iconId: "svelte" },
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "UnoCSS" },
+          { label: "TipTap" },
+          { label: "Valibot" },
+        ],
+      },
+      {
+        scope: "desktop",
+        items: [{ label: "Tauri 2", iconId: "tauri" }],
+      },
+      {
+        scope: "tooling",
+        items: [
+          { label: "Bun", iconId: "bun" },
+          { label: "Vitest", iconId: "vitest" },
+          { label: "Playwright" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [{ label: "Drizzle" }, { label: "libSQL / Turso" }],
+      },
+      {
+        scope: "ai",
+        items: [
+          { label: "Gemini (BYOK)", iconId: "gemini" },
+          { label: "OpenAI (BYOK)" },
+          { label: "OpenRouter" },
+          { label: "Ollama", iconId: "ollama" },
+          { label: "Provider CLI (desktop)" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "monokit-api",
+    slug: "monokit-api",
+    status: "complete",
+    github: "https://github.com/JordyNicholas/Monokit-API",
+    messageKey: "Projects.items.monokitApi",
+    family: "monokit",
+    visualKind: "abstract-api",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "Node.js", iconId: "nodejs" },
+          { label: "Fastify", iconId: "fastify" },
+          { label: "Zod" },
+          { label: "Clean Architecture", iconId: "cleanArchitecture" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [
+          { label: "Prisma", iconId: "prisma" },
+          { label: "PostgreSQL", iconId: "postgresql" },
+          { label: "Redis", iconId: "redis" },
+          { label: "BullMQ" },
+        ],
+      },
+      {
+        scope: "infra",
+        items: [
+          { label: "Docker", iconId: "docker" },
+          { label: "OpenAPI", iconId: "openapi" },
+          { label: "OpenTelemetry" },
+        ],
+      },
+      {
+        scope: "testing",
+        items: [{ label: "Vitest", iconId: "vitest" }],
+      },
+    ],
+  },
   {
     id: "specwright",
     slug: "specwright",
@@ -93,7 +227,7 @@ export const projects: readonly Project[] = [
         items: [
           { label: "TypeScript", iconId: "typescript" },
           { label: "Node.js", iconId: "nodejs" },
-          { label: "Vitest" },
+          { label: "Vitest", iconId: "vitest" },
           { label: "Cypress", iconId: "cypress" },
         ],
       },
@@ -112,85 +246,6 @@ export const projects: readonly Project[] = [
       {
         scope: "ai",
         items: [{ label: "Ollama (optional)", iconId: "ollama" }],
-      },
-    ],
-  },
-  {
-    id: "keynest",
-    slug: "keynest",
-    status: "ongoing",
-    github: "https://github.com/JordyNicholas/Keynest",
-    messageKey: "Projects.items.keynest",
-    visualKind: "abstract-vault",
-    stackGroups: [
-      {
-        scope: "backend",
-        items: [
-          { label: "Java 21", iconId: "java" },
-          { label: "Spring Boot", iconId: "spring" },
-          { label: "Maven", iconId: "maven" },
-        ],
-      },
-      {
-        scope: "frontend",
-        items: [
-          { label: "Angular", iconId: "angular" },
-          { label: "Angular Material" },
-        ],
-      },
-      {
-        scope: "data",
-        items: [{ label: "PostgreSQL", iconId: "postgresql" }],
-      },
-      {
-        scope: "infra",
-        items: [{ label: "Docker", iconId: "docker" }],
-      },
-      {
-        scope: "crypto",
-        items: [{ label: "Argon2id" }, { label: "AES-256-GCM" }],
-      },
-    ],
-  },
-  {
-    id: "monokit-api",
-    slug: "monokit-api",
-    status: "complete",
-    github: "https://github.com/JordyNicholas/Monokit-API",
-    messageKey: "Projects.items.monokitApi",
-    family: "monokit",
-    visualKind: "abstract-api",
-    stackGroups: [
-      {
-        scope: "backend",
-        items: [
-          { label: "TypeScript", iconId: "typescript" },
-          { label: "Node.js", iconId: "nodejs" },
-          { label: "Fastify", iconId: "fastify" },
-          { label: "Zod" },
-          { label: "Clean Architecture", iconId: "cleanArchitecture" },
-        ],
-      },
-      {
-        scope: "data",
-        items: [
-          { label: "Prisma", iconId: "prisma" },
-          { label: "PostgreSQL", iconId: "postgresql" },
-          { label: "Redis", iconId: "redis" },
-          { label: "BullMQ" },
-        ],
-      },
-      {
-        scope: "infra",
-        items: [
-          { label: "Docker", iconId: "docker" },
-          { label: "OpenAPI", iconId: "openapi" },
-          { label: "OpenTelemetry" },
-        ],
-      },
-      {
-        scope: "testing",
-        items: [{ label: "Vitest" }],
       },
     ],
   },
@@ -216,7 +271,7 @@ export const projects: readonly Project[] = [
         scope: "tooling",
         items: [
           { label: "openapi-typescript", iconId: "openapi" },
-          { label: "Vitest" },
+          { label: "Vitest", iconId: "vitest" },
         ],
       },
     ],

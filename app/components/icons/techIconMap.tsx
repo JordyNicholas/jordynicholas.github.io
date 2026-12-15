@@ -10,10 +10,12 @@ import SchemaOutlinedIcon from "@mui/icons-material/SchemaOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import {
   SiAngular,
+  SiBun,
   SiCypress,
   SiDocker,
   SiFastapi,
   SiFastify,
+  SiGooglegemini,
   SiJavascript,
   SiJest,
   SiLangchain,
@@ -22,6 +24,7 @@ import {
   SiNodedotjs,
   SiOllama,
   SiOpenapiinitiative,
+  SiOpenjdk,
   SiPostgresql,
   SiPrisma,
   SiPython,
@@ -29,10 +32,12 @@ import {
   SiRedis,
   SiSpring,
   SiApachemaven,
+  SiSvelte,
   SiTailwindcss,
+  SiTauri,
   SiTypescript,
   SiVite,
-  SiOpenjdk,
+  SiVitest,
 } from "@icons-pack/react-simple-icons";
 import type { ComponentType, SVGProps } from "react";
 
@@ -75,6 +80,11 @@ export const techIconMap: Record<string, IconSource> = {
   cypress: { kind: "simple", Icon: SiCypress },
   ollama: { kind: "simple", Icon: SiOllama },
   langchain: { kind: "simple", Icon: SiLangchain },
+  svelte: { kind: "simple", Icon: SiSvelte },
+  bun: { kind: "simple", Icon: SiBun },
+  tauri: { kind: "simple", Icon: SiTauri },
+  vitest: { kind: "simple", Icon: SiVitest },
+  gemini: { kind: "simple", Icon: SiGooglegemini },
   langgraph: { kind: "mui", Icon: HubOutlinedIcon },
   eventDriven: { kind: "mui", Icon: HubOutlinedIcon },
   cleanArchitecture: { kind: "mui", Icon: ArchitectureOutlinedIcon },

@@ -412,6 +412,16 @@
           "No dev dá pra falar direto com a API; em produção dá pra virar BFF com cookie httpOnly",
           "Shell mobile-friendly, dark mode do sistema, estados compartilhados de loading/erro/vazio"
         ]
+      },
+      "intro": {
+        "name": "Intro",
+        "description": "Studio open source, desktop-first, que transforma um perfil em CVs e cartas sob medida—com IA sob o seu controle. Os fatos continuam seus: o modelo deve relacionar e reescrever, não inventar empregadores ou métricas.",
+        "bullets": [
+          "Ingestão de perfil por PDF/DOCX, URL ou colar; templates e builder em branco",
+          "Wizard de candidatura com pesquisa da empresa e aprovação antes de gerar",
+          "Edição TipTap e export DOCX/PDF; BYO Gemini, OpenAI, OpenRouter, Ollama ou CLI no desktop",
+          "Shell Tauri 2 com keychain do SO; também roda no browser"
+        ]
       }
     },
     "backToProjects": "Voltar aos projetos",
@@ -427,7 +437,8 @@
       "tooling": "Tooling",
       "extension": "Extensão",
       "crypto": "Cripto / segurança",
-      "testing": "Testes"
+      "testing": "Testes",
+      "desktop": "Desktop"
     }
   },
   "Personal": {

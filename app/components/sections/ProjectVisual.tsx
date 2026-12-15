@@ -26,6 +26,10 @@ const motif: Record<
     label: "WEB",
     lines: ["console", "typed client", "BFF?", "tenant ⇄"],
   },
+  "abstract-studio": {
+    label: "STUDIO",
+    lines: ["profile → CV", "BYO AI", "TipTap", "DOCX / PDF"],
+  },
 };
 
 type Props = {

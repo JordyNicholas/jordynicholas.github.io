@@ -412,6 +412,16 @@
           "Dev can talk to the API directly; production can flip to an httpOnly-cookie BFF",
           "Mobile-friendly shell, system dark mode, shared loading/error/empty states"
         ]
+      },
+      "intro": {
+        "name": "Intro",
+        "description": "Open-source, desktop-first studio that turns one profile into role-fit CVs and cover letters—with AI you control. Facts stay yours: the model is asked to relate and rephrase, not invent employers or metrics.",
+        "bullets": [
+          "Profile ingest from PDF/DOCX, URL, or paste; templates and blank builder",
+          "Application wizard with company research and approve-before-generate",
+          "TipTap editing plus DOCX/PDF export; BYO Gemini, OpenAI, OpenRouter, Ollama, or desktop CLI",
+          "Tauri 2 desktop shell with OS keychain; browser works too"
+        ]
       }
     },
     "backToProjects": "Back to projects",
@@ -427,7 +437,8 @@
       "tooling": "Tooling",
       "extension": "Extension",
       "crypto": "Crypto / security",
-      "testing": "Testing"
+      "testing": "Testing",
+      "desktop": "Desktop"
     }
   },
   "Personal": {
