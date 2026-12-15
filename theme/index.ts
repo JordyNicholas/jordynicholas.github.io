@@ -27,8 +27,18 @@ function focusComponents(primary: string) {
     },
     MuiCssBaseline: {
       styleOverrides: {
+        html: {
+          scrollbarWidth: "none",
+          "&::-webkit-scrollbar": {
+            width: 0,
+            height: 0,
+            display: "none",
+          },
+        },
         body: {
           scrollBehavior: "smooth",
+          // Full-bleed canvas — content width is PageContainer, not a painted column.
+          backgroundImage: "none",
         },
       },
     },
