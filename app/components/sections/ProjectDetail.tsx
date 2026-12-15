@@ -13,6 +13,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { IconChip } from "@/app/components/icons/IconChip";
 import type { Project } from "@/app/data/projects";
 import { ProjectStatusPill } from "./ProjectStatusPill";
 import { ProjectVisual } from "./ProjectVisual";
@@ -65,37 +66,29 @@ export function ProjectDetail({ project }: { project: Project }) {
         <ProjectStatusPill status={project.status} />
       </Stack>
 
-      <Typography
-        color="text.secondary"
-        sx={{
-          fontSize: { xs: "1.05rem", md: "1.15rem" },
-          lineHeight: 1.7,
-          maxWidth: "40em",
-        }}
-      >
-        {t(`${itemPath}.description`)}
-      </Typography>
-
-      <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
-        {bullets.map((bullet) => (
-          <ListItem
-            key={bullet.slice(0, 64)}
-            disableGutters
-            sx={{ display: "list-item", py: 0.4, pl: 0 }}
-          >
-            <ListItemText
-              primary={bullet}
-              slotProps={{
-                primary: {
-                  variant: "body2",
-                  color: "text.secondary",
-                  sx: { lineHeight: 1.55 },
-                },
-              }}
-            />
-          </ListItem>
-        ))}
-      </List>
+      <Box>
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: `var(${fontVars.fraunces})`,
+            fontWeight: 600,
+            mb: 1.5,
+            fontSize: "1.35rem",
+          }}
+        >
+          {t("overviewHeading")}
+        </Typography>
+        <Typography
+          color="text.secondary"
+          sx={{
+            fontSize: { xs: "1.05rem", md: "1.15rem" },
+            lineHeight: 1.7,
+            maxWidth: "42em",
+          }}
+        >
+          {t(`${itemPath}.description`)}
+        </Typography>
+      </Box>
 
       <Box>
         <Typography
@@ -104,18 +97,67 @@ export function ProjectDetail({ project }: { project: Project }) {
             fontFamily: `var(${fontVars.fraunces})`,
             fontWeight: 600,
             mb: 1.5,
-            fontSize: "1.25rem",
+            fontSize: "1.35rem",
+          }}
+        >
+          {t("whatsInItHeading")}
+        </Typography>
+        <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
+          {bullets.map((bullet) => (
+            <ListItem
+              key={bullet.slice(0, 64)}
+              disableGutters
+              sx={{ display: "list-item", py: 0.4, pl: 0 }}
+            >
+              <ListItemText
+                primary={bullet}
+                slotProps={{
+                  primary: {
+                    variant: "body2",
+                    color: "text.secondary",
+                    sx: { lineHeight: 1.55 },
+                  },
+                }}
+              />
+            </ListItem>
+          ))}
+        </List>
+      </Box>
+
+      <Box>
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: `var(${fontVars.fraunces})`,
+            fontWeight: 600,
+            mb: 2.5,
+            fontSize: "1.35rem",
           }}
         >
           {t("stackHeading")}
         </Typography>
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{ letterSpacing: "0.01em", lineHeight: 1.7 }}
-        >
-          {project.stack.join(" · ")}
-        </Typography>
+        <Stack spacing={2.5}>
+          {project.stackGroups.map((group) => (
+            <Box key={group.scope}>
+              <Typography
+                variant="overline"
+                color="text.secondary"
+                sx={{ display: "block", mb: 1.25, letterSpacing: "0.08em" }}
+              >
+                {t(`stackScopes.${group.scope}`)}
+              </Typography>
+              <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }}>
+                {group.items.map((item) => (
+                  <IconChip
+                    key={`${group.scope}-${item.label}`}
+                    label={item.label}
+                    iconId={item.iconId}
+                  />
+                ))}
+              </Stack>
+            </Box>
+          ))}
+        </Stack>
       </Box>
 
       <MuiLink

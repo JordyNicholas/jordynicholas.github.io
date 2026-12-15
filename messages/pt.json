@@ -415,7 +415,20 @@
       }
     },
     "backToProjects": "Voltar aos projetos",
-    "stackHeading": "Stack"
+    "stackHeading": "Stack por escopo",
+    "overviewHeading": "Visão geral",
+    "whatsInItHeading": "O que tem dentro",
+    "stackScopes": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "data": "Dados",
+      "infra": "Infra / DevOps",
+      "ai": "IA / agentes",
+      "tooling": "Tooling",
+      "extension": "Extensão",
+      "crypto": "Cripto / segurança",
+      "testing": "Testes"
+    }
   },
   "Personal": {
     "title": "Pessoal",
