@@ -1,165 +1,96 @@
 "use client";
 
-import {
-  Box,
-  Divider,
-  Link,
-  List,
-  ListItem,
-  ListItemText,
-  Stack,
-  Typography,
-} from "@mui/material";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Box, Stack, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { projects, type Project } from "@/app/data/projects";
 import { ProjectStatusPill } from "./ProjectStatusPill";
+import { ProjectVisual } from "./ProjectVisual";
 import { SectionFrame } from "./SectionFrame";
+import { fontVars } from "@/theme/fontTokens";
 
-function ProjectBody({
-  project,
-  t,
-  featured = false,
-}: {
-  project: Project;
-  t: ReturnType<typeof useTranslations<"Projects">>;
-  featured?: boolean;
-}) {
+function ProjectCard({ project }: { project: Project }) {
+  const t = useTranslations("Projects");
   const itemPath = project.messageKey.replace(/^Projects\./, "");
-  const bullets = t.raw(`${itemPath}.bullets`) as string[];
 
   return (
-    <Stack spacing={featured ? 2.25 : 1.75}>
-      <Stack
-        direction="row"
-        spacing={1.25}
-        useFlexGap
-        sx={{ alignItems: "center", flexWrap: "wrap" }}
+    <Link
+      href={`/projects/${project.slug}`}
+      style={{ textDecoration: "none", color: "inherit", display: "block" }}
+    >
+      <Box
+        sx={{
+          borderRadius: 2,
+          transition: "transform 180ms ease",
+          "&:hover": {
+            transform: "translateY(-3px)",
+          },
+          "a:focus-visible &": {
+            outline: "2px solid",
+            outlineColor: "primary.main",
+            outlineOffset: 3,
+          },
+        }}
       >
-        <Typography
-          component="h3"
-          sx={{
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
-            fontSize: featured
-              ? { xs: "1.75rem", md: "2.25rem" }
-              : { xs: "1.25rem", md: "1.4rem" },
-            lineHeight: 1.15,
-          }}
+        <ProjectVisual project={project} />
+        <Stack
+          direction="row"
+          spacing={1.25}
+          useFlexGap
+          sx={{ alignItems: "center", flexWrap: "wrap", mt: 1.75 }}
         >
-          {t(`${itemPath}.name`)}
-        </Typography>
-        <ProjectStatusPill status={project.status} />
-      </Stack>
-
-      <Typography
-        color="text.secondary"
-        sx={{
-          lineHeight: 1.7,
-          maxWidth: featured ? "40em" : "36em",
-          fontSize: featured ? { xs: "1.05rem", md: "1.125rem" } : "0.95rem",
-        }}
-      >
-        {t(`${itemPath}.description`)}
-      </Typography>
-
-      <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
-        {bullets.map((bullet) => (
-          <ListItem
-            key={bullet.slice(0, 64)}
-            disableGutters
-            sx={{ display: "list-item", py: 0.35, pl: 0 }}
+          <Typography
+            component="h3"
+            sx={{
+              fontFamily: `var(${fontVars.fraunces})`,
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              fontSize: { xs: "1.2rem", md: "1.35rem" },
+              lineHeight: 1.2,
+            }}
           >
-            <ListItemText
-              primary={bullet}
-              slotProps={{
-                primary: {
-                  variant: "body2",
-                  color: "text.secondary",
-                  sx: { lineHeight: 1.55 },
-                },
-              }}
-            />
-          </ListItem>
-        ))}
-      </List>
-
-      <Typography
-        variant="body2"
-        color="text.secondary"
-        sx={{ letterSpacing: "0.01em", opacity: 0.9 }}
-      >
-        {project.stack.join(" · ")}
-      </Typography>
-
-      <Link
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        underline="hover"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 0.5,
-          fontWeight: 700,
-          width: "fit-content",
-          pt: 0.5,
-        }}
-      >
-        {t("github")}
-        <OpenInNewIcon fontSize="inherit" />
-      </Link>
-    </Stack>
+            {t(`${itemPath}.name`)}
+          </Typography>
+          <ProjectStatusPill status={project.status} />
+        </Stack>
+      </Box>
+    </Link>
   );
 }
 
 export function ProjectsSection() {
   const t = useTranslations("Projects");
+
   const standalone = projects.filter((project) => project.family !== "monokit");
   const monokit = projects.filter((project) => project.family === "monokit");
-  const [featured, ...rest] = standalone;
 
   return (
     <SectionFrame id="projects" title={t("title")} intro={t("intro")}>
       <Stack spacing={5}>
-        {featured ? (
-          <Box
-            component="article"
-            sx={{
-              py: { xs: 1, md: 2 },
-              pr: { md: 4 },
-            }}
-          >
-            <ProjectBody project={featured} t={t} featured />
-          </Box>
-        ) : null}
-
-        {rest.length > 0 ? (
-          <>
-            <Divider />
-            <Box
-              sx={{
-                display: "grid",
-                gap: { xs: 4, md: 5 },
-                gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-              }}
-            >
-              {rest.map((project) => (
-                <Box key={project.id} component="article">
-                  <ProjectBody project={project} t={t} />
-                </Box>
-              ))}
-            </Box>
-          </>
-        ) : null}
+        <Box
+          sx={{
+            display: "grid",
+            gap: { xs: 3.5, md: 4 },
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "1fr 1fr",
+              md: "1fr 1fr 1fr",
+            },
+          }}
+        >
+          {standalone.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </Box>
 
         <Box>
           <Typography
             component="h3"
             sx={{
-              fontWeight: 700,
+              fontFamily: `var(${fontVars.fraunces})`,
+              fontWeight: 600,
               letterSpacing: "-0.02em",
-              fontSize: "1.35rem",
+              fontSize: "1.5rem",
               mb: 3,
             }}
           >
@@ -168,14 +99,12 @@ export function ProjectsSection() {
           <Box
             sx={{
               display: "grid",
-              gap: { xs: 4, md: 5 },
+              gap: { xs: 3.5, md: 4 },
               gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
             }}
           >
             {monokit.map((project) => (
-              <Box key={project.id} component="article">
-                <ProjectBody project={project} t={t} />
-              </Box>
+              <ProjectCard key={project.id} project={project} />
             ))}
           </Box>
         </Box>

@@ -13,7 +13,7 @@ Delivery board: [Portfolio v1 Delivery](https://github.com/users/JordyNicholas/p
 | UI | MUI + Emotion (`@mui/material`, `@mui/material-nextjs`) |
 | i18n | next-intl (`messages/en.json`, `messages/pt.json`) |
 | Animation | Motion (`motion`) |
-| Fonts | Sora + Source Sans 3 via `next/font/google` |
+| Fonts | Fraunces + IBM Plex Sans + IBM Plex Mono via `next/font/google` |
 
 Tailwind may still appear from the `create-next-app` scaffold until the MUI theme owns layout chrome.
 

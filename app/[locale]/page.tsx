@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
+import { Atmosphere } from "@/app/components/layout/Atmosphere";
 import { AppShell } from "@/app/components/layout/AppShell";
 import PageContainer from "@/app/components/layout/PageContainer";
+import { SiteFooter } from "@/app/components/layout/SiteFooter";
 import { Reveal } from "@/app/components/motion/Reveal";
 import { AboutSection } from "@/app/components/sections/AboutSection";
 import { ContactSection } from "@/app/components/sections/ContactSection";
@@ -21,12 +23,13 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      <Atmosphere />
       <AppShell />
       <PageContainer
         component="main"
         id="main-content"
         tabIndex={-1}
-        sx={{ outline: "none" }}
+        sx={{ position: "relative", zIndex: 1, outline: "none", bgcolor: "transparent" }}
       >
         <HeroSection />
         <Reveal>
@@ -51,6 +54,7 @@ export default async function HomePage({ params }: Props) {
           <ContactSection />
         </Reveal>
       </PageContainer>
+      <SiteFooter />
     </>
   );
 }
