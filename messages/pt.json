@@ -365,62 +365,87 @@
     "items": {
       "specwright": {
         "name": "Specwright",
-        "description": "Ferramenta de estudo que orquestra agentes de IA por um projeto de software—do prompt da ideia até proposta, arquitetura, requisitos e um team charter que você aceita—vira pasta de projeto e um ciclo de desenvolvimento. Agentes rascunham; você aceita. Não é um modelo de linguagem em si.",
-        "bullets": [
-          "Scaffold no ar hoje: quality gates FastAPI e `/health`—o product pass está especificado, ainda não construído",
-          "Caminho previsto: LangGraph ordena o trabalho, LangChain chama o modelo, e opcionalmente um crew CrewAI dentro de um estágio",
-          "Docs em Diátaxis; o trabalho ordenado mora no product backlog",
-          "Portfólio de estudo em engenharia de IA—não é claim de SaaS em produção"
+        "description": "Transformar ideia vaga em proposta, arquitetura, requisitos e charter aceitos costuma virar pilha de chat. Specwright é ferramenta de estudo que orquestra agentes de IA nesse caminho até uma pasta de projeto legível e um ciclo de desenvolvimento—agentes redigem, você aceita. Não é um modelo de linguagem. Estudo solo de AI engineering.",
+        "features": [
+          "Scaffold hoje: quality gates FastAPI e `/health`",
+          "Caminho pretendido: LangGraph pra ordenar, LangChain pra chamar o modelo, CrewAI opcional dentro de um estágio",
+          "Docs no mapa Diátaxis (tutoriais, how-to, referência, explanation)",
+          "Backlog de produto guarda o trabalho ordenado do pass ainda não construído"
+        ],
+        "statusDetail": "Scaffold de estudo em andamento. `/health` e quality gates no ar; o pass de produto está especificado em docs e backlog—ainda não construído. Não é claim de SaaS em produção.",
+        "roadmap": [
+          "Entregar o pass de produto do backlog (proposta → arquitetura → requisitos → charter → ciclo)",
+          "Ligar de verdade os estágios LangGraph / LangChain / CrewAI opcional",
+          "UI React listada como roadmap no repo—ainda não existe"
         ]
       },
       "tokenforge": {
         "name": "TokenForge",
-        "description": "AI Coding FinOps pra times: pegar contexto caro e de baixo valor no IDE/repo, aplicar instruções enxutas nativas do provedor via adapters, e provar tokens/$ economizados. Categoria é FinOps—não memória de assistente.",
-        "bullets": [
+        "description": "Time sangra token em contexto caro e de baixo valor no IDE/repo. TokenForge é AI Coding FinOps: detecta Token Risk, aplica Policy Packs nativos do provedor e prova tokens/$ economizados—independente de qual agente de código você usa. Categoria é FinOps, não memória de assistente. Monorepo solo / formato hackathon.",
+        "features": [
           "Loop central: Token Risk → Policy Pack → Savings Proof",
-          "Monorepo TypeScript: CLI de scan, extensão Context Guard (VS Code/Cursor), dashboard React de ROI, risk-core compartilhado",
-          "Detect/Prove agnósticos ao provedor; Fix pluga em Copilot, Cursor, Claude/Codex ou generic",
-          "Scan heurístico por padrão; enriquecimento híbrido opcional via LLM local (ex.: Ollama)"
-        ]
+          "Workspaces TypeScript: CLI scanner, extensão Context Guard (VS Code/Cursor), dashboard ROI em React, risk-core compartilhado",
+          "Detect/Prove agnósticos de provedor; adapters de Fix pra Copilot, Cursor, Claude/Codex ou genérico",
+          "Scan padrão só heurística; enrich híbrido opcional via LLM local (ex.: Ollama)",
+          "Fixtures de demo, workflow prove-monthly e docs do board no repo"
+        ],
+        "statusDetail": "Completo em relação ao loop MVP (scan → apply/init → prove no dashboard). Extensão e caminho híbrido documentados; trate números de ROI como demo/cenário até importar um scan real."
       },
       "keynest": {
         "name": "Keynest",
-        "description": "Vault de senha self-hosted (Manager) mais libs Java pra gerar, validar e criptografar senhas. O Manager deve chamar as mesmas APIs públicas que um integrador usaria—sem atalho privado.",
-        "bullets": [
+        "description": "Quem quer gerar, validar e guardar senhas sem entregar tudo a um cofre na nuvem precisa de algo self-hosted. Keynest é isso: bibliotecas Java pra embutir, mais o Manager—UI Angular e API Spring Boot que chamam os mesmos endpoints públicos que um integrador usaria. Build solo; cripto propositalmente chata.",
+        "features": [
           "Duas ofertas: Keynest Tools (libs Java) e Manager (UI Angular + API Spring Boot)",
-          "Cripto de propósito chata: Argon2id, selagem estilo AES, policies de senha com schema (ver docs de segurança)",
-          "Auth + CRUD de vault selado rodam local (Postgres no Compose ou H2 só na API)",
-          "Pacote publicado v0.1.1 sob Apache-2.0; docs cobrem modelo de segurança, keyring e runbooks de operação"
+          "Auth, CRUD de vault selado, gerar/checar senha, fluxos de expiry e rotação",
+          "Vault gerenciado no servidor: chaves por usuário envolvidas por keyring fora do DB—não é zero-knowledge; labels/URLs/usuários ficam metadata em texto",
+          "Selagem Argon2id e AES-256-GCM; políticas de senha com schema; export `.keynest` com passphrase",
+          "Roda local com Docker Compose (API + Postgres) ou H2 só na API; Manager Web na Vercel"
+        ],
+        "statusDetail": "Em andamento. Pacote Apache-2.0 v0.1.1 publicado; docs em main também cobrem o que ainda não saiu. Demo do Manager no ar—use como trial, não como cofre de credencial real.",
+        "roadmap": [
+          "Manter modelo de segurança, keyring e runbooks alinhados às mudanças ainda não lançadas do Manager",
+          "Explicações opcionais de política via IA ficam atrás das suas credenciais de provedor; verificação live-provider ainda pendente"
         ]
       },
       "monokitApi": {
         "name": "Monokit API",
-        "description": "Starter de API modular-monolith tipada—limites DDD/clean, Fastify + Prisma + Zod, contrato OpenAPI commitado, pronto pra fork e crescer.",
-        "bullets": [
-          "Regra de negócio longe do framework via inversão de dependência; módulo dá pra extrair depois se precisar",
+        "description": "API greenfield costuma grudar regra de negócio no framework até ninguém conseguir mexer. Monokit API é um starter de modular monolith tipado—limites DDD/clean, Fastify + Prisma + Zod, OpenAPI commitado—pra forkar, aprender as costuras e extrair módulo depois se precisar. Boilerplate solo.",
+        "features": [
+          "Lógica de negócio fora do framework via inversão de dependência",
           "Auth multi-tenant, Postgres no Docker, filas BullMQ/Redis + worker opcionais",
-          "Contrato OpenAPI commitado e checado no CI; o Monokit Web consome",
-          "CLI de scaffold de módulo mais ADRs / rule book na docs"
-        ]
+          "Contrato OpenAPI commitado e checado no CI; Monokit Web consome o snapshot",
+          "CLI de scaffold de módulo mais ADRs, rule book, docs de segurança e ops"
+        ],
+        "statusDetail": "Completo como baseline de ensino/starter. Pronto pra forkar e crescer; não é SaaS hospedado."
       },
       "monokitWeb": {
         "name": "Monokit Web",
-        "description": "Console Next.js pro Monokit API—cliente tipado via OpenAPI, auth, reports e tenant switcher pra exercitar multi-tenancy.",
-        "bullets": [
+        "description": "Contrato de API que ninguém exercita na UI apodrece fácil. Monokit Web é o console Next.js da Monokit API—cliente tipado via OpenAPI, auth, reports e switcher de tenant—pra o contrato commitado continuar honesto. Companheiro solo do starter da API.",
+        "features": [
           "Expõe health/ready/metrics, register/login/refresh, profile e reports",
           "Tipos gerados do snapshot OpenAPI da API—sem duplicar shape na mão",
           "No dev dá pra falar direto com a API; em produção dá pra virar BFF com cookie httpOnly",
           "Shell mobile-friendly, dark mode do sistema, estados compartilhados de loading/erro/vazio"
-        ]
+        ],
+        "statusDetail": "Completo como console companheiro da Monokit API. Pareie local com CORS e seed de tenant da API; modo BFF é o default mais próximo de produção."
       },
       "intro": {
         "name": "Intro",
-        "description": "Studio open source, desktop-first, que transforma um perfil em CVs e cartas sob medida—com IA sob o seu controle. Os fatos continuam seus: o modelo deve relacionar e reescrever, não inventar empregadores ou métricas.",
-        "bullets": [
-          "Ingestão de perfil por PDF/DOCX, URL ou colar; templates e builder em branco",
-          "Wizard de candidatura com pesquisa da empresa e aprovação antes de gerar",
-          "Edição TipTap e export DOCX/PDF; BYO Gemini, OpenAI, OpenRouter, Ollama ou CLI no desktop",
-          "Shell Tauri 2 com keychain do SO; também roda no browser"
+        "description": "Chatbot inventa empregador e métrica; SaaS de currículo trava o prompt. Intro é um studio open source, desktop-first (browser também roda) que transforma um perfil em CVs e cartas sob medida—com IA sob o seu controle. O modelo deve relacionar e reescrever a partir da sua evidência, não inventar fato. Produto solo.",
+        "features": [
+          "Ingestão de perfil por PDF/DOCX, URL (best-effort) ou colar—com normalize opcional via LLM",
+          "Modelos de CV: templates curados, builder em branco ou upload mapeado pra schema de seções",
+          "Candidaturas: URL/colar da vaga, pesquisa da empresa, aprovar fatos antes de gerar",
+          "Gera CV e/ou carta com edição TipTap; export DOCX, PDF e impressão",
+          "Wizard de IA: Gemini, OpenAI, OpenRouter, Ollama, CLI no desktop ou Manual—com teste de conexão",
+          "Shell Tauri 2, keychain do SO; sync opcional Drizzle/libSQL quando configurado"
+        ],
+        "statusDetail": "Em andamento rumo ao primeiro release. O fluxo do studio roda local; os blockers públicos do roadmap ainda fecham o pacote Windows/Ubuntu e a qualidade do documento.",
+        "roadmap": [
+          "Baseline de qualidade e evals held-out pra rascunhos Manual vs assistido EN/PT",
+          "Persistência de layout em edit/export (A4 e US Letter) e templates com referência",
+          "Intake recuperável, limites de etapa validados e propostas de edição revisáveis",
+          "Revisão de confiança no release, diagnóstico de inferência, pass de UX do desk e verificação de instalador"
         ]
       }
     },
