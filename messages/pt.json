@@ -54,7 +54,30 @@
       "Eu não subi pela rampa típica de júnior de software. Por anos estive na Iochpe-Maxion—operações, liderança de time, inovação e melhoria de processos com produção e parceiros, além de suporte de infraestrutura de TI. Quando o \"sistema\" é uma linha de fábrica, downtime tem custo bem real. Isso me ensinou como trabalho multifuncional de verdade acontece: melhoria contínua e excelência operacional, manutenção, produção, TI, liderança, fornecedores. Ainda molda como eu construo software. Busco impacto que dá pra medir, playbook que outra pessoa consegue rodar, e cabeça firme quando a coisa aperta.",
       "Hoje estou em Cruzeiro, São Paulo. Aberto a vaga remota de Software Engineer no Brasil, em Portugal, e com time de NA/EU quando o overlap diário faz sentido. Português é nativo, inglês é fluente—incluindo C1 na Bayswater—e espanhol é limitado, mas dá pra usar. Jogos retrô, jogos de luta e anime ficam na parte pessoal deste site; aqui só digo que isso me mantém curioso e afiado de um jeito saudável.",
       "Se quiser conversar, LinkedIn costuma ser o caminho mais fácil. E-mail, WhatsApp, GitHub e CV pra download também estão aqui."
-    ]
+    ],
+    "panels": {
+      "engineer": {
+        "title": "Engenheiro",
+        "blurb": "A maior parte do meu trabalho vive em AWS cloud-native: React e Next.js na frente, TypeScript e Node.js por baixo, e peças serverless—Lambda, Step Functions, API Gateway, Aurora/RDS—amarradas com CDK. Prefiro designs event-driven, alarmes claros e contratos honestos entre UI e API.",
+        "chips": [
+          "AWS Serverless",
+          "TypeScript",
+          "React / Next.js",
+          "Event-driven",
+          "Clean Architecture"
+        ]
+      },
+      "builder": {
+        "title": "Builder e lead",
+        "blurb": "Eu não vim pela rampa clássica de junior. Anos na Iochpe-Maxion—operações, liderança de time, melhoria de processo com produção e parceiros—me ensinaram como o trabalho cross-functional acontece quando downtime tem custo real. Busco impacto mensurável e playbooks que outras pessoas consigam rodar.",
+        "chips": [
+          "Team lead",
+          "Excelência operacional",
+          "Cross-functional",
+          "Playbooks"
+        ]
+      }
+    }
   },
   "Experience": {
     "title": "Experiência",
@@ -261,7 +284,7 @@
   },
   "Projects": {
     "title": "Projetos",
-    "intro": "Trabalho público selecionado — o que é, o que tem dentro, e onde abrir.",
+    "intro": "Trabalho público selecionado — abra um card para a história completa.",
     "status": {
       "ongoing": "Em andamento",
       "complete": "Concluído"
@@ -322,7 +345,9 @@
           "Shell mobile-friendly, dark mode do sistema, estados compartilhados de loading/erro/vazio"
         ]
       }
-    }
+    },
+    "backToProjects": "Voltar aos projetos",
+    "stackHeading": "Stack"
   },
   "Personal": {
     "title": "Pessoal",
@@ -334,13 +359,20 @@
     }
   },
   "Contact": {
-    "title": "Contato",
+    "title": "Fale comigo",
     "links": {
       "linkedIn": "LinkedIn",
       "email": "E-mail",
       "whatsApp": "WhatsApp",
       "gitHub": "GitHub",
       "cv": "Baixar CV"
-    }
+    },
+    "invite": "LinkedIn costuma ser o caminho mais fácil. Email, WhatsApp, GitHub e download do CV também estão aqui."
+  },
+  "Footer": {
+    "wordmark": "Jordy Nicholas",
+    "menu": "Menu",
+    "contact": "Contato",
+    "backToTop": "Voltar ao topo"
   }
 }

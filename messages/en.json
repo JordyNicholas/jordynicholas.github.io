@@ -54,7 +54,30 @@
       "I didn't come up the usual junior-dev ramp. For years I was at Iochpe-Maxion—operations, leading a team, innovation and process improvement with production and partners, plus IT infrastructure support. When the \"system\" is a factory line, downtime has a very real cost. That taught me how cross-functional work actually happens: continuous improvement and operational excellence, maintenance, production, IT, leadership, suppliers. It still shapes how I build software. I aim for impact you can measure, playbooks other people can run, and a steady head when things get loud.",
       "These days I'm in Cruzeiro, São Paulo. I'm open to remote Software Engineer roles in Brazil, Portugal, and with NA/EU teams when the daily overlap makes sense. Portuguese is native, English is fluent—including C1 at Bayswater—and Spanish is limited but usable. Retro games, fighting games, and anime live in the personal section of this site; here I'll just say they keep me curious and competitively sharp in a good way.",
       "If you want to chat, LinkedIn is usually the easiest. Email, WhatsApp, GitHub, and a CV download are here too."
-    ]
+    ],
+    "panels": {
+      "engineer": {
+        "title": "Engineer",
+        "blurb": "Most of my work lives on cloud-native AWS: React and Next.js up front, TypeScript and Node.js underneath, and serverless pieces—Lambda, Step Functions, API Gateway, Aurora/RDS—tied together with CDK. I prefer event-driven designs, clear alarms, and honest UI↔API contracts.",
+        "chips": [
+          "AWS Serverless",
+          "TypeScript",
+          "React / Next.js",
+          "Event-driven",
+          "Clean Architecture"
+        ]
+      },
+      "builder": {
+        "title": "Builder & lead",
+        "blurb": "I did not come up the usual junior-dev ramp. Years at Iochpe-Maxion—operations, leading a team, process improvement with production and partners—taught me how cross-functional work happens when downtime has a real cost. I aim for impact you can measure and playbooks other people can run.",
+        "chips": [
+          "Team lead",
+          "Ops excellence",
+          "Cross-functional",
+          "Playbooks"
+        ]
+      }
+    }
   },
   "Experience": {
     "title": "Experience",
@@ -261,7 +284,7 @@
   },
   "Projects": {
     "title": "Projects",
-    "intro": "Selected public work — what it is, what’s inside, and where to open it.",
+    "intro": "Selected public work — open a card for the full story.",
     "status": {
       "ongoing": "Ongoing",
       "complete": "Complete"
@@ -322,7 +345,9 @@
           "Mobile-friendly shell, system dark mode, shared loading/error/empty states"
         ]
       }
-    }
+    },
+    "backToProjects": "Back to projects",
+    "stackHeading": "Stack"
   },
   "Personal": {
     "title": "Personal",
@@ -334,13 +359,20 @@
     }
   },
   "Contact": {
-    "title": "Contact",
+    "title": "Get in Touch",
     "links": {
       "linkedIn": "LinkedIn",
       "email": "Email",
       "whatsApp": "WhatsApp",
       "gitHub": "GitHub",
       "cv": "Download CV"
-    }
+    },
+    "invite": "LinkedIn is usually easiest. Email, WhatsApp, GitHub, and a CV download are here too."
+  },
+  "Footer": {
+    "wordmark": "Jordy Nicholas",
+    "menu": "Menu",
+    "contact": "Contact",
+    "backToTop": "Back to top"
   }
 }
