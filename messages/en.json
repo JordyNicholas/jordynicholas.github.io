@@ -157,50 +157,50 @@
         "position": "Software Engineer",
         "dates": "Jun 2026 – Sep 2026 (4 months)",
         "location": "Campinas, SP, Brazil · Remote",
-        "description": "This was the continuation of the same US identity-validation platform after Encora was acquired by Coforge. Same mission-critical work, same sensitive PII and strict SLAs—I kept building in the AWS Serverless stack with TypeScript, Node.js, and React: auth controls, data-export pipelines, and CI/CD that could survive production.",
+        "description": "Coforge acquired Encora, and I stayed on the same US identity-validation platform. Same mission-critical work, same sensitive PII and tight SLAs—I kept shipping on AWS Serverless with TypeScript, Node.js, and React: auth, export pipelines, and CI/CD built for production.",
         "bullets": [
-          "I built a secure PII extraction and export path with AWS Lambda and OpenSSL, plus a Python + Secrets Manager decryption flow so government-side consumers could take B2B credentials without us getting sloppy with secrets.",
-          "I put a custom Lambda Authorizer in front of API Gateway so B2B integrations hitting Amazon RDS (PostgreSQL) had real auth and access control—not a hope-and-pray header check.",
-          "I broke apart legacy monolithic Java 17 Lambdas into TypeScript/Node.js microservices on Step Functions. Clean Architecture wasn't decoration there: it standardized how we handled sensitive payloads and finally made those credential-validation flows observable end to end.",
-          "I reworked GitLab CI/CD around an isolated artifact lifecycle in JFrog Artifactory—test vs production publishing separated—so we could validate dependencies safely, version cleanly, and keep LTS packages stable for production.",
-          "On the UI side I refactored legacy workflows into React/MUI components, backed by Jest and Cypress, with IaC through AWS CDK and CloudFormation so the infra moved with the feature instead of trailing behind it."
+          "I built a secure PII extraction and export path with AWS Lambda and OpenSSL, plus a Python + Secrets Manager decryption flow so government-side B2B consumers get credentials without us getting sloppy with secrets.",
+          "I wired a custom Lambda Authorizer in front of API Gateway so integrations hitting Amazon RDS (PostgreSQL) get real auth and access control—not a hope-and-pray header check.",
+          "I split legacy monolithic Java 17 Lambdas into TypeScript/Node.js microservices on Step Functions. Clean Architecture wasn't decoration: it standardized sensitive payloads and finally made credential-validation flows observable end to end.",
+          "I reworked GitLab CI/CD around an isolated artifact lifecycle in JFrog Artifactory—test vs production publishing separated—so we validate dependencies safely, version cleanly, and keep LTS packages stable in production.",
+          "On the UI side I turned legacy workflows into React/MUI components with Jest and Cypress behind them, and shipped IaC with AWS CDK and CloudFormation so infra moves with the feature instead of trailing it."
         ]
       },
       "encoraSpecialist": {
         "position": "Software Engineer (Software Development Specialist)",
         "dates": "Sep 2025 – Jun 2026 (10 months)",
         "location": "Campinas, SP, Brazil · Remote",
-        "description": "I was a core contributor on a highly critical US data-validation platform, owning backend reliability and scalability. TypeScript and AWS Serverless, high-volume traffic, strict SLAs, concurrency that could bite you, and maintenance that had to stay zero-downtime.",
+        "description": "I was a core contributor on a US data-validation platform and owned backend reliability and scale. TypeScript and AWS Serverless, high-volume traffic, tight SLAs, concurrency that can bite, and maintenance that had to stay zero-downtime.",
         "bullets": [
-          "I led a zero-downtime PostgreSQL upgrade from 15.12 to 17.7 on a 1.5TB+ Aurora database so we could unlock integrations with US state government documentation systems. We turned it into a Blue/Green playbook with AWS CDK and the RDS Console and finished in a week—about half the original deadline.",
-          "I built a stateful, recursive Lambda setup to work around timeout limits and batch-terminate 30,000+ stuck Step Functions. It slipped past enterprise CLI restrictions, unblocked CloudFormation deletes, and cut new production environment setup from about five days to under four hours.",
-          "I pulled biometric fraud-detection (credential image comparison) off brittle synchronous calls into an event-driven design with SQS and WebSockets—parallel queue validation, real-time responses to the user, and a system that still held up when a lot of emissions hit at once.",
+          "I led a zero-downtime PostgreSQL upgrade from 15.12 to 17.7 on a 1.5TB+ Aurora database to unlock integrations with US state government documentation systems. We turned it into a Blue/Green playbook with AWS CDK and the RDS Console and finished in a week—about half the original deadline.",
+          "I built a stateful, recursive Lambda setup to work around timeout limits and batch-terminate 30,000+ stuck Step Functions. It got past enterprise CLI restrictions, unblocked CloudFormation deletes, and cut new production environment setup from about five days to under four hours.",
+          "I moved biometric fraud detection (credential image comparison) off brittle synchronous calls into an event-driven design with SQS and WebSockets—parallel queue validation, real-time responses, and a system that still held up when emissions piled on.",
           "I centralized observability with a CDK-provisioned microservice for CloudWatch alarms across APIs, Step Functions, and SQS, splitting 4XX, 5XX, and timeout paths so we weren't staring at one noisy bucket.",
-          "I kept IaC governance on CloudFormation and still worked full-stack on React when UI improvements needed to land beside the backend structural work."
+          "I kept IaC governance on CloudFormation and still jumped in full-stack on React when UI changes needed to land next to backend structural work."
         ]
       },
       "encoraSe": {
         "position": "Software Engineer",
         "dates": "Mar 2024 – Sep 2025 (1 yr 7 mo)",
         "location": "Campinas, SP, Brazil · Remote",
-        "description": "I joined the foundational engineering team to build a new secure data-validation platform for the US market—greenfield TypeScript, Node.js, and React on AWS Serverless—meant to replace a legacy Java SE 7 monolith that had no real frontend framework, struggled on performance, and was still running in production. I worked fullstack: UI pages from the lead designer's specs, services and utilities behind them, and the infrastructure that held it together.",
+        "description": "I joined the foundational engineering team building a new secure data-validation platform for the US—greenfield TypeScript, Node.js, and React on AWS Serverless—to replace a legacy Java SE 7 monolith with no real frontend framework, weak performance, still running in production. I worked fullstack: UI from the lead designer's specs, services behind it, and the infrastructure holding it together.",
         "bullets": [
-          "I built a fully automated, event-driven ETL pipeline to parse, map, and migrate millions of JSON records out of the legacy world into the new structure—orchestrated with S3, EventBridge, and Step Functions.",
-          "I hardened those pipelines with automated EventBridge retries, DLQs with error logging in S3, and live CloudWatch monitoring so failures didn't just disappear into the void.",
-          "I helped set engineering standards across the new microservices: a global error handler, shared Lambda wrappers, and unified mocks so unit tests could scale with the codebase instead of fighting it.",
-          "I delivered platform slices end-to-end as a fullstack engineer—Node.js REST APIs and Next.js/React pages implemented from the lead designer's UI—partnering with UX and QA to stabilize flows and kill nasty integration bugs.",
-          "I also kept cloud ops moving day to day, managing resources through CloudFormation, plus shared utilities and infra pieces the services depended on."
+          "I built a fully automated, event-driven ETL pipeline to parse, map, and migrate millions of JSON records from the legacy world into the new structure—orchestrated with S3, EventBridge, and Step Functions.",
+          "I hardened those pipelines with automated EventBridge retries, DLQs with error logging in S3, and live CloudWatch monitoring so failures didn't vanish into the void.",
+          "I helped set engineering standards on the new microservices: a global error handler, shared Lambda wrappers, and unified mocks so unit tests could scale with the codebase instead of fighting it.",
+          "I delivered platform slices end to end—Node.js REST APIs and Next.js/React pages from the lead designer's UI—working with UX and QA to stabilize flows and kill nasty integration bugs.",
+          "I also kept cloud ops moving day to day through CloudFormation, plus shared utilities and infra pieces the services depended on."
         ]
       },
       "maxionInnovation": {
         "position": "Innovation and Process Improvement Specialist (iAdvocate)",
         "dates": "Jan 2022 – Mar 2024 (2 yr 3 mo)",
         "location": "Cruzeiro, SP, Brazil · On-site",
-        "description": "I was part of the plant's Innovation and CI/OE specialists team—internally an iAdvocate. My job was to educate and train people on the floor and in leadership so they could design real plans: line and process improvements, new-product thinking, and ideas that could open opportunities for the plant. That meant running sessions with operational teams and leadership on methods they could actually use, and sitting with supplier and partner companies to map joint ventures and integrations that made Maxion show up as innovative—including industry events like FENATRAN and Agrishow, and get-togethers with innovation teams from other Maxion plants.",
+        "description": "I was on the plant's Innovation and CI/OE specialist team—internally, an iAdvocate. I trained people on the floor and in leadership to build real plans: line and process improvements, new-product thinking, ideas that open opportunities for the plant. That meant sessions with ops and leadership on methods they could actually use, and time with suppliers and partners mapping joint ventures and integrations that made Maxion show up as innovative—industry events like FENATRAN and Agrishow, and meetups with innovation teams from other Maxion plants.",
         "bullets": [
-          "I trained plant audiences on Design Thinking, the 4 Lenses of Innovation, brainstorming, PDCA, DMAIC, and other tools aimed at improvement plans and cost reduction—sized from small CI/OE and supplier groups to larger production and admin cohorts (working alongside CI/OE, maintenance, production lines of roughly 10–40 people, IT, leadership, and partners such as BASF, PPG, and Sherwin-Williams).",
-          "I facilitated working sessions where ops and leadership turned those methods into concrete initiatives on the Agricultural, Tubeless, and Inner Tubed wheels lines (top coat, welding, rolling, assembly) and in administrative workflows—not theater, plans people could run.",
-          "I represented the plant in external innovation conversations: mapping joint-venture and integration initiatives with other companies, showing up at events like FENATRAN and Agrishow, and aligning with innovation teams from other Maxion sites on the same goals.",
+          "I trained plant audiences on Design Thinking, the 4 Lenses of Innovation, brainstorming, PDCA, DMAIC, and other tools for improvement plans and cost reduction—from small CI/OE and supplier groups to larger production and admin cohorts (alongside CI/OE, maintenance, production lines of roughly 10–40 people, IT, leadership, and partners such as BASF, PPG, and Sherwin-Williams).",
+          "I facilitated working sessions where ops and leadership turned those methods into concrete initiatives on the Agricultural, Tubeless, and Inner Tubed wheels lines (top coat, welding, rolling, assembly) and in admin workflows—not theater, plans people could run.",
+          "I represented the plant in external innovation conversations: joint-venture and integration initiatives with other companies, events like FENATRAN and Agrishow, and alignment with innovation teams from other Maxion sites.",
           "Cross-functional improvement work I helped drive cut costs by at least BRL 3–5 million across cost, rework, safety, OEE, and process optimization. Specific innovation mechanics stay under NDA; the outcome is what I can share."
         ]
       },
@@ -208,11 +208,11 @@
         "position": "Team Lead",
         "dates": "Oct 2019 – Mar 2024 (4 yr 6 mo)",
         "location": "Cruzeiro, SP, Brazil · On-site",
-        "description": "As Team Lead for the agricultural top-coat painting team, I owned the KPIs that actually ran the shift—safety, productivity (OEE), rework, cost-reduction projects (CRP), and continuous improvement. I was accountable for daily, monthly, and annual production targets: keep the line effective, keep rework down, and make improvement stick. A big part of the job was leading the team and running brainstorming sessions—mostly PDCA and DMAIC—to ship changes on safety, capacity, and process. Card title is Team Lead on purpose: this was people and results leadership on that line.",
+        "description": "As Team Lead for the agricultural top-coat painting team, I owned the KPIs that ran the shift—safety, productivity (OEE), rework, cost-reduction projects (CRP), and continuous improvement. I was on the hook for daily, monthly, and annual production targets: keep the line effective, rework down, improvement sticking. A big chunk of the job was leading the team and running brainstorming—mostly PDCA and DMAIC—to ship safety, capacity, and process changes. The card says Team Lead on purpose: people and results leadership on that line.",
         "bullets": [
-          "I managed the team's KPI stack end to end—safety, OEE, rework, CRPs, and continuous improvement—against daily, monthly, and annual production targets, pushing for max operational effectiveness with as little rework as we could get away with.",
-          "I led brainstorming and improvement cycles with the team using PDCA and DMAIC (and related methods) to design and implement changes focused on safety, higher production capacity, and process optimization.",
-          "Under that leadership the agricultural top-coat painting team was recognized among the best production teams at the Cruzeiro plant two years running—3rd place in 2021, 1st place in 2022 at the Maxion Team Awards—while delivering high-impact CRPs with more than BRL 8 million in accumulated savings.",
+          "I managed the team's KPI stack end to end—safety, OEE, rework, CRPs, and continuous improvement—against daily, monthly, and annual targets, pushing for max operational effectiveness with as little rework as we could get.",
+          "I led brainstorming and improvement cycles with the team using PDCA and DMAIC (and related methods) to design and implement changes on safety, higher production capacity, and process optimization.",
+          "Under that leadership the agricultural top-coat painting team ranked among the best production teams at the Cruzeiro plant two years running—3rd in 2021, 1st in 2022 at the Maxion Team Awards—while delivering high-impact CRPs with more than BRL 8 million in accumulated savings.",
           "From 2022 to 2024 I also held concurrent plant roles—Innovation and Process Improvement Specialist and (in 2023) IT Infrastructure Support Analyst—alongside line leadership."
         ]
       },
@@ -220,11 +220,11 @@
         "position": "IT Infrastructure Support Analyst",
         "dates": "May 2023 – Dec 2023 (8 months)",
         "location": "Cruzeiro, SP, Brazil · On-site",
-        "description": "I gave on-site support for the plant's IT infrastructure—network assets, enterprise hardware maintenance, and keeping both production lines and admin areas running. Same plant, different hat: when access, devices, or tickets broke, that was my lane.",
+        "description": "On-site support for the plant's IT infrastructure—network assets, enterprise hardware maintenance, keeping production lines and admin areas up. Same plant, different hat: when access, devices, or tickets broke, that was my lane.",
         "bullets": [
           "I automated day-to-day network ops with PowerShell (ISE) scripts—batch user migration and fast device mapping on servers—so repetitive work didn't eat the whole shift.",
           "I managed access and governance in Microsoft Active Directory: user classifications, security groups, and folder-level restrictions on local servers.",
-          "I took service requests and incidents through ServiceNow helpdesk, resolving issues against the plant's SLAs instead of letting tickets rot."
+          "I handled service requests and incidents through the ServiceNow helpdesk, resolving against the plant's SLAs instead of letting tickets rot."
         ]
       }
     }
@@ -237,11 +237,11 @@
         "degree": "Lato Sensu Postgraduate, Software Engineering",
         "period": "Mar 2024 – Sep 2025",
         "grade": "10",
-        "description": "I used this specialization to put a solid academic and methodological floor under the market experience I was already living. The program covered the full software lifecycle—from architecture through infrastructure governance and quality—not slide-deck theory alone.",
+        "description": "I took this specialization to put a solid academic and methodological floor under the market experience I was already living day to day. The program ran the full software lifecycle—architecture through infrastructure governance and quality—not slide-deck theory.",
         "focus": [
-          "Front-end and back-end architecture—advanced patterns for designing and shipping scalable apps.",
-          "DevOps culture, infrastructure management, and software testing aimed at resilient deploys.",
-          "Requirements engineering, UX design, and agile management so technical work stays tied to business need.",
+          "Front-end and back-end architecture—patterns for designing and shipping apps that can grow.",
+          "DevOps culture, infrastructure management, and software testing aimed at deploys that survive reality.",
+          "Requirements engineering, UX design, and agile management so technical work stays tied to what the business actually needs.",
           "The engineer's responsibility—ethical and social impact of technology, debated for real, not as a checkbox."
         ]
       },
@@ -250,9 +250,9 @@
         "degree": "Bachelor, Computer Engineering",
         "period": "2019 – 2023",
         "grade": "10",
-        "description": "The bachelor's gave me an analytical base—exact sciences plus pillars like data structures, distributed systems, cloud, and AI. I applied software engineering, IoT, and HCI ideas in projects aimed at accessibility and sustainability.",
+        "description": "The bachelor's gave me an analytical base—exact sciences plus data structures, distributed systems, cloud, and AI. I applied software engineering, IoT, and HCI in projects aimed at accessibility and sustainability.",
         "highlights": [
-          "Embedded systems in C (Arduino): a smart cane with sensors to help visually impaired people, and an automated waste-collection prototype for small condominiums.",
+          "Embedded systems in C (Arduino): a smart cane with sensors for visually impaired people, and an automated waste-collection prototype for small condominiums.",
           "A Python chatbot wired to web UIs (HTML/CSS/JS) to guide and support visually impaired users on e-commerce sites.",
           "A B2B web platform for trading waste between companies—tech in service of reverse logistics."
         ]
@@ -262,18 +262,18 @@
         "degree": "General Standard Course — C1 English",
         "period": "Jul 2023 – Aug 2023",
         "grade": "C1 (CEFR)",
-        "description": "International immersion at Bayswater in Liverpool to push English proficiency and fluency. I finished certified at C1 (Advanced) on the CEFR—the level I lean on every day with US and European teams.",
+        "description": "International immersion at Bayswater in Liverpool to push English proficiency and fluency. I finished certified at C1 (Advanced) on the CEFR—the level I use every day with US and European teams.",
         "focus": [
-          "Speaking & listening: fluency for complex ideas; precision for nuance, idiom, and accents in real-time talk.",
-          "Reading & writing: docs of all kinds; clear, cohesive writing with grammar and a corporate register that doesn't sound stiff.",
-          "Mediation & language resources: cultural bridging and a wider vocabulary so international work stays fluid and assertive."
+          "Speaking and listening: fluency for complex ideas; precision for nuance, idiom, and accents in real-time conversation.",
+          "Reading and writing: all kinds of docs; clear, cohesive writing with grammar that doesn't sound stiff in a corporate setting.",
+          "Mediation and language resources: cultural bridging and a wider vocabulary so international work stays fluid and assertive."
         ]
       },
       "etec": {
         "school": "ETEC – Escola Técnica Estadual de São Paulo",
         "degree": "Technician, Information Technology",
         "period": "2015 – 2016",
-        "description": "Technical high-school path in IT—early hands-on with systems and the habit of fixing things when they break."
+        "description": "Technical high-school track in IT—early hands-on with systems and the habit of fixing things when they break."
       }
     }
   },
