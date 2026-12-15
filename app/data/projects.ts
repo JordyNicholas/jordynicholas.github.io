@@ -7,13 +7,35 @@ export type ProjectVisualKind =
   | "abstract-web"
   | "screenshot";
 
+export type StackScopeId =
+  | "backend"
+  | "frontend"
+  | "data"
+  | "infra"
+  | "ai"
+  | "tooling"
+  | "extension"
+  | "crypto"
+  | "testing";
+
+export type StackItem = {
+  label: string;
+  iconId?: string;
+};
+
+export type StackGroup = {
+  scope: StackScopeId;
+  items: readonly StackItem[];
+};
+
 export type Project = {
   id: string;
   /** URL segment under `/[locale]/projects/[slug]`. */
   slug: string;
   status: ProjectStatus;
   github: string;
-  stack: string[];
+  /** Scoped stack from each repo README — no invented tech. */
+  stackGroups: readonly StackGroup[];
   family?: "monokit";
   visualKind: ProjectVisualKind;
   /** Public path under `/public` when `visualKind` is `screenshot`. */
@@ -30,18 +52,32 @@ export const projects: readonly Project[] = [
     github: "https://github.com/JordyNicholas/Specwright",
     messageKey: "Projects.items.specwright",
     visualKind: "abstract-cli",
-    stack: [
-      "Python",
-      "FastAPI",
-      "Pydantic",
-      "uv",
-      "pytest",
-      "Ruff",
-      "mypy",
-      "LangGraph",
-      "CrewAI",
-      "RAG",
-      "React (roadmap)",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "Python", iconId: "python" },
+          { label: "FastAPI", iconId: "fastapi" },
+          { label: "Pydantic" },
+          { label: "uv" },
+          { label: "pytest" },
+          { label: "Ruff" },
+          { label: "mypy" },
+        ],
+      },
+      {
+        scope: "ai",
+        items: [
+          { label: "LangGraph", iconId: "langgraph" },
+          { label: "LangChain", iconId: "langchain" },
+          { label: "CrewAI" },
+          { label: "RAG" },
+        ],
+      },
+      {
+        scope: "frontend",
+        items: [{ label: "React (roadmap)", iconId: "react" }],
+      },
     ],
   },
   {
@@ -51,16 +87,32 @@ export const projects: readonly Project[] = [
     github: "https://github.com/JordyNicholas/TokenForge",
     messageKey: "Projects.items.tokenforge",
     visualKind: "abstract-cli",
-    stack: [
-      "TypeScript",
-      "Node.js",
-      "Vite",
-      "React",
-      "MUI",
-      "VS Code Extension API",
-      "Cypress",
-      "Vitest",
-      "Ollama (optional)",
+    stackGroups: [
+      {
+        scope: "tooling",
+        items: [
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "Node.js", iconId: "nodejs" },
+          { label: "Vitest" },
+          { label: "Cypress", iconId: "cypress" },
+        ],
+      },
+      {
+        scope: "frontend",
+        items: [
+          { label: "React", iconId: "react" },
+          { label: "Vite", iconId: "vite" },
+          { label: "MUI", iconId: "mui" },
+        ],
+      },
+      {
+        scope: "extension",
+        items: [{ label: "VS Code Extension API" }],
+      },
+      {
+        scope: "ai",
+        items: [{ label: "Ollama (optional)", iconId: "ollama" }],
+      },
     ],
   },
   {
@@ -70,16 +122,34 @@ export const projects: readonly Project[] = [
     github: "https://github.com/JordyNicholas/Keynest",
     messageKey: "Projects.items.keynest",
     visualKind: "abstract-vault",
-    stack: [
-      "Java 21",
-      "Spring Boot",
-      "Maven",
-      "Angular",
-      "Angular Material",
-      "PostgreSQL",
-      "Docker",
-      "Argon2id",
-      "AES-256-GCM",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "Java 21", iconId: "java" },
+          { label: "Spring Boot", iconId: "spring" },
+          { label: "Maven", iconId: "maven" },
+        ],
+      },
+      {
+        scope: "frontend",
+        items: [
+          { label: "Angular", iconId: "angular" },
+          { label: "Angular Material" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [{ label: "PostgreSQL", iconId: "postgresql" }],
+      },
+      {
+        scope: "infra",
+        items: [{ label: "Docker", iconId: "docker" }],
+      },
+      {
+        scope: "crypto",
+        items: [{ label: "Argon2id" }, { label: "AES-256-GCM" }],
+      },
     ],
   },
   {
@@ -90,19 +160,38 @@ export const projects: readonly Project[] = [
     messageKey: "Projects.items.monokitApi",
     family: "monokit",
     visualKind: "abstract-api",
-    stack: [
-      "TypeScript",
-      "Node.js",
-      "Fastify",
-      "Prisma",
-      "PostgreSQL",
-      "Zod",
-      "BullMQ",
-      "Redis",
-      "Docker",
-      "OpenAPI",
-      "OpenTelemetry",
-      "Vitest",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "Node.js", iconId: "nodejs" },
+          { label: "Fastify", iconId: "fastify" },
+          { label: "Zod" },
+          { label: "Clean Architecture", iconId: "cleanArchitecture" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [
+          { label: "Prisma", iconId: "prisma" },
+          { label: "PostgreSQL", iconId: "postgresql" },
+          { label: "Redis", iconId: "redis" },
+          { label: "BullMQ" },
+        ],
+      },
+      {
+        scope: "infra",
+        items: [
+          { label: "Docker", iconId: "docker" },
+          { label: "OpenAPI", iconId: "openapi" },
+          { label: "OpenTelemetry" },
+        ],
+      },
+      {
+        scope: "testing",
+        items: [{ label: "Vitest" }],
+      },
     ],
   },
   {
@@ -113,13 +202,23 @@ export const projects: readonly Project[] = [
     messageKey: "Projects.items.monokitWeb",
     family: "monokit",
     visualKind: "abstract-web",
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "openapi-typescript",
-      "Vitest",
+    stackGroups: [
+      {
+        scope: "frontend",
+        items: [
+          { label: "Next.js", iconId: "nextjs" },
+          { label: "React", iconId: "react" },
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "Tailwind CSS", iconId: "tailwind" },
+        ],
+      },
+      {
+        scope: "tooling",
+        items: [
+          { label: "openapi-typescript", iconId: "openapi" },
+          { label: "Vitest" },
+        ],
+      },
     ],
   },
 ] as const;
@@ -128,6 +227,13 @@ export type ProjectId = (typeof projects)[number]["id"];
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+/** Flat labels for any caller that still wants a simple list. */
+export function flatStackLabels(project: Project): string[] {
+  return project.stackGroups.flatMap((group) =>
+    group.items.map((item) => item.label),
+  );
 }
 
 /** Convention path under `public/projects/` once a real print is dropped in. */
