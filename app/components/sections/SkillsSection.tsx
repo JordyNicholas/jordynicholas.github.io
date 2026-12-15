@@ -1,12 +1,12 @@
 "use client";
 
-import { Box, Chip, Stack, Typography } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
-import {
-  skillGroups,
-  type SkillChip,
-} from "@/app/data/skills";
+import { IconChip } from "@/app/components/icons/IconChip";
+import { iconIdForSkillChip } from "@/app/components/icons/skillIconIds";
+import { skillGroups, type SkillChip } from "@/app/data/skills";
 import { SectionFrame } from "./SectionFrame";
+import { fontVars } from "@/theme/fontTokens";
 
 function chipLabel(
   chip: SkillChip,
@@ -28,9 +28,14 @@ export function SkillsSection() {
           <Box key={group.id} component="section" aria-labelledby={`skills-${group.id}`}>
             <Typography
               id={`skills-${group.id}`}
-              variant="h6"
               component="h3"
-              sx={{ fontWeight: 700, mb: 2.5, letterSpacing: "-0.01em" }}
+              sx={{
+                fontFamily: `var(${fontVars.fraunces})`,
+                fontWeight: 600,
+                fontSize: "1.25rem",
+                mb: 2.5,
+                letterSpacing: "-0.02em",
+              }}
             >
               {t(group.titleKey.replace(/^Skills\./, "") as never)}
             </Typography>
@@ -51,20 +56,10 @@ export function SkillsSection() {
                     sx={{ flexWrap: "wrap" }}
                   >
                     {subgroup.chips.map((chip) => (
-                      <Chip
+                      <IconChip
                         key={chip.id}
                         label={chipLabel(chip, t)}
-                        size="small"
-                        variant="outlined"
-                        sx={{
-                          borderRadius: 1,
-                          border: "none",
-                          bgcolor: (theme) =>
-                            theme.palette.mode === "dark"
-                              ? "rgba(255,255,255,0.04)"
-                              : "rgba(26,34,44,0.04)",
-                          color: "text.secondary",
-                        }}
+                        iconId={iconIdForSkillChip(chip)}
                       />
                     ))}
                   </Stack>
