@@ -129,3 +129,11 @@ export type ProjectId = (typeof projects)[number]["id"];
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
+
+/** Convention path under `public/projects/` once a real print is dropped in. */
+export function projectScreenshotPath(
+  slug: string,
+  ext: "png" | "webp" | "jpg" = "png",
+): string {
+  return `/projects/${slug}.${ext}`;
+}

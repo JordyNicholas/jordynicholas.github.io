@@ -2,6 +2,7 @@
 
 import { Box, Stack, Typography } from "@mui/material";
 import { site } from "@/app/data/site";
+import { Link } from "@/i18n/navigation";
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
@@ -55,8 +56,8 @@ export function AppShell() {
           }}
         >
           <Typography
-            component="a"
-            href="#hero"
+            component={Link}
+            href="/"
             sx={{
               flexGrow: { xs: 1, md: 0 },
               mr: { md: 0.5 },

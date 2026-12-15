@@ -5,6 +5,7 @@ import { Box, ButtonBase, Menu, MenuItem, Stack } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTranslations } from "next-intl";
 import { moreNavItems, primaryNavItems } from "@/app/data/nav";
+import { Link } from "@/i18n/navigation";
 
 const linkSx = {
   minHeight: 40,
@@ -33,6 +34,7 @@ export function DesktopNav() {
       {primaryNavItems.map((item) => (
         <ButtonBase
           key={item.id}
+          component={Link}
           href={item.href}
           sx={linkSx}
         >
@@ -72,7 +74,7 @@ export function DesktopNav() {
         {moreNavItems.map((item) => (
           <MenuItem
             key={item.id}
-            component="a"
+            component={Link}
             href={item.href}
             onClick={() => setAnchorEl(null)}
             sx={{ fontSize: "0.9rem" }}
@@ -81,7 +83,6 @@ export function DesktopNav() {
           </MenuItem>
         ))}
       </Menu>
-      {/* spacer for layout balance on wide screens */}
       <Box sx={{ display: "none" }} />
     </Stack>
   );

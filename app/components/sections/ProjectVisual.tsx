@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import type { Project, ProjectVisualKind } from "@/app/data/projects";
@@ -33,37 +34,13 @@ type Props = {
   featured?: boolean;
 };
 
-/**
- * Honest project card face: real screenshot when provided, else abstract identity art.
- */
-export function ProjectVisual({ project, featured = false }: Props) {
-  const height = featured ? { xs: 220, md: 320 } : { xs: 180, md: 200 };
-
-  if (project.visualKind === "screenshot" && project.imageSrc) {
-    return (
-      <Box
-        sx={{
-          position: "relative",
-          width: "100%",
-          height,
-          borderRadius: 2,
-          overflow: "hidden",
-          bgcolor: "background.paper",
-        }}
-      >
-        <Image
-          src={project.imageSrc}
-          alt=""
-          fill
-          sizes="(max-width: 900px) 100vw, 50vw"
-          style={{ objectFit: "cover" }}
-        />
-      </Box>
-    );
-  }
-
-  const kind =
-    project.visualKind === "screenshot" ? "abstract-web" : project.visualKind;
+function AbstractFace({
+  kind,
+  height,
+}: {
+  kind: Exclude<ProjectVisualKind, "screenshot">;
+  height: { xs: number; md: number };
+}) {
   const art = motif[kind];
 
   return (
@@ -135,4 +112,57 @@ export function ProjectVisual({ project, featured = false }: Props) {
       />
     </Box>
   );
+}
+
+/**
+ * Honest project card face: real screenshot when provided, else abstract identity art.
+ * If a screenshot fails to load, falls back to abstract so cards never look broken.
+ */
+export function ProjectVisual({ project, featured = false }: Props) {
+  const height = featured ? { xs: 220, md: 320 } : { xs: 180, md: 200 };
+  const [shotFailed, setShotFailed] = useState(false);
+
+  const fallbackKind: Exclude<ProjectVisualKind, "screenshot"> =
+    project.visualKind === "screenshot"
+      ? project.family === "monokit"
+        ? project.id.includes("api")
+          ? "abstract-api"
+          : "abstract-web"
+        : project.id === "keynest"
+          ? "abstract-vault"
+          : "abstract-cli"
+      : project.visualKind;
+
+  const showShot =
+    project.visualKind === "screenshot" &&
+    Boolean(project.imageSrc) &&
+    !shotFailed;
+
+  if (showShot && project.imageSrc) {
+    return (
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          height,
+          borderRadius: 2,
+          overflow: "hidden",
+          bgcolor: "background.paper",
+          border: "1px solid",
+          borderColor: "divider",
+        }}
+      >
+        <Image
+          src={project.imageSrc}
+          alt=""
+          fill
+          sizes="(max-width: 900px) 100vw, 50vw"
+          style={{ objectFit: "cover" }}
+          onError={() => setShotFailed(true)}
+        />
+      </Box>
+    );
+  }
+
+  return <AbstractFace kind={fallbackKind} height={height} />;
 }
