@@ -6,7 +6,7 @@ import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
 import { fontVars } from "@/theme/fontTokens";
 
 /**
- * Editorial portfolio hero — left-weighted, atmospheric, no SaaS chip row.
+ * Editorial portfolio hero — centered composition (Marcos-style), atmospheric.
  * Visible on first paint (no opacity-0 Motion).
  */
 export function HeroSection() {
@@ -24,9 +24,11 @@ export function HeroSection() {
         minHeight: { xs: "calc(100svh - 56px)", md: "calc(100svh - 72px)" },
         display: "flex",
         alignItems: "center",
+        justifyContent: "center",
         py: { xs: 8, md: 10 },
         overflow: "hidden",
         background: "transparent",
+        textAlign: "center",
       }}
     >
       <Stack
@@ -34,12 +36,13 @@ export function HeroSection() {
         sx={{
           position: "relative",
           zIndex: 1,
-          maxWidth: { xs: "100%", md: "38rem" },
+          maxWidth: { xs: "100%", md: "40rem" },
           width: "100%",
-          mr: { md: "auto" },
+          mx: "auto",
+          alignItems: "center",
         }}
       >
-        <Box>
+        <Box sx={{ width: "100%" }}>
           <Typography
             component="h1"
             sx={{
@@ -73,7 +76,8 @@ export function HeroSection() {
             sx={{
               fontSize: { xs: "1.1rem", md: "1.25rem" },
               lineHeight: 1.75,
-              maxWidth: "32em",
+              maxWidth: "34em",
+              mx: "auto",
             }}
           >
             {t("headline")}
@@ -84,7 +88,12 @@ export function HeroSection() {
           direction={{ xs: "column", sm: "row" }}
           spacing={{ xs: 2, sm: 3 }}
           useFlexGap
-          sx={{ alignItems: { xs: "stretch", sm: "center" }, pt: 1 }}
+          sx={{
+            alignItems: "center",
+            justifyContent: "center",
+            pt: 1,
+            width: "100%",
+          }}
         >
           <Button
             href="#projects"
@@ -94,7 +103,6 @@ export function HeroSection() {
               minHeight: 48,
               px: 2.75,
               fontWeight: 700,
-              alignSelf: { xs: "stretch", sm: "flex-start" },
             }}
           >
             {t("cta.viewProjects")}
@@ -102,7 +110,7 @@ export function HeroSection() {
           <Stack
             direction="row"
             spacing={2.5}
-            sx={{ alignItems: "center", flexWrap: "wrap" }}
+            sx={{ alignItems: "center", justifyContent: "center", flexWrap: "wrap" }}
           >
             <Link
               href={cvHref}
