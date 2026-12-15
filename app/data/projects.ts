@@ -1,11 +1,23 @@
 export type ProjectStatus = "ongoing" | "complete";
 
+export type ProjectVisualKind =
+  | "abstract-api"
+  | "abstract-cli"
+  | "abstract-vault"
+  | "abstract-web"
+  | "screenshot";
+
 export type Project = {
   id: string;
+  /** URL segment under `/[locale]/projects/[slug]`. */
+  slug: string;
   status: ProjectStatus;
   github: string;
   stack: string[];
   family?: "monokit";
+  visualKind: ProjectVisualKind;
+  /** Public path under `/public` when `visualKind` is `screenshot`. */
+  imageSrc?: string;
   /** Prefix for next-intl keys, e.g. `Projects.items.specwright`. */
   messageKey: `Projects.items.${string}`;
 };
@@ -13,9 +25,11 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     id: "specwright",
+    slug: "specwright",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Specwright",
     messageKey: "Projects.items.specwright",
+    visualKind: "abstract-cli",
     stack: [
       "Python",
       "FastAPI",
@@ -32,9 +46,11 @@ export const projects: readonly Project[] = [
   },
   {
     id: "tokenforge",
+    slug: "tokenforge",
     status: "complete",
     github: "https://github.com/JordyNicholas/TokenForge",
     messageKey: "Projects.items.tokenforge",
+    visualKind: "abstract-cli",
     stack: [
       "TypeScript",
       "Node.js",
@@ -49,9 +65,11 @@ export const projects: readonly Project[] = [
   },
   {
     id: "keynest",
+    slug: "keynest",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Keynest",
     messageKey: "Projects.items.keynest",
+    visualKind: "abstract-vault",
     stack: [
       "Java 21",
       "Spring Boot",
@@ -66,10 +84,12 @@ export const projects: readonly Project[] = [
   },
   {
     id: "monokit-api",
+    slug: "monokit-api",
     status: "complete",
     github: "https://github.com/JordyNicholas/Monokit-API",
     messageKey: "Projects.items.monokitApi",
     family: "monokit",
+    visualKind: "abstract-api",
     stack: [
       "TypeScript",
       "Node.js",
@@ -87,10 +107,12 @@ export const projects: readonly Project[] = [
   },
   {
     id: "monokit-web",
+    slug: "monokit-web",
     status: "complete",
     github: "https://github.com/JordyNicholas/Monokit-Web",
     messageKey: "Projects.items.monokitWeb",
     family: "monokit",
+    visualKind: "abstract-web",
     stack: [
       "Next.js",
       "React",
@@ -103,3 +125,7 @@ export const projects: readonly Project[] = [
 ] as const;
 
 export type ProjectId = (typeof projects)[number]["id"];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
