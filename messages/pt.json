@@ -29,7 +29,7 @@
   "Hero": {
     "name": "Jordy Nicholas",
     "title": "Engenheiro de Software",
-    "headline": "Eu costumo começar pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, contratos frouxos entre UI e API. Aí eu monto serviços TypeScript/Node.js e interfaces React/Next.js em AWS Serverless pra o caminho feliz continuar rápido, e o caminho ruim ser algo de que a gente realmente consegue se recuperar.",
+    "headline": "Eu costumo começar pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, UI e API mentindo uma pra outra. Aí eu monto serviços TypeScript/Node e apps React/Next em AWS Serverless pra o caminho feliz continuar rápido, e quando der ruim a gente conseguir se recuperar de verdade.",
     "stackChips": [
       "TypeScript",
       "Node.js",
