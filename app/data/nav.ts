@@ -4,10 +4,10 @@
  */
 export const navItems = [
   { id: "about", href: "/#about" },
+  { id: "projects", href: "/#projects" },
   { id: "experience", href: "/#experience" },
   { id: "education", href: "/#education" },
   { id: "skills", href: "/#skills" },
-  { id: "projects", href: "/#projects" },
   { id: "personal", href: "/#personal" },
   { id: "contact", href: "/#contact" },
 ] as const;

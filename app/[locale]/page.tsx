@@ -36,6 +36,9 @@ export default async function HomePage({ params }: Props) {
           <AboutSection />
         </Reveal>
         <Reveal>
+          <ProjectsSection />
+        </Reveal>
+        <Reveal>
           <ExperienceSection />
         </Reveal>
         <Reveal>
@@ -43,9 +46,6 @@ export default async function HomePage({ params }: Props) {
         </Reveal>
         <Reveal>
           <SkillsSection />
-        </Reveal>
-        <Reveal>
-          <ProjectsSection />
         </Reveal>
         <Reveal>
           <PersonalSection />
