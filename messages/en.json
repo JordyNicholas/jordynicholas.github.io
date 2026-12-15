@@ -427,7 +427,6 @@
     "backToProjects": "Back to projects",
     "stackHeading": "Stack by scope",
     "overviewHeading": "Overview",
-    "whatsInItHeading": "What’s in it",
     "stackScopes": {
       "backend": "Backend",
       "frontend": "Frontend",
@@ -439,7 +438,11 @@
       "crypto": "Crypto / security",
       "testing": "Testing",
       "desktop": "Desktop"
-    }
+    },
+    "featuresHeading": "Features",
+    "statusHeading": "Status",
+    "roadmapHeading": "Roadmap",
+    "liveDemo": "Live demo"
   },
   "Personal": {
     "title": "Personal",
