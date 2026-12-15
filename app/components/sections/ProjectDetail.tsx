@@ -19,10 +19,64 @@ import { ProjectStatusPill } from "./ProjectStatusPill";
 import { ProjectVisual } from "./ProjectVisual";
 import { fontVars } from "@/theme/fontTokens";
 
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
+      {items.map((item) => (
+        <ListItem
+          key={item.slice(0, 64)}
+          disableGutters
+          sx={{ display: "list-item", py: 0.4, pl: 0 }}
+        >
+          <ListItemText
+            primary={item}
+            slotProps={{
+              primary: {
+                variant: "body2",
+                color: "text.secondary",
+                sx: { lineHeight: 1.55 },
+              },
+            }}
+          />
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+
+function SectionHeading({ children }: { children: string }) {
+  return (
+    <Typography
+      component="h2"
+      sx={{
+        fontFamily: `var(${fontVars.fraunces})`,
+        fontWeight: 600,
+        mb: 1.5,
+        fontSize: "1.35rem",
+      }}
+    >
+      {children}
+    </Typography>
+  );
+}
+
 export function ProjectDetail({ project }: { project: Project }) {
   const t = useTranslations("Projects");
   const itemPath = project.messageKey.replace(/^Projects\./, "");
-  const bullets = t.raw(`${itemPath}.bullets`) as string[];
+
+  const features = (
+    t.has(`${itemPath}.features`)
+      ? t.raw(`${itemPath}.features`)
+      : t.raw(`${itemPath}.bullets`)
+  ) as string[];
+
+  const statusDetail = t.has(`${itemPath}.statusDetail`)
+    ? t(`${itemPath}.statusDetail`)
+    : null;
+
+  const roadmap = t.has(`${itemPath}.roadmap`)
+    ? (t.raw(`${itemPath}.roadmap`) as string[])
+    : [];
 
   return (
     <Stack spacing={4} sx={{ py: { xs: 4, md: 6 } }}>
@@ -67,17 +121,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       </Stack>
 
       <Box>
-        <Typography
-          component="h2"
-          sx={{
-            fontFamily: `var(${fontVars.fraunces})`,
-            fontWeight: 600,
-            mb: 1.5,
-            fontSize: "1.35rem",
-          }}
-        >
-          {t("overviewHeading")}
-        </Typography>
+        <SectionHeading>{t("overviewHeading")}</SectionHeading>
         <Typography
           color="text.secondary"
           sx={{
@@ -91,51 +135,12 @@ export function ProjectDetail({ project }: { project: Project }) {
       </Box>
 
       <Box>
-        <Typography
-          component="h2"
-          sx={{
-            fontFamily: `var(${fontVars.fraunces})`,
-            fontWeight: 600,
-            mb: 1.5,
-            fontSize: "1.35rem",
-          }}
-        >
-          {t("whatsInItHeading")}
-        </Typography>
-        <List dense disablePadding sx={{ listStyleType: "disc", pl: 2.5 }}>
-          {bullets.map((bullet) => (
-            <ListItem
-              key={bullet.slice(0, 64)}
-              disableGutters
-              sx={{ display: "list-item", py: 0.4, pl: 0 }}
-            >
-              <ListItemText
-                primary={bullet}
-                slotProps={{
-                  primary: {
-                    variant: "body2",
-                    color: "text.secondary",
-                    sx: { lineHeight: 1.55 },
-                  },
-                }}
-              />
-            </ListItem>
-          ))}
-        </List>
+        <SectionHeading>{t("featuresHeading")}</SectionHeading>
+        <BulletList items={features} />
       </Box>
 
       <Box>
-        <Typography
-          component="h2"
-          sx={{
-            fontFamily: `var(${fontVars.fraunces})`,
-            fontWeight: 600,
-            mb: 2.5,
-            fontSize: "1.35rem",
-          }}
-        >
-          {t("stackHeading")}
-        </Typography>
+        <SectionHeading>{t("stackHeading")}</SectionHeading>
         <Stack spacing={2.5}>
           {project.stackGroups.map((group) => (
             <Box key={group.scope}>
@@ -160,22 +165,61 @@ export function ProjectDetail({ project }: { project: Project }) {
         </Stack>
       </Box>
 
-      <MuiLink
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        underline="hover"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 0.5,
-          fontWeight: 700,
-          width: "fit-content",
-        }}
-      >
-        {t("github")}
-        <OpenInNewIcon fontSize="inherit" />
-      </MuiLink>
+      {statusDetail ? (
+        <Box>
+          <SectionHeading>{t("statusHeading")}</SectionHeading>
+          <Typography
+            color="text.secondary"
+            sx={{ lineHeight: 1.7, maxWidth: "42em" }}
+          >
+            {statusDetail}
+          </Typography>
+        </Box>
+      ) : null}
+
+      {roadmap.length > 0 ? (
+        <Box>
+          <SectionHeading>{t("roadmapHeading")}</SectionHeading>
+          <BulletList items={roadmap} />
+        </Box>
+      ) : null}
+
+      <Stack direction="row" useFlexGap spacing={2.5} sx={{ flexWrap: "wrap" }}>
+        {project.liveUrl ? (
+          <MuiLink
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline="hover"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.5,
+              fontWeight: 700,
+              width: "fit-content",
+            }}
+          >
+            {t("liveDemo")}
+            <OpenInNewIcon fontSize="inherit" />
+          </MuiLink>
+        ) : null}
+        <MuiLink
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="hover"
+          sx={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 0.5,
+            fontWeight: 700,
+            width: "fit-content",
+          }}
+        >
+          {t("github")}
+          <OpenInNewIcon fontSize="inherit" />
+        </MuiLink>
+      </Stack>
     </Stack>
   );
 }
