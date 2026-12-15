@@ -1,9 +1,9 @@
 {
   "Meta": {
     "title": "Jordy Nicholas — Engenheiro de Software",
-    "description": "Engenheiro de software construindo backends serverless, produtos full-stack e sistemas com cuidado—AWS, TypeScript e clean architecture. Aberto a Brasil, Portugal e remoto.",
+    "description": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Specwright e TokenForge. Aberto a Brasil, Portugal e remoto.",
     "ogTitle": "Jordy Nicholas — Engenheiro de Software",
-    "ogDescription": "Engenheiro de software construindo backends serverless, produtos full-stack e sistemas com cuidado—AWS, TypeScript e clean architecture. Aberto a Brasil, Portugal e remoto.",
+    "ogDescription": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Specwright e TokenForge. Aberto a Brasil, Portugal e remoto.",
     "siteName": "Jordy Nicholas"
   },
   "Nav": {
@@ -29,7 +29,7 @@
   "Hero": {
     "name": "Jordy Nicholas",
     "title": "Engenheiro de Software",
-    "headline": "Eu costumo começar pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, UI e API mentindo uma pra outra. Aí eu monto serviços TypeScript/Node e apps React/Next em AWS Serverless pra o caminho feliz continuar rápido, e quando der ruim a gente conseguir se recuperar de verdade.",
+    "headline": "Eu ainda começo pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, UI e API mentindo uma pra outra—e entrego serviços TypeScript/Node e apps React/Next em AWS Serverless pra o caminho feliz continuar rápido e a falha ser investigável. Em paralelo estou estudando AI engineering e construindo ferramentas públicas com humano no loop: fluxo de CV/carta grounded, scaffold de agentes, e FinOps de coding—não AI de brochure.",
     "stackChips": [
       "TypeScript",
       "Node.js",
@@ -37,7 +37,8 @@
       "Next.js",
       "AWS Serverless",
       "Event-Driven Architectures",
-      "AWS CDK"
+      "AWS CDK",
+      "AI engineering (estudo)"
     ],
     "cta": {
       "viewProjects": "Ver projetos",
@@ -49,7 +50,8 @@
     "title": "Sobre",
     "lead": [
       "Oi—eu sou o Jordy. Sou engenheiro de software, e me importo menos em empilhar logo no currículo do que em o que o sistema faz quando algo quebra de madrugada.",
-      "Hoje estou em Cruzeiro, São Paulo. Aberto a vaga remota de Software Engineer no Brasil, em Portugal, e com time de NA/EU quando o overlap diário faz sentido. Português é nativo, inglês é fluente (C1 na Bayswater), espanhol é limitado, mas dá pra usar."
+      "Hoje estou em Cruzeiro, São Paulo. Aberto a vaga remota de Software Engineer no Brasil, em Portugal, e com time de NA/EU quando o overlap diário faz sentido—incluindo times em que trabalho com produto AI-aware faz parte do dia. Português é nativo, inglês é fluente (C1 na Bayswater), espanhol é limitado, mas dá pra usar.",
+      "Estou estudando AI engineering de propósito: ports e adapters em volta de modelo, eval e grounding pra rascunho não inventar empregador, orquestração de agente como faixa de estudo—não como claim de que eu já sou ML engineer de produção. A seção Projetos é onde isso aparece em público."
     ],
     "panels": {
       "howIBuild": {

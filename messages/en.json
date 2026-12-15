@@ -1,9 +1,9 @@
 {
   "Meta": {
     "title": "Jordy Nicholas — Software Engineer",
-    "description": "Software engineer building serverless backends, full-stack products, and careful systems—AWS, TypeScript, and clean architecture. Open to Brazil, Portugal, and remote.",
+    "description": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Specwright, and TokenForge. Open to Brazil, Portugal, and remote.",
     "ogTitle": "Jordy Nicholas — Software Engineer",
-    "ogDescription": "Software engineer building serverless backends, full-stack products, and careful systems—AWS, TypeScript, and clean architecture. Open to Brazil, Portugal, and remote.",
+    "ogDescription": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Specwright, and TokenForge. Open to Brazil, Portugal, and remote.",
     "siteName": "Jordy Nicholas"
   },
   "Nav": {
@@ -29,7 +29,7 @@
   "Hero": {
     "name": "Jordy Nicholas",
     "title": "Software Engineer",
-    "headline": "I usually start with what can break—timeouts, stuck workflows, scary deploys, UI and API lying to each other. Then I build TypeScript/Node services and React/Next apps on AWS Serverless so the happy path stays fast, and when things go wrong we can actually dig out of it.",
+    "headline": "I still start with what can break—timeouts, stuck workflows, scary deploys, UI and API lying to each other—then ship TypeScript/Node services and React/Next apps on AWS Serverless so the happy path stays fast and failures are diggable. Alongside that I’m studying AI engineering and building public tools that keep humans in the loop: grounded CV/letter workflows, agent study scaffolds, and coding FinOps—not brochure AI.",
     "stackChips": [
       "TypeScript",
       "Node.js",
@@ -37,7 +37,8 @@
       "Next.js",
       "AWS Serverless",
       "Event-Driven Architectures",
-      "AWS CDK"
+      "AWS CDK",
+      "AI engineering (study)"
     ],
     "cta": {
       "viewProjects": "View projects",
@@ -49,7 +50,8 @@
     "title": "About",
     "lead": [
       "Hey—I'm Jordy. I'm a software engineer, and I care less about stacking logos on a résumé than about what a system does when something breaks in the middle of the night.",
-      "These days I'm in Cruzeiro, São Paulo. Open to remote Software Engineer roles in Brazil, Portugal, and with NA/EU teams when the daily overlap makes sense. Portuguese is native, English is fluent (C1 at Bayswater), Spanish is limited but usable."
+      "These days I'm in Cruzeiro, São Paulo. Open to remote Software Engineer roles in Brazil, Portugal, and with NA/EU teams when the daily overlap makes sense—including teams where AI-aware product work is part of the job. Portuguese is native, English is fluent (C1 at Bayswater), Spanish is limited but usable.",
+      "I'm studying AI engineering on purpose: ports and adapters around models, evals and grounding so drafts don't invent employers, agent orchestration as a study lane—not as a claim that I already am a production ML engineer. The Projects section is where that work lives in public."
     ],
     "panels": {
       "howIBuild": {
