@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Stack, Typography } from "@mui/material";
+import { motion } from "motion/react";
 import { site } from "@/app/data/site";
 import { Link } from "@/i18n/navigation";
 import { DesktopNav } from "./DesktopNav";
@@ -26,6 +27,10 @@ export function AppShell() {
         }}
       >
         <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           sx={{
             position: "relative",
             zIndex: 1,
