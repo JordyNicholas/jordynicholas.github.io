@@ -1,12 +1,13 @@
 "use client";
 
-import { Box, Link, Stack, Typography } from "@mui/material";
+import { Box, Link as MuiLink, Stack, Typography } from "@mui/material";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import { useTranslations } from "next-intl";
 import { primaryNavItems } from "@/app/data/nav";
 import { site } from "@/app/data/site";
+import { Link } from "@/i18n/navigation";
 import { LocaleToggle } from "./LocaleToggle";
 import { ThemeToggle } from "./ThemeToggle";
 import { fontVars } from "@/theme/fontTokens";
@@ -73,15 +74,16 @@ export function SiteFooter() {
             </Typography>
             <Stack spacing={1} sx={{ mt: 1.5 }}>
               {primaryNavItems.map((item) => (
-                <Link
+                <MuiLink
                   key={item.id}
+                  component={Link}
                   href={item.href}
                   underline="hover"
                   color="text.secondary"
                   sx={{ fontWeight: 500, width: "fit-content" }}
                 >
                   {tNav(item.id)}
-                </Link>
+                </MuiLink>
               ))}
             </Stack>
           </Box>
@@ -95,7 +97,7 @@ export function SiteFooter() {
               {t("contact")}
             </Typography>
             <Stack spacing={1} sx={{ mt: 1.5 }}>
-              <Link
+              <MuiLink
                 href={site.links.linkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -104,16 +106,16 @@ export function SiteFooter() {
                 sx={{ fontWeight: 500, width: "fit-content" }}
               >
                 LinkedIn
-              </Link>
-              <Link
+              </MuiLink>
+              <MuiLink
                 href={site.links.email}
                 underline="hover"
                 color="text.secondary"
                 sx={{ fontWeight: 500, width: "fit-content" }}
               >
                 Email
-              </Link>
-              <Link
+              </MuiLink>
+              <MuiLink
                 href={site.links.gitHub}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -122,14 +124,14 @@ export function SiteFooter() {
                 sx={{ fontWeight: 500, width: "fit-content" }}
               >
                 GitHub
-              </Link>
+              </MuiLink>
             </Stack>
           </Box>
 
           <Box>
             <Stack direction="row" spacing={1.5} sx={{ mt: { xs: 0, sm: 3.5 } }}>
               {socials.map(({ href, Icon, label }) => (
-                <Link
+                <MuiLink
                   key={label}
                   href={href}
                   target={href.startsWith("mailto:") ? undefined : "_blank"}
@@ -144,7 +146,7 @@ export function SiteFooter() {
                   }}
                 >
                   <Icon />
-                </Link>
+                </MuiLink>
               ))}
             </Stack>
           </Box>
@@ -165,14 +167,15 @@ export function SiteFooter() {
             <LocaleToggle />
             <ThemeToggle />
           </Stack>
-          <Link
-            href="#hero"
+          <MuiLink
+            component={Link}
+            href="/#hero"
             underline="hover"
             color="text.secondary"
             sx={{ fontWeight: 600, fontSize: "0.9rem" }}
           >
             {t("backToTop")}
-          </Link>
+          </MuiLink>
         </Stack>
       </Box>
     </Box>

@@ -14,6 +14,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { useLocale, useTranslations } from "next-intl";
 import { navItems } from "@/app/data/nav";
 import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
+import { Link } from "@/i18n/navigation";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -41,6 +42,7 @@ export function MobileNav() {
           {navItems.map((item) => (
             <ListItemButton
               key={item.id}
+              component={Link}
               href={item.href}
               onClick={() => setOpen(false)}
               sx={{ minHeight: 48 }}

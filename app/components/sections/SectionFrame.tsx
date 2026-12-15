@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import type { ReactNode } from "react";
+import { fontVars } from "@/theme/fontTokens";
 
 type Props = {
   id: string;
@@ -25,8 +26,9 @@ export function SectionFrame({ id, title, intro, children }: Props) {
         variant="h4"
         component="h2"
         sx={{
+          fontFamily: `var(${fontVars.fraunces})`,
           fontWeight: 700,
-          letterSpacing: "-0.02em",
+          letterSpacing: "-0.03em",
           mb: intro ? 1.5 : 4,
         }}
       >
