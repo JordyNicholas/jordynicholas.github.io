@@ -5,6 +5,22 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 
+function switchLocale(
+  navigate: () => void,
+): void {
+  if (
+    typeof document !== "undefined" &&
+    "startViewTransition" in document &&
+    typeof document.startViewTransition === "function"
+  ) {
+    document.startViewTransition(() => {
+      navigate();
+    });
+    return;
+  }
+  navigate();
+}
+
 export function LocaleToggle() {
   const t = useTranslations("Nav");
   const locale = useLocale() as AppLocale;
@@ -28,7 +44,9 @@ export function LocaleToggle() {
           <ButtonBase
             onClick={() => {
               if (code === locale) return;
-              router.replace(pathname, { locale: code });
+              switchLocale(() => {
+                router.replace(pathname, { locale: code });
+              });
             }}
             aria-current={code === locale ? "true" : undefined}
             aria-label={code.toUpperCase()}
