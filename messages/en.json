@@ -47,34 +47,105 @@
   },
   "About": {
     "title": "About",
-    "paragraphs": [
-      "Hey—I'm Jordy. I'm a Software Engineer, and honestly I care less about stacking logos on a résumé than about what a system does when something goes wrong in the middle of the night. Most of my work lives on cloud-native AWS: React and Next.js up front, TypeScript and Node.js underneath, and serverless pieces—Lambda, Step Functions, API Gateway, Aurora/RDS—tied together with CDK and CloudFormation. I use Jest and Cypress so we're not guessing, and Python when data or export work needs a sharper tool.",
-      "How I like to build is pretty straightforward. I'd rather go event-driven than chain fragile synchronous calls and hope for the best. I want alarms and clear ownership before we need them. Clean Architecture and real module boundaries aren't ceremony for me—they're how I stay kind to whoever touches the code next, including future me. And when frontend meets backend, I want honest contracts: typed APIs, auth that behaves, and a UI that doesn't pretend the network is perfect.",
-      "From 2024 through September 2026 I was on mission-critical identity and data validation platforms for the US market at Encora, and then at Coforge after the acquisition. A big part of my job was backend reliability in that serverless world. We did a zero-downtime PostgreSQL upgrade on a 1.5TB+ Aurora database with Blue/Green deployments—and we got it done in a week, about half the original window. I built recursive Lambda flows that worked around account concurrency limits and cleared more than 30,000 stuck Step Functions so environments could move again. I worked on ETL that could fail safely, and on B2B exports hardened with OpenSSL and Secrets Manager for government-grade consumers. There's also the unglamorous stuff that keeps a platform alive: Lambda authorizers, CI/CD and Artifactory discipline, pulling heavy biometric checks onto SQS and WebSockets, CloudWatch alarms via CDK. I'm not going to squash all of that into a tidy buzzword paragraph here—Experience is where I tell those stories properly.",
-      "I didn't come up the usual junior-dev ramp. For years I was at Iochpe-Maxion—operations, leading a team, innovation and process improvement with production and partners, plus IT infrastructure support. When the \"system\" is a factory line, downtime has a very real cost. That taught me how cross-functional work actually happens: continuous improvement and operational excellence, maintenance, production, IT, leadership, suppliers. It still shapes how I build software. I aim for impact you can measure, playbooks other people can run, and a steady head when things get loud.",
-      "These days I'm in Cruzeiro, São Paulo. I'm open to remote Software Engineer roles in Brazil, Portugal, and with NA/EU teams when the daily overlap makes sense. Portuguese is native, English is fluent—including C1 at Bayswater—and Spanish is limited but usable. Retro games, fighting games, and anime live in the personal section of this site; here I'll just say they keep me curious and competitively sharp in a good way.",
-      "If you want to chat, LinkedIn is usually the easiest. Email, WhatsApp, GitHub, and a CV download are here too."
+    "lead": [
+      "Hey—I'm Jordy. I'm a software engineer, and I care less about stacking logos on a résumé than about what a system does when something breaks in the middle of the night.",
+      "These days I'm in Cruzeiro, São Paulo. Open to remote Software Engineer roles in Brazil, Portugal, and with NA/EU teams when the daily overlap makes sense. Portuguese is native, English is fluent (C1 at Bayswater), Spanish is limited but usable."
     ],
     "panels": {
-      "engineer": {
-        "title": "Engineer",
-        "blurb": "Most of my work lives on cloud-native AWS: React and Next.js up front, TypeScript and Node.js underneath, and serverless pieces—Lambda, Step Functions, API Gateway, Aurora/RDS—tied together with CDK. I prefer event-driven designs, clear alarms, and honest UI↔API contracts.",
-        "chips": [
-          "AWS Serverless",
-          "TypeScript",
-          "React / Next.js",
-          "Event-driven",
-          "Clean Architecture"
+      "howIBuild": {
+        "title": "How I build",
+        "blurb": "I'd rather go event-driven than chain fragile sync calls and hope. I want alarms and clear ownership before we need them. Clean Architecture and real module boundaries aren't ceremony—they're how I stay kind to whoever touches the code next, including future me. When frontend meets backend, I want honest contracts.",
+        "items": [
+          {
+            "label": "Event-driven",
+            "iconId": "eventDriven"
+          },
+          {
+            "label": "Alarms & ownership",
+            "iconId": "alarms"
+          },
+          {
+            "label": "Clean Architecture",
+            "iconId": "cleanArchitecture"
+          },
+          {
+            "label": "Honest contracts",
+            "iconId": "contracts"
+          },
+          {
+            "label": "Module boundaries",
+            "iconId": "modules"
+          }
         ]
       },
-      "builder": {
-        "title": "Builder & lead",
-        "blurb": "I did not come up the usual junior-dev ramp. Years at Iochpe-Maxion—operations, leading a team, process improvement with production and partners—taught me how cross-functional work happens when downtime has a real cost. I aim for impact you can measure and playbooks other people can run.",
-        "chips": [
-          "Team lead",
-          "Ops excellence",
-          "Cross-functional",
-          "Playbooks"
+      "cloudBackend": {
+        "title": "Cloud & backend",
+        "blurb": "Most of my recent work lives on cloud-native AWS: TypeScript and Node underneath, serverless pieces—Lambda, Step Functions, API Gateway, Aurora/RDS—tied with CDK and CloudFormation. Python shows up when data or export work needs a sharper tool. Experience is where I tell the Encora/Coforge stories properly.",
+        "items": [
+          {
+            "label": "TypeScript",
+            "iconId": "typescript"
+          },
+          {
+            "label": "Node.js",
+            "iconId": "nodejs"
+          },
+          {
+            "label": "AWS",
+            "iconId": "aws"
+          },
+          {
+            "label": "PostgreSQL",
+            "iconId": "postgresql"
+          },
+          {
+            "label": "Python",
+            "iconId": "python"
+          }
+        ]
+      },
+      "frontend": {
+        "title": "Frontend",
+        "blurb": "On the UI side I build with React and Next.js, and I use Jest and Cypress so we're not guessing. I want typed APIs, auth that behaves, and a UI that doesn't pretend the network is perfect.",
+        "items": [
+          {
+            "label": "React",
+            "iconId": "react"
+          },
+          {
+            "label": "Next.js",
+            "iconId": "nextjs"
+          },
+          {
+            "label": "JavaScript",
+            "iconId": "javascript"
+          },
+          {
+            "label": "Jest",
+            "iconId": "jest"
+          },
+          {
+            "label": "Cypress",
+            "iconId": "cypress"
+          }
+        ]
+      },
+      "leadershipOps": {
+        "title": "Leadership & ops",
+        "blurb": "I didn't come up the usual junior-dev ramp. Years at Iochpe-Maxion—operations, leading a team, process work with production and partners, plus IT support—taught me how cross-functional work happens when downtime has a real cost. I aim for impact you can measure, playbooks other people can run, and a steady head when things get loud.",
+        "items": [
+          {
+            "label": "Team lead",
+            "iconId": "teamLead"
+          },
+          {
+            "label": "Cross-functional",
+            "iconId": "crossFunctional"
+          },
+          {
+            "label": "Playbooks",
+            "iconId": "playbooks"
+          }
         ]
       }
     }

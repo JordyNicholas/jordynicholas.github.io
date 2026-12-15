@@ -47,34 +47,105 @@
   },
   "About": {
     "title": "Sobre",
-    "paragraphs": [
-      "Oi—eu sou o Jordy. Sou Engenheiro de Software, e sinceramente me importo menos em empilhar logo no currículo do que em o que o sistema faz quando algo quebra de madrugada. A maior parte do meu trabalho vive em AWS cloud-native: React e Next.js na frente, TypeScript e Node.js por baixo, e pedaços serverless—Lambda, Step Functions, API Gateway, Aurora/RDS—amarrados com CDK e CloudFormation. Uso Jest e Cypress pra não ficarmos no achismo, e Python quando dado ou exportação pede uma ferramenta mais afiada.",
-      "Como eu gosto de construir é bem direto. Prefiro ir event-driven a encadear chamada síncrona frágil e torcer. Quero alarme e ownership claro antes de precisar. Clean Architecture e limite de módulo de verdade não são cerimônia pra mim—são jeito de não complicar a vida de quem for mexer no código depois, inclusive eu no futuro. E quando frontend encontra backend, eu quero contrato honesto: API tipada, auth que se comporta, e UI que não finja que a rede é perfeita.",
-      "De 2024 a setembro de 2026 eu estive em plataformas críticas de identidade e validação de dados pro mercado dos EUA, na Encora e depois na Coforge, depois da aquisição. Uma parte grande do meu trabalho era confiabilidade de backend nesse mundo serverless. A gente fez upgrade de PostgreSQL sem downtime num Aurora de 1,5TB+ com Blue/Green—e entregamos em uma semana, mais ou menos metade da janela original. Montei fluxos de Lambda recursiva que driblaram limite de concorrência da conta e limparam mais de 30.000 Step Functions travadas pra os ambientes voltarem a andar. Trabalhei em ETL que consegue falhar com segurança, e em exportação B2B endurecida com OpenSSL e Secrets Manager pra consumidor de nível governamental. Tem também a parte sem glamour que mantém a plataforma viva: authorizer Lambda, disciplina de CI/CD e Artifactory, tirar checagem biométrica pesada pra SQS e WebSockets, alarme de CloudWatch via CDK. Não vou espremer tudo isso num parágrafo bonitinho de LinkedIn—em Experiência eu conto essas histórias com calma.",
-      "Eu não subi pela rampa típica de júnior de software. Por anos estive na Iochpe-Maxion—operações, liderança de time, inovação e melhoria de processos com produção e parceiros, além de suporte de infraestrutura de TI. Quando o \"sistema\" é uma linha de fábrica, downtime tem custo bem real. Isso me ensinou como trabalho multifuncional de verdade acontece: melhoria contínua e excelência operacional, manutenção, produção, TI, liderança, fornecedores. Ainda molda como eu construo software. Busco impacto que dá pra medir, playbook que outra pessoa consegue rodar, e cabeça firme quando a coisa aperta.",
-      "Hoje estou em Cruzeiro, São Paulo. Aberto a vaga remota de Software Engineer no Brasil, em Portugal, e com time de NA/EU quando o overlap diário faz sentido. Português é nativo, inglês é fluente—incluindo C1 na Bayswater—e espanhol é limitado, mas dá pra usar. Jogos retrô, jogos de luta e anime ficam na parte pessoal deste site; aqui só digo que isso me mantém curioso e afiado de um jeito saudável.",
-      "Se quiser conversar, LinkedIn costuma ser o caminho mais fácil. E-mail, WhatsApp, GitHub e CV pra download também estão aqui."
+    "lead": [
+      "Oi—eu sou o Jordy. Sou engenheiro de software, e me importo menos em empilhar logo no currículo do que em o que o sistema faz quando algo quebra de madrugada.",
+      "Hoje estou em Cruzeiro, São Paulo. Aberto a vaga remota de Software Engineer no Brasil, em Portugal, e com time de NA/EU quando o overlap diário faz sentido. Português é nativo, inglês é fluente (C1 na Bayswater), espanhol é limitado, mas dá pra usar."
     ],
     "panels": {
-      "engineer": {
-        "title": "Engenheiro",
-        "blurb": "A maior parte do meu trabalho vive em AWS cloud-native: React e Next.js na frente, TypeScript e Node.js por baixo, e peças serverless—Lambda, Step Functions, API Gateway, Aurora/RDS—amarradas com CDK. Prefiro designs event-driven, alarmes claros e contratos honestos entre UI e API.",
-        "chips": [
-          "AWS Serverless",
-          "TypeScript",
-          "React / Next.js",
-          "Event-driven",
-          "Clean Architecture"
+      "howIBuild": {
+        "title": "Como eu construo",
+        "blurb": "Prefiro ir event-driven a encadear chamada síncrona frágil e torcer. Quero alarme e ownership claro antes de precisar. Clean Architecture e limite de módulo de verdade não são cerimônia—são jeito de não complicar a vida de quem for mexer no código depois, inclusive eu no futuro. Quando frontend encontra backend, eu quero contrato honesto.",
+        "items": [
+          {
+            "label": "Event-driven",
+            "iconId": "eventDriven"
+          },
+          {
+            "label": "Alarmes e ownership",
+            "iconId": "alarms"
+          },
+          {
+            "label": "Clean Architecture",
+            "iconId": "cleanArchitecture"
+          },
+          {
+            "label": "Contratos honestos",
+            "iconId": "contracts"
+          },
+          {
+            "label": "Limites de módulo",
+            "iconId": "modules"
+          }
         ]
       },
-      "builder": {
-        "title": "Builder e lead",
-        "blurb": "Eu não vim pela rampa clássica de junior. Anos na Iochpe-Maxion—operações, liderança de time, melhoria de processo com produção e parceiros—me ensinaram como o trabalho cross-functional acontece quando downtime tem custo real. Busco impacto mensurável e playbooks que outras pessoas consigam rodar.",
-        "chips": [
-          "Team lead",
-          "Excelência operacional",
-          "Cross-functional",
-          "Playbooks"
+      "cloudBackend": {
+        "title": "Cloud e backend",
+        "blurb": "A maior parte do meu trabalho recente vive em AWS cloud-native: TypeScript e Node por baixo, pedaços serverless—Lambda, Step Functions, API Gateway, Aurora/RDS—amarrados com CDK e CloudFormation. Python entra quando dado ou exportação pede uma ferramenta mais afiada. Em Experiência eu conto as histórias da Encora/Coforge com calma.",
+        "items": [
+          {
+            "label": "TypeScript",
+            "iconId": "typescript"
+          },
+          {
+            "label": "Node.js",
+            "iconId": "nodejs"
+          },
+          {
+            "label": "AWS",
+            "iconId": "aws"
+          },
+          {
+            "label": "PostgreSQL",
+            "iconId": "postgresql"
+          },
+          {
+            "label": "Python",
+            "iconId": "python"
+          }
+        ]
+      },
+      "frontend": {
+        "title": "Frontend",
+        "blurb": "No UI eu construo com React e Next.js, e uso Jest e Cypress pra não ficarmos no achismo. Quero API tipada, auth que se comporta, e UI que não finja que a rede é perfeita.",
+        "items": [
+          {
+            "label": "React",
+            "iconId": "react"
+          },
+          {
+            "label": "Next.js",
+            "iconId": "nextjs"
+          },
+          {
+            "label": "JavaScript",
+            "iconId": "javascript"
+          },
+          {
+            "label": "Jest",
+            "iconId": "jest"
+          },
+          {
+            "label": "Cypress",
+            "iconId": "cypress"
+          }
+        ]
+      },
+      "leadershipOps": {
+        "title": "Liderança e ops",
+        "blurb": "Eu não subi pela rampa típica de júnior. Anos na Iochpe-Maxion—operações, liderança de time, melhoria de processo com produção e parceiros, além de suporte de TI—me ensinaram como o trabalho multifuncional acontece quando downtime tem custo real. Busco impacto que dá pra medir, playbook que outra pessoa consegue rodar, e cabeça firme quando a coisa aperta.",
+        "items": [
+          {
+            "label": "Team lead",
+            "iconId": "teamLead"
+          },
+          {
+            "label": "Cross-functional",
+            "iconId": "crossFunctional"
+          },
+          {
+            "label": "Playbooks",
+            "iconId": "playbooks"
+          }
         ]
       }
     }
