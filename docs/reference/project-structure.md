@@ -56,13 +56,13 @@ export type ProjectStatus = "ongoing" | "complete";
 export type Project = {
   id: string;
   status: ProjectStatus; // set in data; do not infer from GitHub
-  github: string;
-  stack: string[];
-  family?: "monokit";
+  github?: string; // omit for private repos
+  links?: { href: string; labelKey: string }[];
+  stackGroups: StackGroup[];
 };
 ```
 
-Monokit is two projects (`monokit-api`, `monokit-web`) that share `family: "monokit"`.
+Gallery order lives in `projects.ts`. Private repos keep a detail page and omit the GitHub link.
 
 ### Site links
 

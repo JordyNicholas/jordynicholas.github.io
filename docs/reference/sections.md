@@ -17,7 +17,7 @@ Desktop app bar highlights About · Projects · Contact; Experience / Education 
 | Experience | `ExperienceSection` | `experience` | Six outlined cards; Description → Bullets from `experience.ts` + messages. |
 | Education | `EducationSection` | `education` | Four entries (PUC, UNISAL, Bayswater, ETEC) with optional focus/highlights. |
 | Skills | `SkillsSection` | `skills` | Five groups with subgroup chip walls from `skills.ts` (v3 inventory). |
-| Projects | `ProjectsSection` | `projects` | Name + status pill → Description → Bullets → Stack → GitHub; Monokit family. |
+| Projects | `ProjectsSection` | `projects` | Gallery in `projects.ts` order. Detail: Overview → Features → Stack → Status → Roadmap; GitHub omitted when the repo is private. |
 | Personal | `PersonalSection` | `personal` | Hobbies paragraph + Retrogaming / Fighting games / Anime labels. |
 | Contact | `ContactSection` | `contact` | LinkedIn, Email, WhatsApp, GitHub, CV — no Instagram. |
 

@@ -1,9 +1,9 @@
 {
   "Meta": {
     "title": "Jordy Nicholas — Engenheiro de Software",
-    "description": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Specwright e TokenForge. Aberto a Brasil, Portugal e remoto.",
+    "description": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Randi e TokenForge. Aberto a Brasil, Portugal e remoto.",
     "ogTitle": "Jordy Nicholas — Engenheiro de Software",
-    "ogDescription": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Specwright e TokenForge. Aberto a Brasil, Portugal e remoto.",
+    "ogDescription": "Engenheiro de software entregando backends serverless e produtos full-stack em AWS TypeScript—e estudando AI engineering em ferramentas públicas como Intro, Randi e TokenForge. Aberto a Brasil, Portugal e remoto.",
     "siteName": "Jordy Nicholas"
   },
   "Nav": {
@@ -29,7 +29,7 @@
   "Hero": {
     "name": "Jordy Nicholas",
     "title": "Engenheiro de Software",
-    "headline": "Eu ainda começo pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, UI e API mentindo uma pra outra—e entrego serviços TypeScript/Node e apps React/Next em AWS Serverless pra o caminho feliz continuar rápido e a falha ser investigável. Em paralelo estou estudando AI engineering e construindo ferramentas públicas com humano no loop: fluxo de CV/carta grounded, scaffold de agentes, e FinOps de coding—não AI de brochure.",
+    "headline": "Eu ainda começo pelo que pode quebrar—timeouts, workflows travados, deploys assustadores, UI e API mentindo uma pra outra—e entrego serviços TypeScript/Node e apps React/Next em AWS Serverless pra o caminho feliz continuar rápido e a falha ser investigável. Em paralelo estou estudando AI engineering e construindo ferramentas públicas com humano no loop: fluxo de CV/carta grounded, um gate de promoção em holdout, e FinOps de coding—não AI de brochure.",
     "stackChips": [
       "TypeScript",
       "Node.js",
@@ -357,7 +357,7 @@
   },
   "Projects": {
     "title": "Projetos",
-    "intro": "Trabalho público que eu tô construindo ou já entreguei. Clica no card se quiser a história mais longa.",
+    "intro": "Trabalho selecionado que eu tô construindo, já entreguei, ou contribuí. Clica no card se quiser a história mais longa.",
     "status": {
       "ongoing": "Em andamento",
       "complete": "Concluído"
@@ -365,90 +365,137 @@
     "monokitFamily": "Monokit",
     "github": "GitHub",
     "items": {
-      "specwright": {
-        "name": "Specwright",
-        "description": "Transformar ideia vaga em proposta, arquitetura, requisitos e charter aceitos costuma virar pilha de chat. Specwright é ferramenta de estudo que orquestra agentes de IA nesse caminho até uma pasta de projeto legível e um ciclo de desenvolvimento—agentes redigem, você aceita. Não é um modelo de linguagem. Estudo solo de AI engineering.",
+      "keynest": {
+        "name": "Keynest",
+        "description": "Quem quer gerar, checar, guardar e rotacionar senha sem entregar o cofre pra um produto na nuvem precisa de algo que dê pra rodar. Keynest é isso: bibliotecas Java pra embutir, mais o Manager—Angular 22, Spring Boot 4 e PostgreSQL—chamando as mesmas APIs públicas que um integrador usaria. Build solo. O servidor abre o segredo de propósito: é vault gerenciado no servidor, não zero-knowledge.",
         "features": [
-          "Scaffold hoje: quality gates FastAPI e `/health`",
-          "Caminho pretendido: LangGraph pra ordenar, LangChain pra chamar o modelo, CrewAI opcional dentro de um estágio",
-          "Docs no mapa Diátaxis (tutoriais, how-to, referência, explanation)",
-          "Backlog de produto guarda o trabalho ordenado do pass ainda não construído"
+          "Bibliotecas: keynest-policy, keynest-generate e keynest-seal (Java 21, Maven); o Manager dogfood essas APIs públicas",
+          "As ferramentas da homepage geram e checam senha no browser sob a policy keynest.default.v1—o valor não vai pra API",
+          "Vault do owner: cinco tipos de item, busca, reveal, rotação, expiry, relatório de saúde, export/restore .keynest com passphrase, Recently deleted (30 dias no default)",
+          "Seal AES-256-GCM e Argon2id; com keyring ligado, labels/URLs/usuários/regras do item também vão selados—tipo, contagem de recovery, links e datas ficam em claro",
+          "Bootstrap do primeiro owner, contas seguintes com SMTP verificado, TOTP opcional, recovery codes e passkeys; Web de produção usa sessão em cookie"
         ],
-        "statusDetail": "Scaffold de estudo em andamento. `/health` e quality gates no ar; o pass de produto está especificado em docs e backlog—ainda não construído. Não é claim de SaaS em produção.",
+        "statusDetail": "Em andamento. Tag publicada Apache-2.0 v0.1.1; main também cobre o que ainda não saiu. A homepage pública é o Manager Web estático, não um cofre hospedado—use dado sintético. Ajuda de policy com IA, keynest run e ferramentas MCP são planos aceitos, não código entregue.",
         "roadmap": [
-          "Entregar o pass de produto do backlog (proposta → arquitetura → requisitos → charter → ciclo)",
-          "Ligar de verdade os estágios LangGraph / LangChain / CrewAI opcional",
-          "UI React listada como roadmap no repo—ainda não existe"
+          "Manter modelo de segurança, keyring e docs de operador alinhados às mudanças ainda não lançadas do Manager",
+          "Trabalho opcional de IA / MCP fica atrás dos ADRs aceitos; verificação live-provider ainda pendente"
+        ]
+      },
+      "intro": {
+        "name": "Intro",
+        "description": "Chatbot inventa empregador e métrica; SaaS de currículo trava o prompt. Intro é um studio open source, desktop-first (o loop no browser também roda) que transforma um perfil em CV e carta sob medida em inglês ou português—com IA sob o seu controle, ou só Manual. Os fatos continuam seus: evidência do perfil mais claims da empresa aprovados são a allowlist. Produto solo.",
+        "features": [
+          "Importa PDF/DOCX (incluindo LinkedIn Save to PDF), cola, ou URL best-effort; normalize opcional via LLM não mexe em nome, contato, trabalho e educação já parseados",
+          "O wizard propõe fatos da empresa; generate usa só o que foi aprovado. Fit map é overlay determinístico do perfil",
+          "Grounding no código: o tailor consome a allowlist; validador depois derruba claim sem evidência em vez de confiar no modelo",
+          "Edição no TipTap; Clarify / Shorten mostram o trecho e só aplicam depois da confirmação; export DOCX, PDF ou print",
+          "BYO Gemini, OpenAI, OpenRouter, Ollama local, CLI no desktop (Cursor, Gemini CLI, Claude Code) ou Manual—confirm trava até o teste de conexão, menos no Manual",
+          "Tauri 2 libera CLI e keychain do SO; chave no browser fica em sessionStorage. Espelho opcional Drizzle/libSQL guarda só blob público"
+        ],
+        "statusDetail": "Em andamento rumo ao primeiro release. Versão do pacote 0.0.1; ainda não tem GitHub Releases. A aceitação de qualidade do primeiro release continua aberta no roadmap público. Scrape de URL do LinkedIn segue best-effort; colar e PDF/DOCX são o intake confiável.",
+        "roadmap": [
+          "Fechar qualidade do primeiro release: layout do documento, grounding e aceite de rascunho bilíngue",
+          "Manter Manual e caminho assistido honestos em candidatura real—sem inventar empregador ou métrica"
+        ]
+      },
+      "randi": {
+        "name": "Randi",
+        "description": "Quando a mesma métrica guia a mudança de prompt e julga ela, o número pode mexer sem a tarefa melhorar. Randi é um gate anti-Goodhart pra app de LLM: pergunta se a mudança melhora comportamento em casos que o autor não viu, sem quebrar caso protegido e sem sinal de tamper. Veredito é APPROVE, INCONCLUSIVE ou BLOCK, com estatística pareada. Nome em homenagem a James Randi. Library/CLI solo—não é optimizer.",
+        "features": [
+          "randi compare lê JSONL já produzido (ou JSON de import do DeepEval) pra run local ou visible—não é holdout confiável",
+          "Caminho confiável é randi run: vault selado → subprocesso isolado (sem shell) → scorer → cache SQLite por digest → o mesmo GateReport",
+          "Zero-leak por construção: CaseResult não tem campo output; relatório solta só agregado, reason code e tamper code",
+          "Tamper ganha de métrica. Default conservador: ci_low precisa ficar acima de delta_min pra APPROVE. Famílias Holm–Bonferroni cobrem guardrail e slice pré-declarado",
+          "GitHub Action falha fechado em evento de fork não confiável; tools MCP devolvem só agregado e status de budget (stdio, ou HTTP em loopback)",
+          "Importers zero-dep pra artefato Promptfoo, OpenAI Evals e Ragas. Loop de optimizer fica fora do gate"
+        ],
+        "statusDetail": "Alpha em andamento. v0.4.0 em main fecha famílias Holm–Bonferroni, época auditável de vault, importers zero-dep, workers limitados e MCP HTTP em loopback. Não está no PyPI. Não é checker de validade de constructo, nem plataforma de observabilidade. Dupin pode consumir Randi offline; Randi não depende do Dupin.",
+        "roadmap": [
+          "Trabalho depois / fora de escopo está no roadmap público; o core continua só julgando",
+          "FPR de shingle HMAC foi calibrado em corpus sintético—rode de novo antes de tratar fingerprint BLOCK como pronto pra produção"
+        ]
+      },
+      "dupin": {
+        "name": "Dupin",
+        "description": "PDF de saúde suplementar no padrão ANS TISS/TUSS precisa de extração tipada, grounding na fonte e caminho de revisão humana—não de despejo opaco de campo. Dupin é um pipeline privado pra isso. Não embarca modelo: quem chama traz LLM via LiteLLM, ou roda modo degradado. No repo só entra documento público ou sintético. Build solo.",
+        "features": [
+          "Um core, três superfícies: dupin process, API FastAPI de jobs e MCP stdio local—todas rodam NormalizationPipeline",
+          "Intake por página: página nativa no pdfplumber; página escaneada rasteriza no pypdfium2 e vai pro Tesseract (por)",
+          "LLM BYO opcional pode propor campo; grounding determinístico, check Pydantic e lookup CADOP/TUSS sempre rodam por último",
+          "Roteamento de confiança falha fechado, com reason code fechado inclusive no modo degradado sem LLM",
+          "Log sem conteúdo; API key com escopo e isolamento de job por owner; CSV neutraliza fórmula; leitura local de PDF à prova de TOCTOU",
+          "Kit de demo sintético gera Guia SP/SADT fictícia. Tabela oficial ANS baixa em runtime, não vem vendorizada"
+        ],
+        "statusDetail": "Corte privado proprietário em andamento. v0.1.0 (21 dez 2026) cobre M0–M5.3 mais o kit de demo sintético. Job é in-memory: restart do processo perde a fila. MCP remoto com OAuth, criptografia de saída, perfil de regra por cliente e telemetria ficam depois da v0.1.0. O repositório é privado, então esta página não tem link de código.",
+        "roadmap": [
+          "Pós-v0.1.0: MCP remoto com OAuth 2.1, teste adversarial, criptografia de saída, perfil de regra, telemetria",
+          "Depois: OCR por região em página mista; threshold de revisão por cliente"
         ]
       },
       "tokenforge": {
         "name": "TokenForge",
-        "description": "Time sangra token em contexto caro e de baixo valor no IDE/repo. TokenForge é AI Coding FinOps: detecta Token Risk, aplica Policy Packs nativos do provedor e prova tokens/$ economizados—independente de qual agente de código você usa. Categoria é FinOps, não memória de assistente. Monorepo solo / formato hackathon.",
+        "description": "Time sangra token em contexto caro e de baixo valor no IDE/repo. TokenForge é FinOps local de coding agent: pontua esse desperdício, escreve instrução enxuta nativa do provedor e candidato a exclusão, e mostra token/$ estimado num dashboard. Detect e Prove ficam agnósticos. Não tem API hospedada. Categoria é FinOps, não memória de assistente. Monorepo solo.",
         "features": [
-          "Loop central: Token Risk → Policy Pack → Savings Proof",
-          "Workspaces TypeScript: CLI scanner, extensão Context Guard (VS Code/Cursor), dashboard ROI em React, risk-core compartilhado",
-          "Detect/Prove agnósticos de provedor; adapters de Fix pra Copilot, Cursor, Claude/Codex ou genérico",
-          "Scan padrão só heurística; enrich híbrido opcional via LLM local (ex.: Ollama)",
-          "Fixtures de demo, workflow prove-monthly e docs do board no repo"
+          "Um kernel (risk-core) e contrato em arquivo: extensão, CLI, MCP e dashboard compartilham JSON em .tokenforge—não se chamam",
+          "Scan default é só heurística (sem IA, sem rede). Enrich híbrido é limitado; estimativa de token é ceil(bytes/4), não uso faturado",
+          "Cinco adapters de Fix: Copilot, Cursor, Claude, Gemini, generic. Seção gerenciada de instrução preserva texto do usuário fora dos marcadores",
+          "Context Guard no VS Code/Cursor, CLI tokenforge, dashboard Prove em React, e tokenforge mcp (scan/apply no stdio)",
+          "Shield honesto: Cursor com ignore de verdade; Copilot/Gemini parcial; Claude só session-shield advisory",
+          "Totais heurísticos pinados do noisy-app são fixture, não SLA de produção. Pacotes ficam private em 0.0.0"
         ],
-        "statusDetail": "Completo em relação ao loop MVP (scan → apply/init → prove no dashboard). Extensão e caminho híbrido documentados; trate números de ROI como demo/cenário até importar um scan real."
+        "statusDetail": "Completo em relação ao loop local Detect → Fix → Prove. O “~30%” do pitch é cenário do dashboard no fixture ruidoso, não economia faturada. Org apply só faz staging local; não empurra API de org do vendor."
       },
-      "keynest": {
-        "name": "Keynest",
-        "description": "Quem quer gerar, validar e guardar senhas sem entregar tudo a um cofre na nuvem precisa de algo self-hosted. Keynest é isso: bibliotecas Java pra embutir, mais o Manager—UI Angular e API Spring Boot que chamam os mesmos endpoints públicos que um integrador usaria. Build solo; cripto propositalmente chata.",
+      "flux": {
+        "name": "Flux",
+        "description": "Oficina de HVAC, elétrica e mecânica no Brasil ainda espalha cliente, orçamento, OS, Pix e NFS-e em ferramenta solta. Flux é um OS privado multi-tenant de field service pra esse loop comercial. Escritório trabalha no Next.js; técnico executa OS atribuída no campo. Pack vertical acrescenta conteúdo do ofício sem forkar o schema da OS. UI do produto em pt-BR. Monorepo solo.",
         "features": [
-          "Duas ofertas: Keynest Tools (libs Java) e Manager (UI Angular + API Spring Boot)",
-          "Auth, CRUD de vault selado, gerar/checar senha, fluxos de expiry e rotação",
-          "Vault gerenciado no servidor: chaves por usuário envolvidas por keyring fora do DB—não é zero-knowledge; labels/URLs/usuários ficam metadata em texto",
-          "Selagem Argon2id e AES-256-GCM; políticas de senha com schema; export `.keynest` com passphrase",
-          "Roda local com Docker Compose (API + Postgres) ou H2 só na API; Manager Web na Vercel"
+          "Isolamento de tenant: quase toda linha de negócio é scoped por tenantId do JWT, nunca do body; miss cruzado devolve 404",
+          "Loop comercial: clientes → orçamentos → OS (DRAFT → SCHEDULED → IN_PROGRESS → DONE → CLOSED) → checkout Pix/cartão → NFS-e",
+          "Next.js App Router fala com Fastify via BFF de cookie; o browser não manda bearer na porta da API",
+          "Pagamento passa por adapter de PSP (fake | asaas). Flux nunca aceita PAN/CVV. NFS-e passa por adapter de emissor (fake | focusnfe)",
+          "Rascunho de IA (OS Builder, intake bagunçado, RAG de manual) default off. Aceitar é ação humana explícita",
+          "Três packs no seed: hvac, eletrica, mecanica. Impersonation break-glass da plataforma é separado do papel Equipe do tenant"
         ],
-        "statusDetail": "Em andamento. Pacote Apache-2.0 v0.1.1 publicado; docs em main também cobrem o que ainda não saiu. Demo do Manager no ar—use como trial, não como cofre de credencial real.",
+        "statusDetail": "Produto privado em andamento. Compose local, tenant demo no seed, Vitest e Playwright cobrem o loop do escritório. Docs de go-live tratam piloto controlado como alvo honesto de curto prazo, não GA. O repositório é privado, então esta página não tem link de código.",
         "roadmap": [
-          "Manter modelo de segurança, keyring e runbooks alinhados às mudanças ainda não lançadas do Manager",
-          "Explicações opcionais de política via IA ficam atrás das suas credenciais de provedor; verificação live-provider ainda pendente"
+          "Gates de piloto no checklist de go-live: segredo de produção, migrate-once, smoke, observabilidade",
+          "Notify/SSE em várias réplicas ainda precisa de outbox primeiro"
         ]
       },
       "monokitApi": {
         "name": "Monokit API",
-        "description": "API greenfield costuma grudar regra de negócio no framework até ninguém conseguir mexer. Monokit API é um starter de modular monolith tipado—limites DDD/clean, Fastify + Prisma + Zod, OpenAPI commitado—pra forkar, aprender as costuras e extrair módulo depois se precisar. Boilerplate solo.",
+        "description": "API greenfield costuma grudar regra de negócio no framework até ninguém conseguir mexer. Monokit API é a metade HTTP do par Monokit: modular monolith Fastify com users, auth e reports, rota Zod, service via factory e Prisma. É starter pra forkar, não produto fechado. Boilerplate solo.",
         "features": [
-          "Lógica de negócio fora do framework via inversão de dependência",
-          "Auth multi-tenant, Postgres no Docker, filas BullMQ/Redis + worker opcionais",
-          "Contrato OpenAPI commitado e checado no CI; Monokit Web consome o snapshot",
-          "CLI de scaffold de módulo mais ADRs, rule book, docs de segurança e ops"
+          "HTTP fino: Zod valida → factory → service. Prisma, Fastify, BullMQ e JWT ficam atrás de adapter; dependency-cruiser barra import cruzado de módulo",
+          "User e Report scoped por tenant. Rota pública lê x-tenant-id ou o UUID do seed. Ter o UUID do tenant não é autorização",
+          "Par JWT: access 15 min, refresh 7 dias; logout revoga JTI. Argon2 default, bcrypt opcional",
+          "Driver de fila: memória (default) ou BullMQ + Redis com worker de reports",
+          "Schema Zod da rota gera OpenAPI; CI checa o contrato commitado que o Monokit Web consome"
         ],
-        "statusDetail": "Completo como baseline de ensino/starter. Pronto pra forkar e crescer; não é SaaS hospedado."
+        "statusDetail": "Completo como baseline de ensino/starter. Não inclui: verificação de e-mail, reset de senha, membership, RBAC ou tenancy de produção. Processamento de report é stub. /metrics é contador in-process; OTEL_ENABLED só loga que tracing ligou—não tem exporter OTLP."
       },
       "monokitWeb": {
         "name": "Monokit Web",
-        "description": "Contrato de API que ninguém exercita na UI apodrece fácil. Monokit Web é o console Next.js da Monokit API—cliente tipado via OpenAPI, auth, reports e switcher de tenant—pra o contrato commitado continuar honesto. Companheiro solo do starter da API.",
+        "description": "Contrato de API que ninguém exercita na UI apodrece fácil. Monokit Web é o console Next.js da Monokit API—tipo gerado do OpenAPI, auth, reports e campo de tenant—pra o snapshot commitado continuar honesto. Frontend starter, não app de produto. Companheiro solo.",
         "features": [
-          "Expõe health/ready/metrics, register/login/refresh, profile e reports",
-          "Tipos gerados do snapshot OpenAPI da API—sem duplicar shape na mão",
-          "No dev dá pra falar direto com a API; em produção dá pra virar BFF com cookie httpOnly",
-          "Shell mobile-friendly, dark mode do sistema, estados compartilhados de loading/erro/vazio"
+          "Cinco páginas App Router: status (health/ready/metrics), register, login, profile, reports",
+          "Tipo gerado do snapshot OpenAPI commitado; CI falha se generated.ts estiver velho",
+          "Default de dev é modo direct (JWT no localStorage). Default de produção é BFF com cookie httpOnly e allowlist, não proxy genérico",
+          "Status faz poll a cada 30s; reports a cada 2s enquanto alguma linha está PENDING ou PROCESSING"
         ],
-        "statusDetail": "Completo como console companheiro da Monokit API. Pareie local com CORS e seed de tenant da API; modo BFF é o default mais próximo de produção."
+        "statusDetail": "Completo como console companheiro. Guard de rota só no client—sem auth em middleware do Next.js. Tenancy de demo é UUID livre no header, não autorização de membership. Sem host de demo pública."
       },
-      "intro": {
-        "name": "Intro",
-        "description": "Chatbot inventa empregador e métrica; SaaS de currículo trava o prompt. Intro é um studio open source, desktop-first (browser também roda) que transforma um perfil em CVs e cartas sob medida—com IA sob o seu controle. O modelo deve relacionar e reescrever a partir da sua evidência, não inventar fato. Produto solo.",
+      "fission": {
+        "name": "Fission",
+        "description": "Fission é toolkit de análise binária de outro time—disassemble, decompile, emulate, fuzz, verify—com servidor MCP pra agente. Eu não sou dono desse produto. O que eu contribuí é um fix mergeado de supervisão de processo no MCP: no Windows, timeout de tool matava só o filho direto, e neto podia continuar vivo e segurar pipe. Unix já matava o process group.",
         "features": [
-          "Ingestão de perfil por PDF/DOCX, URL (best-effort) ou colar—com normalize opcional via LLM",
-          "Modelos de CV: templates curados, builder em branco ou upload mapeado pra schema de seções",
-          "Candidaturas: URL/colar da vaga, pesquisa da empresa, aprovar fatos antes de gerar",
-          "Gera CV e/ou carta com edição TipTap; export DOCX, PDF e impressão",
-          "Wizard de IA: Gemini, OpenAI, OpenRouter, Ollama, CLI no desktop ou Manual—com teste de conexão",
-          "Shell Tauri 2, keychain do SO; sync opcional Drizzle/libSQL quando configurado"
+          "Cada filho de tool MCP entra num Job Object do Windows com kill-on-close; no timeout o job termina e depois dá wait",
+          "Teste de neto no Windows afirma que o neto morreu de verdade, não só que a chamada voltou no tempo",
+          "Teste de reap no Unix: waitpid devolve ECHILD depois do timeout se o filho não foi esperado",
+          "Se create/assign do Job Object falhar, cai no kill antigo só do filho direto. Comportamento Unix no resto fica igual",
+          "CI do Windows agora roda clippy e nextest do fission-mcp"
         ],
-        "statusDetail": "Em andamento rumo ao primeiro release. O fluxo do studio roda local; os blockers públicos do roadmap ainda fecham o pacote Windows/Ubuntu e a qualidade do documento.",
-        "roadmap": [
-          "Baseline de qualidade e evals held-out pra rascunhos Manual vs assistido EN/PT",
-          "Persistência de layout em edit/export (A4 e US Letter) e templates com referência",
-          "Intake recuperável, limites de etapa validados e propostas de edição revisáveis",
-          "Revisão de confiança no release, diagnóstico de inferência, pass de UX do desk e verificação de instalador"
-        ]
+        "statusDetail": "Concluído. Mergeado no upstream como pull request 2469 do fission-systems/Fission em 18 dez 2026 (refs issue 1950). Follow-up tipo extrair o helper de Job Object está em issue posterior—não entra aqui como entregue."
       }
     },
     "backToProjects": "Voltar aos projetos",
@@ -469,7 +516,9 @@
     "featuresHeading": "Funcionalidades",
     "statusHeading": "Status",
     "roadmapHeading": "Roadmap",
-    "liveDemo": "Demo ao vivo"
+    "liveDemo": "Demo ao vivo",
+    "upstream": "Repo upstream",
+    "mergedPr": "PR mergeado"
   },
   "Personal": {
     "title": "Pessoal",

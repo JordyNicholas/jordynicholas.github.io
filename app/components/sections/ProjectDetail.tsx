@@ -185,9 +185,10 @@ export function ProjectDetail({ project }: { project: Project }) {
       ) : null}
 
       <Stack direction="row" useFlexGap spacing={2.5} sx={{ flexWrap: "wrap" }}>
-        {project.liveUrl ? (
+        {project.links?.map((link) => (
           <MuiLink
-            href={project.liveUrl}
+            key={link.href}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
             underline="hover"
@@ -199,26 +200,28 @@ export function ProjectDetail({ project }: { project: Project }) {
               width: "fit-content",
             }}
           >
-            {t("liveDemo")}
+            {t(link.labelKey)}
+            <OpenInNewIcon fontSize="inherit" />
+          </MuiLink>
+        ))}
+        {project.github ? (
+          <MuiLink
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline="hover"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.5,
+              fontWeight: 700,
+              width: "fit-content",
+            }}
+          >
+            {t("github")}
             <OpenInNewIcon fontSize="inherit" />
           </MuiLink>
         ) : null}
-        <MuiLink
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          underline="hover"
-          sx={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 0.5,
-            fontWeight: 700,
-            width: "fit-content",
-          }}
-        >
-          {t("github")}
-          <OpenInNewIcon fontSize="inherit" />
-        </MuiLink>
       </Stack>
     </Stack>
   );

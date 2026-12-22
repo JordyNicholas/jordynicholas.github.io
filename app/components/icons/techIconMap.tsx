@@ -27,9 +27,11 @@ import {
   SiOpenjdk,
   SiPostgresql,
   SiPrisma,
+  SiPytest,
   SiPython,
   SiReact,
   SiRedis,
+  SiRust,
   SiSpring,
   SiApachemaven,
   SiSvelte,
@@ -38,6 +40,7 @@ import {
   SiTypescript,
   SiVite,
   SiVitest,
+  SiZod,
 } from "@icons-pack/react-simple-icons";
 import type { ComponentType, SVGProps } from "react";
 
@@ -67,6 +70,9 @@ export const techIconMap: Record<string, IconSource> = {
   aws: { kind: "mui", Icon: CloudOutlinedIcon },
   postgresql: { kind: "simple", Icon: SiPostgresql },
   python: { kind: "simple", Icon: SiPython },
+  rust: { kind: "simple", Icon: SiRust },
+  zod: { kind: "simple", Icon: SiZod },
+  pytest: { kind: "simple", Icon: SiPytest },
   java: { kind: "simple", Icon: SiOpenjdk },
   spring: { kind: "simple", Icon: SiSpring },
   maven: { kind: "simple", Icon: SiApachemaven },

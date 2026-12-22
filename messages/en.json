@@ -1,9 +1,9 @@
 {
   "Meta": {
     "title": "Jordy Nicholas — Software Engineer",
-    "description": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Specwright, and TokenForge. Open to Brazil, Portugal, and remote.",
+    "description": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Randi, and TokenForge. Open to Brazil, Portugal, and remote.",
     "ogTitle": "Jordy Nicholas — Software Engineer",
-    "ogDescription": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Specwright, and TokenForge. Open to Brazil, Portugal, and remote.",
+    "ogDescription": "Software engineer shipping serverless backends and full-stack products on AWS TypeScript—and studying AI engineering through public tools like Intro, Randi, and TokenForge. Open to Brazil, Portugal, and remote.",
     "siteName": "Jordy Nicholas"
   },
   "Nav": {
@@ -29,7 +29,7 @@
   "Hero": {
     "name": "Jordy Nicholas",
     "title": "Software Engineer",
-    "headline": "I still start with what can break—timeouts, stuck workflows, scary deploys, UI and API lying to each other—then ship TypeScript/Node services and React/Next apps on AWS Serverless so the happy path stays fast and failures are diggable. Alongside that I’m studying AI engineering and building public tools that keep humans in the loop: grounded CV/letter workflows, agent study scaffolds, and coding FinOps—not brochure AI.",
+    "headline": "I still start with what can break—timeouts, stuck workflows, scary deploys, UI and API lying to each other—then ship TypeScript/Node services and React/Next apps on AWS Serverless so the happy path stays fast and failures are diggable. Alongside that I’m studying AI engineering and building public tools that keep humans in the loop: grounded CV/letter workflows, a holdout promotion gate, and coding FinOps—not brochure AI.",
     "stackChips": [
       "TypeScript",
       "Node.js",
@@ -357,7 +357,7 @@
   },
   "Projects": {
     "title": "Projects",
-    "intro": "Public stuff I'm building or already shipped. Click a card if you want the longer story.",
+    "intro": "Selected work I’m building, already shipped, or contributed to. Click a card if you want the longer story.",
     "status": {
       "ongoing": "Ongoing",
       "complete": "Complete"
@@ -365,90 +365,137 @@
     "monokitFamily": "Monokit",
     "github": "GitHub",
     "items": {
-      "specwright": {
-        "name": "Specwright",
-        "description": "Turning a vague product idea into an accepted proposal, architecture, requirements, and a team charter usually means a pile of chat tabs. Specwright is a study tool that orchestrates AI agents through that path into a readable project folder and one development cycle—agents draft, you accept. Not a language model itself. Solo AI-engineering study.",
+      "keynest": {
+        "name": "Keynest",
+        "description": "People who want to generate, check, store, and rotate passwords without handing the vault to a cloud product need something they can run themselves. Keynest is that: embeddable Java libraries plus Manager—Angular 22, Spring Boot 4, and PostgreSQL—calling the same public APIs an integrator would use. Solo build. The server opens saved secrets on purpose: this is server-managed, not zero-knowledge.",
         "features": [
-          "Scaffold today: FastAPI quality gates and `/health`",
-          "Intended path: LangGraph to order work, LangChain to call the model, optional CrewAI crew inside a stage",
-          "Diátaxis docs map (tutorials, how-to, reference, explanation)",
-          "Product backlog holds the ordered work for the unbuilt product pass"
+          "Libraries: keynest-policy, keynest-generate, and keynest-seal (Java 21, Maven); Manager dogfoods those public APIs",
+          "Homepage tools generate and check passwords in the browser under policy keynest.default.v1—values are not sent to the API",
+          "Owner-scoped Vault: five item kinds, search, reveal, rotate, expiry, health report, passphrase-protected .keynest export/restore, Recently deleted (30 days by default)",
+          "AES-256-GCM Seal and Argon2id; with the keyring on, labels/URLs/usernames/item rules are sealed too—kinds, recovery-code counts, links, and dates stay plain",
+          "First-owner bootstrap, SMTP-verified later accounts, optional TOTP, recovery codes, and passkeys; production Web uses cookie sessions"
         ],
-        "statusDetail": "Ongoing study scaffold. `/health` and quality gates are live; the product pass is specified in docs and backlog—not built yet. Not a production SaaS claim.",
+        "statusDetail": "Ongoing. Latest published source tag is Apache-2.0 v0.1.1; main also covers unreleased work. The public homepage is static Manager Web, not a hosted vault—use synthetic data. AI policy help, keynest run, and MCP tools are accepted plans, not shipped code.",
         "roadmap": [
-          "Ship the specified product pass from the backlog (proposal → architecture → requirements → charter → cycle)",
-          "Wire LangGraph / LangChain / optional CrewAI stages for real",
-          "React UI listed as roadmap in the repo—not present yet"
+          "Keep the security model, keyring, and operator docs aligned with unreleased Manager changes",
+          "Optional AI / MCP work stays behind accepted ADRs; live-provider verification is still pending"
+        ]
+      },
+      "intro": {
+        "name": "Intro",
+        "description": "Chatbots invent employers and metrics; locked SaaS resume tools hide the prompts. Intro is an open-source, desktop-first studio (the browser loop works too) that turns one profile into role-fit CVs and cover letters in English or Brazilian Portuguese—with AI you control, or Manual only. Facts stay yours: profile evidence plus approved company claims are the allowlist. Solo product.",
+        "features": [
+          "Import PDF/DOCX (including LinkedIn Save to PDF), paste, or best-effort URL; optional LLM normalize leaves parsed identity and history unchanged",
+          "Application wizard proposes company facts; generate uses approved facts only. Fit map is a deterministic profile overlay",
+          "Grounding in code: tailor steps consume the allowlist; post-validators drop ungrounded claims instead of trusting the model",
+          "Edit on TipTap; Clarify / Shorten preview a passage and apply only after confirmation; export DOCX, PDF, or print",
+          "BYO Gemini, OpenAI, OpenRouter, local Ollama, desktop CLI (Cursor, Gemini CLI, Claude Code), or Manual—confirm stays locked until the connection test passes, except Manual",
+          "Tauri 2 unlocks CLI adapters and the OS keychain; browser keys stay in sessionStorage. Optional Drizzle/libSQL mirror stores public blobs only"
+        ],
+        "statusDetail": "Ongoing toward first release. Package version is 0.0.1; there are no GitHub Releases yet. First-release quality acceptance is still open in the public roadmap. LinkedIn URL scrape remains best-effort; paste and PDF/DOCX are the reliable intake paths.",
+        "roadmap": [
+          "Close first-release quality: document layout, grounding, and bilingual draft acceptance",
+          "Keep Manual and assisted paths honest on real applications—no invented employers or metrics"
+        ]
+      },
+      "randi": {
+        "name": "Randi",
+        "description": "When the same metric both guides a prompt change and judges it, the number can move while the task does not. Randi is an anti-Goodhart promotion gate for LLM apps: it asks whether a change improves behavior on cases the author did not see, without breaking protected cases and without signs of tampering. Verdicts are APPROVE, INCONCLUSIVE, or BLOCK, with paired statistics. Named after James Randi. Solo library/CLI—not an optimizer.",
+        "features": [
+          "randi compare reads already-produced JSONL (or DeepEval import JSON) for local or visible runs—it is not a trusted holdout",
+          "Trusted path is randi run: sealed vault → isolated subprocess (no shell) → scorer → digest-keyed SQLite cache → the same GateReport",
+          "Zero-leak by construction: CaseResult has no output field; reports emit aggregates, reason codes, and tamper codes only",
+          "Tamper beats metrics. Conservative default: ci_low must be above delta_min to APPROVE. Holm–Bonferroni families cover guardrails and pre-declared slices",
+          "GitHub Action fails closed on untrusted fork events; MCP tools return aggregates and budget status only (stdio, or loopback HTTP)",
+          "Zero-dep importers for Promptfoo, OpenAI Evals, and Ragas artifacts. Optimizer loops stay outside the gate"
+        ],
+        "statusDetail": "Ongoing Alpha. v0.4.0 on main completes Holm–Bonferroni families, auditable vault epochs, zero-dep importers, bounded workers, and loopback MCP HTTP. Not on PyPI. Not a construct-validity checker, not an observability platform. Dupin can consume Randi offline; Randi does not depend on Dupin.",
+        "roadmap": [
+          "Later / out-of-scope work lives in the public roadmap; the core still only judges",
+          "HMAC shingle FPR was calibrated on a synthetic corpus—re-run calibration before treating fingerprint BLOCK as production-ready"
+        ]
+      },
+      "dupin": {
+        "name": "Dupin",
+        "description": "Brazilian supplementary-health PDFs that follow ANS TISS and TUSS need typed extraction, source grounding, and a human-review path—not a black-box dump of field values. Dupin is a private pipeline for that job. It ships no model: callers bring an LLM through LiteLLM, or run degraded mode. Only public or synthetic documents belong in the repo. Solo build.",
+        "features": [
+          "One core, three surfaces: dupin process, FastAPI job API, and local MCP stdio—all run NormalizationPipeline",
+          "Per-page intake: native pages through pdfplumber; scanned pages rasterized with pypdfium2 and sent to Tesseract (por)",
+          "Optional BYO LLM may propose fields; deterministic grounding, Pydantic checks, and CADOP/TUSS lookups always run last",
+          "Confidence routing is fail-closed, with closed review reason codes including degraded mode when no LLM is configured",
+          "Content-free logs; scoped HTTP API keys and per-owner job isolation; CSV formula neutralization; TOCTOU-safe local PDF reads",
+          "Synthetic demo kit generates fictional Guia SP/SADT PDFs. Official ANS tables are downloaded at runtime, not vendored"
+        ],
+        "statusDetail": "Ongoing private proprietary cut. v0.1.0 (21 Dec 2026) covers M0–M5.3 plus the synthetic demo kit. Jobs are in-memory: restarting the process drops them. Remote MCP OAuth, output encryption, client rule profiles, and telemetry stay post-v0.1.0. The repository is private, so this page has no source link.",
+        "roadmap": [
+          "Post-v0.1.0: remote MCP with OAuth 2.1, adversarial tests, output encryption, client rule profiles, telemetry",
+          "Later: region-level OCR inside mixed pages; per-client review thresholds"
         ]
       },
       "tokenforge": {
         "name": "TokenForge",
-        "description": "Teams bleed tokens on high-cost, low-value IDE and repo context. TokenForge is AI Coding FinOps: detect Token Risk, apply provider-native Policy Packs, and prove tokens/$ saved—independent of which coding agent you use. Category is FinOps, not assistant memory. Solo / hackathon-shaped monorepo.",
+        "description": "Teams bleed tokens on high-cost, low-value IDE and repo context. TokenForge is local AI Coding FinOps: score that waste, write provider-native lean instructions and exclusion candidates, and show estimated tokens/$ on a dashboard. Detect and Prove stay provider-agnostic. There is no hosted API. Category is FinOps, not assistant memory. Solo monorepo.",
         "features": [
-          "Core loop: Token Risk → Policy Pack → Savings Proof",
-          "TypeScript workspaces: CLI scanner, VS Code/Cursor Context Guard extension, React ROI dashboard, shared risk-core",
-          "Detect/Prove stay provider-agnostic; Fix adapters for Copilot, Cursor, Claude/Codex, or generic paths",
-          "Default scans are heuristic-only; optional hybrid enrichment via local LLM (e.g. Ollama)",
-          "Demo fixtures, prove-monthly workflow, and delivery board docs in-repo"
+          "One kernel (risk-core) and a file contract: extension, CLI, MCP, and dashboard share .tokenforge JSON—they do not call each other",
+          "Default scan is heuristic-only (no AI, no network). Optional hybrid enrichment is bounded; token estimates are ceil(bytes/4), not billed usage",
+          "Five Fix adapters: Copilot, Cursor, Claude, Gemini, generic. Managed instruction sections keep user text outside the markers",
+          "VS Code/Cursor Context Guard, tokenforge CLI, React Prove dashboard, and tokenforge mcp (scan/apply over stdio)",
+          "Honest Shield tiers: Cursor full ignore files; Copilot/Gemini partial; Claude advisory session-shield only",
+          "Pinned noisy-app heuristic totals are fixtures, not a production SLA. Packages stay private at 0.0.0"
         ],
-        "statusDetail": "Complete relative to the MVP loop (scan → apply/init → dashboard prove). Extension and hybrid paths are documented; treat ROI numbers as demo/scenario unless you import a real scan report."
+        "statusDetail": "Complete relative to the local Detect → Fix → Prove loop. The pitch “~30%” is a dashboard scenario on the noisy fixture, not billed savings. Org apply stages files locally; it does not push vendor org APIs."
       },
-      "keynest": {
-        "name": "Keynest",
-        "description": "People need a self-hosted place to generate, validate, and store passwords without handing everything to a cloud vault. Keynest is that: Java libraries you can embed, plus Manager—an Angular UI and Spring Boot API that call the same public endpoints an integrator would use. Solo build; crypto stays boring on purpose.",
+      "flux": {
+        "name": "Flux",
+        "description": "Brazilian HVAC, elétrica, and mecânica shops still run clients, quotes, work orders, Pix, and NFS-e across disconnected tools. Flux is a private multi-tenant field-service OS for that commercial loop. Office staff work in Next.js; technicians execute assigned OS in the field. Vertical packs add trade content without forking the OS schema. Product UI is pt-BR. Solo monorepo.",
         "features": [
-          "Two offerings: Keynest Tools (Java libs) and Manager (Angular UI + Spring Boot API)",
-          "Auth, sealed vault CRUD, password generate/check, expiry and rotation flows",
-          "Server-managed vault: per-user data keys wrapped by a keyring outside the DB—not zero-knowledge; labels/URLs/usernames stay plaintext metadata",
-          "Argon2id and AES-256-GCM sealing; schema-backed password policies; passphrase-protected `.keynest` export",
-          "Local run via Docker Compose (API + Postgres) or H2 for API-only; Manager Web on Vercel"
+          "Tenant isolation: almost every business row is scoped by tenantId from the JWT, never from the request body; cross-tenant misses return 404",
+          "Commercial loop: clients → quotes → work orders (DRAFT → SCHEDULED → IN_PROGRESS → DONE → CLOSED) → Pix/card checkout → NFS-e",
+          "Next.js App Router talks to Fastify through a cookie BFF; the browser never sends bearer tokens to the API port",
+          "Payments go through a PSP adapter (fake | asaas). Flux never accepts PAN/CVV. NFS-e goes through an emissor adapter (fake | focusnfe)",
+          "AI drafts (OS Builder, messy intake, manuals RAG) default off. Accept is an explicit human action",
+          "Three seeded packs: hvac, eletrica, mecanica. Platform break-glass impersonation is separate from tenant Equipe roles"
         ],
-        "statusDetail": "Ongoing. Published Apache-2.0 package v0.1.1; docs on main also cover unreleased work. Manager live demo is up; treat it as a trial surface, not a production vault for real credentials.",
+        "statusDetail": "Ongoing private product. Local Compose, seed demo tenant, Vitest, and Playwright cover the office loop. Go-live docs treat a controlled pilot as the honest near-term target, not GA. This repository is private, so this page has no source link.",
         "roadmap": [
-          "Keep security model, keyring, and operator runbooks aligned with unreleased Manager changes",
-          "Optional AI policy explanations stay behind your own provider credentials; live-provider verification still pending"
+          "Pilot gates in the go-live checklist: production secrets, migrate-once, smoke, observability",
+          "Horizontal multi-replica notify/SSE still needs an outbox first"
         ]
       },
       "monokitApi": {
         "name": "Monokit API",
-        "description": "Greenfield APIs often glue business rules to the framework until nothing can move. Monokit API is a typed modular-monolith starter—DDD/clean boundaries, Fastify + Prisma + Zod, committed OpenAPI—so you can fork, learn the seams, and extract a module later if you need to. Solo boilerplate.",
+        "description": "Greenfield APIs often glue business rules to the framework until nothing can move. Monokit API is the HTTP half of the Monokit pair: a Fastify modular monolith with users, auth, and reports, Zod routes, factory-wired services, and Prisma. It is a starter you fork, not a finished product. Solo boilerplate.",
         "features": [
-          "Business logic stays off the framework via dependency inversion",
-          "Tenant-aware auth, Dockerized Postgres, optional BullMQ/Redis queues + worker",
-          "OpenAPI contract committed and CI-checked; Monokit Web consumes the snapshot",
-          "Module scaffold CLI plus ADRs, rule book, security and ops docs"
+          "Thin HTTP: Zod validate → factory → service. Prisma, Fastify, BullMQ, and JWT live behind adapters; dependency-cruiser blocks cross-module imports",
+          "Tenant-scoped User and Report rows. Public routes read x-tenant-id or the seeded UUID. Possession of a tenant UUID is not authorization",
+          "JWT pair: access 15 minutes, refresh 7 days; logout revokes JTIs. Argon2 by default, bcrypt optional",
+          "Queue drivers: in-memory (default) or BullMQ + Redis with a reports worker",
+          "Route Zod schemas generate OpenAPI; CI checks the committed contract that Monokit Web consumes"
         ],
-        "statusDetail": "Complete as a teaching/starter baseline. Ready to fork and grow; not positioned as a hosted SaaS."
+        "statusDetail": "Complete as a teaching/starter baseline. Not included: email verification, password reset, membership, RBAC, or a production tenancy model. Report processing is a stub. /metrics is in-process; OTEL_ENABLED only logs that tracing is on—there is no OTLP exporter."
       },
       "monokitWeb": {
         "name": "Monokit Web",
-        "description": "An API contract that isn’t exercised in a UI is easy to let rot. Monokit Web is the Next.js console for Monokit API—OpenAPI-typed client, auth, reports, and a tenant switcher—so the committed contract stays honest. Solo companion to the API starter.",
+        "description": "An API contract that nobody exercises in a UI is easy to let rot. Monokit Web is the Next.js console for Monokit API—generated OpenAPI types, auth, reports, and a tenant field—so the committed snapshot stays honest. Starter frontend, not a product app. Solo companion.",
         "features": [
-          "Surfaces health/ready/metrics, register/login/refresh, profile, and reports",
-          "Types generated from the API OpenAPI snapshot—no hand-duplicated response shapes",
-          "Dev can talk to the API directly; production can flip to an httpOnly-cookie BFF",
-          "Mobile-friendly shell, system dark mode, shared loading/error/empty states"
+          "Five App Router pages: status (health/ready/metrics), register, login, profile, reports",
+          "Types generated from the committed OpenAPI snapshot; CI fails if generated.ts is stale",
+          "Dev default is direct mode (JWT in localStorage). Production default is an httpOnly-cookie BFF with an allowlist, not a generic proxy",
+          "Status polls every 30s; reports poll every 2s while any row is PENDING or PROCESSING"
         ],
-        "statusDetail": "Complete as the companion console for Monokit API. Pair locally with the API’s CORS and tenant seed; BFF mode is the production-leaning default."
+        "statusDetail": "Complete as the companion console. Client-side route guards only—no Next.js middleware auth. Demo tenancy is a free-form UUID header, not membership authorization. No public demo host."
       },
-      "intro": {
-        "name": "Intro",
-        "description": "Chatbots invent employers and metrics; locked SaaS resume tools hide the prompts. Intro is an open-source, desktop-first studio (browser works too) that turns one profile into role-fit CVs and cover letters—with AI you control. The model should relate and rephrase from your evidence, not invent facts. Solo product.",
+      "fission": {
+        "name": "Fission",
+        "description": "Fission is someone else’s binary-analysis toolkit—disassemble, decompile, emulate, fuzz, verify—with an MCP server for agents. I don’t own that product. What I contributed is a merged MCP process-supervision fix: on Windows, a tool timeout used to kill only the direct child, so grandchildren could keep running and hold pipes open. Unix already killed the process group.",
         "features": [
-          "Profile ingest from PDF/DOCX, URL (best-effort), or paste—with optional LLM normalize",
-          "CV models: curated templates, blank builder, or upload mapped to a section-order schema",
-          "Applications: job URL/paste, company research ladder, approve facts before generate",
-          "Generate CV and/or letter with TipTap editing; export DOCX, PDF, and print",
-          "AI wizard: Gemini, OpenAI, OpenRouter, Ollama, desktop provider CLI, or Manual—with connection test",
-          "Tauri 2 desktop shell, OS keychain for secrets; optional Drizzle/libSQL sync when configured"
+          "Assign each MCP tool child to a Windows Job Object with kill-on-close, terminate the job on timeout, then wait",
+          "Windows grandchild test asserts the grandchild actually died, not just that the call returned on time",
+          "Unix reap-after-timeout test: waitpid returns ECHILD after timeout if the child was not waited",
+          "If Job Object create/assign fails, fall back to the previous direct-child kill. Unix behavior otherwise unchanged",
+          "Windows CI now runs clippy and nextest for fission-mcp"
         ],
-        "statusDetail": "Ongoing toward first release. Core studio path runs locally; release blockers in the public roadmap still gate packaged Windows/Ubuntu readiness and document quality.",
-        "roadmap": [
-          "Quality baseline and held-out evals for Manual vs assisted EN/PT drafts",
-          "Layout persistence through edit/export (A4 and US Letter) and reference-backed templates",
-          "Recoverable intake, validated step boundaries, and reviewable edit proposals",
-          "Release trust review, inference diagnostics, desk UX pass, then installer verification"
-        ]
+        "statusDetail": "Complete. Merged upstream as fission-systems/Fission pull request 2469 on 18 Dec 2026 (refs issue 1950). Follow-ups such as sharing the Job Object helper live in later upstream issues—not claimed as shipped here."
       }
     },
     "backToProjects": "Back to projects",
@@ -469,7 +516,9 @@
     "featuresHeading": "Features",
     "statusHeading": "Status",
     "roadmapHeading": "Roadmap",
-    "liveDemo": "Live demo"
+    "liveDemo": "Live demo",
+    "upstream": "Upstream repo",
+    "mergedPr": "Merged PR"
   },
   "Personal": {
     "title": "Personal",
