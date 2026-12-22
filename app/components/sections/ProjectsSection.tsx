@@ -61,54 +61,23 @@ function ProjectCard({ project }: { project: Project }) {
 export function ProjectsSection() {
   const t = useTranslations("Projects");
 
-  const standalone = projects.filter((project) => project.family !== "monokit");
-  const monokit = projects.filter((project) => project.family === "monokit");
-
   return (
     <SectionFrame id="projects" title={t("title")} intro={t("intro")}>
-      <Stack spacing={5}>
-        <Box
-          sx={{
-            display: "grid",
-            gap: { xs: 3.5, md: 4 },
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "1fr 1fr",
-              md: "1fr 1fr 1fr",
-            },
-          }}
-        >
-          {standalone.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </Box>
-
-        <Box>
-          <Typography
-            component="h3"
-            sx={{
-              fontFamily: `var(${fontVars.fraunces})`,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-              fontSize: "1.5rem",
-              mb: 3,
-            }}
-          >
-            {t("monokitFamily")}
-          </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gap: { xs: 3.5, md: 4 },
-              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-            }}
-          >
-            {monokit.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </Box>
-        </Box>
-      </Stack>
+      <Box
+        sx={{
+          display: "grid",
+          gap: { xs: 3.5, md: 4 },
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "1fr 1fr",
+            md: "1fr 1fr 1fr",
+          },
+        }}
+      >
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </Box>
     </SectionFrame>
   );
 }

@@ -6,6 +6,8 @@ export type ProjectVisualKind =
   | "abstract-vault"
   | "abstract-web"
   | "abstract-studio"
+  | "abstract-docs"
+  | "abstract-field"
   | "screenshot";
 
 export type StackScopeId =
@@ -30,27 +32,33 @@ export type StackGroup = {
   items: readonly StackItem[];
 };
 
+export type ProjectLink = {
+  href: string;
+  labelKey: "github" | "liveDemo" | "upstream" | "mergedPr";
+};
+
 export type Project = {
   id: string;
   /** URL segment under `/[locale]/projects/[slug]`. */
   slug: string;
   status: ProjectStatus;
-  github: string;
-  /** Public live demo / product URL when one exists. */
-  liveUrl?: string;
+  /** Public source URL. Omit for private repos. */
+  github?: string;
+  /** Extra public links (live demo, upstream, merged PR). */
+  links?: readonly ProjectLink[];
   /** Scoped stack from each repo README — no invented tech. */
   stackGroups: readonly StackGroup[];
-  family?: "monokit";
   visualKind: ProjectVisualKind;
   /** Public path under `/public` when `visualKind` is `screenshot`. */
   imageSrc?: string;
-  /** Prefix for next-intl keys, e.g. `Projects.items.specwright`. */
+  /** Prefix for next-intl keys, e.g. `Projects.items.keynest`. */
   messageKey: `Projects.items.${string}`;
 };
 
 /**
- * Showcase order: last push among curated repos
- * (Keynest → Intro → Monokit-API → Specwright → TokenForge → Monokit-Web).
+ * Showcase order requested for the portfolio page:
+ * Keynest → Intro → Randi → Dupin → TokenForge → Flux →
+ * Monokit API → Monokit Web → Fission contribution.
  */
 export const projects: readonly Project[] = [
   {
@@ -58,7 +66,9 @@ export const projects: readonly Project[] = [
     slug: "keynest",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Keynest",
-    liveUrl: "https://keynest-manager.vercel.app",
+    links: [
+      { href: "https://keynest-manager.vercel.app", labelKey: "liveDemo" },
+    ],
     messageKey: "Projects.items.keynest",
     visualKind: "abstract-vault",
     stackGroups: [
@@ -66,20 +76,20 @@ export const projects: readonly Project[] = [
         scope: "backend",
         items: [
           { label: "Java 21", iconId: "java" },
-          { label: "Spring Boot", iconId: "spring" },
+          { label: "Spring Boot 4", iconId: "spring" },
           { label: "Maven", iconId: "maven" },
         ],
       },
       {
         scope: "frontend",
         items: [
-          { label: "Angular", iconId: "angular" },
+          { label: "Angular 22", iconId: "angular" },
           { label: "Angular Material" },
         ],
       },
       {
         scope: "data",
-        items: [{ label: "PostgreSQL", iconId: "postgresql" }],
+        items: [{ label: "PostgreSQL 16", iconId: "postgresql" }],
       },
       {
         scope: "infra",
@@ -87,7 +97,11 @@ export const projects: readonly Project[] = [
       },
       {
         scope: "crypto",
-        items: [{ label: "Argon2id" }, { label: "AES-256-GCM" }],
+        items: [
+          { label: "Argon2id" },
+          { label: "AES-256-GCM" },
+          { label: "WebAuthn" },
+        ],
       },
     ],
   },
@@ -138,79 +152,88 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    id: "monokit-api",
-    slug: "monokit-api",
-    status: "complete",
-    github: "https://github.com/JordyNicholas/Monokit-API",
-    messageKey: "Projects.items.monokitApi",
-    family: "monokit",
-    visualKind: "abstract-api",
-    stackGroups: [
-      {
-        scope: "backend",
-        items: [
-          { label: "TypeScript", iconId: "typescript" },
-          { label: "Node.js", iconId: "nodejs" },
-          { label: "Fastify", iconId: "fastify" },
-          { label: "Zod" },
-          { label: "Clean Architecture", iconId: "cleanArchitecture" },
-        ],
-      },
-      {
-        scope: "data",
-        items: [
-          { label: "Prisma", iconId: "prisma" },
-          { label: "PostgreSQL", iconId: "postgresql" },
-          { label: "Redis", iconId: "redis" },
-          { label: "BullMQ" },
-        ],
-      },
-      {
-        scope: "infra",
-        items: [
-          { label: "Docker", iconId: "docker" },
-          { label: "OpenAPI", iconId: "openapi" },
-          { label: "OpenTelemetry" },
-        ],
-      },
-      {
-        scope: "testing",
-        items: [{ label: "Vitest", iconId: "vitest" }],
-      },
-    ],
-  },
-  {
-    id: "specwright",
-    slug: "specwright",
+    id: "randi",
+    slug: "randi",
     status: "ongoing",
-    github: "https://github.com/JordyNicholas/Specwright",
-    messageKey: "Projects.items.specwright",
+    github: "https://github.com/JordyNicholas/Randi",
+    messageKey: "Projects.items.randi",
     visualKind: "abstract-cli",
     stackGroups: [
       {
         scope: "backend",
         items: [
-          { label: "Python", iconId: "python" },
-          { label: "FastAPI", iconId: "fastapi" },
-          { label: "Pydantic" },
+          { label: "Python 3.13", iconId: "python" },
+          { label: "Pydantic v2" },
           { label: "uv" },
-          { label: "pytest" },
+        ],
+      },
+      {
+        scope: "testing",
+        items: [
+          { label: "pytest", iconId: "pytest" },
+          { label: "Hypothesis" },
+          { label: "pytest-bdd" },
+        ],
+      },
+      {
+        scope: "tooling",
+        items: [
           { label: "Ruff" },
-          { label: "mypy" },
+          { label: "Pyright" },
+          { label: "SQLite" },
         ],
       },
       {
         scope: "ai",
         items: [
-          { label: "LangGraph", iconId: "langgraph" },
-          { label: "LangChain", iconId: "langchain" },
-          { label: "CrewAI" },
-          { label: "RAG" },
+          { label: "MCP stdio / loopback HTTP" },
+          { label: "DeepEval (optional)" },
         ],
       },
       {
-        scope: "frontend",
-        items: [{ label: "React (roadmap)", iconId: "react" }],
+        scope: "infra",
+        items: [{ label: "GitHub Action" }],
+      },
+    ],
+  },
+  {
+    id: "dupin",
+    slug: "dupin",
+    status: "ongoing",
+    messageKey: "Projects.items.dupin",
+    visualKind: "abstract-docs",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "Python 3.13", iconId: "python" },
+          { label: "FastAPI", iconId: "fastapi" },
+          { label: "Pydantic v2" },
+          { label: "uv" },
+        ],
+      },
+      {
+        scope: "tooling",
+        items: [
+          { label: "pdfplumber" },
+          { label: "pypdfium2" },
+          { label: "Tesseract (por)" },
+        ],
+      },
+      {
+        scope: "ai",
+        items: [
+          { label: "LiteLLM (BYO, optional)" },
+          { label: "MCP stdio" },
+        ],
+      },
+      {
+        scope: "testing",
+        items: [
+          { label: "pytest", iconId: "pytest" },
+          { label: "Pyright" },
+          { label: "Ruff" },
+        ],
       },
     ],
   },
@@ -225,8 +248,8 @@ export const projects: readonly Project[] = [
       {
         scope: "tooling",
         items: [
-          { label: "TypeScript", iconId: "typescript" },
-          { label: "Node.js", iconId: "nodejs" },
+          { label: "TypeScript 5.9", iconId: "typescript" },
+          { label: "Node.js 22", iconId: "nodejs" },
           { label: "Vitest", iconId: "vitest" },
           { label: "Cypress", iconId: "cypress" },
         ],
@@ -234,9 +257,9 @@ export const projects: readonly Project[] = [
       {
         scope: "frontend",
         items: [
-          { label: "React", iconId: "react" },
-          { label: "Vite", iconId: "vite" },
-          { label: "MUI", iconId: "mui" },
+          { label: "React 19", iconId: "react" },
+          { label: "Vite 7", iconId: "vite" },
+          { label: "MUI 9", iconId: "mui" },
         ],
       },
       {
@@ -245,7 +268,94 @@ export const projects: readonly Project[] = [
       },
       {
         scope: "ai",
-        items: [{ label: "Ollama (optional)", iconId: "ollama" }],
+        items: [
+          { label: "MCP stdio" },
+          { label: "Ollama (optional)", iconId: "ollama" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "flux",
+    slug: "flux",
+    status: "ongoing",
+    messageKey: "Projects.items.flux",
+    visualKind: "abstract-field",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "TypeScript", iconId: "typescript" },
+          { label: "Node.js 22", iconId: "nodejs" },
+          { label: "Fastify 5", iconId: "fastify" },
+          { label: "Zod 4", iconId: "zod" },
+        ],
+      },
+      {
+        scope: "frontend",
+        items: [
+          { label: "Next.js 16", iconId: "nextjs" },
+          { label: "React 19", iconId: "react" },
+          { label: "Tailwind CSS 4", iconId: "tailwind" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [
+          { label: "Prisma 7", iconId: "prisma" },
+          { label: "PostgreSQL 15", iconId: "postgresql" },
+        ],
+      },
+      {
+        scope: "infra",
+        items: [{ label: "Docker", iconId: "docker" }],
+      },
+      {
+        scope: "testing",
+        items: [
+          { label: "Vitest", iconId: "vitest" },
+          { label: "Playwright" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "monokit-api",
+    slug: "monokit-api",
+    status: "complete",
+    github: "https://github.com/JordyNicholas/Monokit-API",
+    messageKey: "Projects.items.monokitApi",
+    visualKind: "abstract-api",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "TypeScript 7", iconId: "typescript" },
+          { label: "Node.js 22", iconId: "nodejs" },
+          { label: "Fastify 5", iconId: "fastify" },
+          { label: "Zod 4", iconId: "zod" },
+          { label: "Clean Architecture", iconId: "cleanArchitecture" },
+        ],
+      },
+      {
+        scope: "data",
+        items: [
+          { label: "Prisma 7", iconId: "prisma" },
+          { label: "PostgreSQL 15", iconId: "postgresql" },
+          { label: "Redis 7", iconId: "redis" },
+          { label: "BullMQ" },
+        ],
+      },
+      {
+        scope: "infra",
+        items: [
+          { label: "Docker", iconId: "docker" },
+          { label: "OpenAPI", iconId: "openapi" },
+        ],
+      },
+      {
+        scope: "testing",
+        items: [{ label: "Vitest", iconId: "vitest" }],
       },
     ],
   },
@@ -255,16 +365,14 @@ export const projects: readonly Project[] = [
     status: "complete",
     github: "https://github.com/JordyNicholas/Monokit-Web",
     messageKey: "Projects.items.monokitWeb",
-    family: "monokit",
     visualKind: "abstract-web",
     stackGroups: [
       {
         scope: "frontend",
         items: [
-          { label: "Next.js", iconId: "nextjs" },
+          { label: "Next.js 16", iconId: "nextjs" },
           { label: "React", iconId: "react" },
           { label: "TypeScript", iconId: "typescript" },
-          { label: "Tailwind CSS", iconId: "tailwind" },
         ],
       },
       {
@@ -272,6 +380,40 @@ export const projects: readonly Project[] = [
         items: [
           { label: "openapi-typescript", iconId: "openapi" },
           { label: "Vitest", iconId: "vitest" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "fission",
+    slug: "fission",
+    status: "complete",
+    links: [
+      {
+        href: "https://github.com/fission-systems/Fission",
+        labelKey: "upstream",
+      },
+      {
+        href: "https://github.com/fission-systems/Fission/pull/2469",
+        labelKey: "mergedPr",
+      },
+    ],
+    messageKey: "Projects.items.fission",
+    visualKind: "abstract-cli",
+    stackGroups: [
+      {
+        scope: "backend",
+        items: [
+          { label: "Rust", iconId: "rust" },
+          { label: "windows-sys" },
+        ],
+      },
+      {
+        scope: "tooling",
+        items: [
+          { label: "fission-mcp" },
+          { label: "cargo nextest" },
+          { label: "clippy" },
         ],
       },
     ],

@@ -30,6 +30,14 @@ const motif: Record<
     label: "STUDIO",
     lines: ["profile → CV", "BYO AI", "TipTap", "DOCX / PDF"],
   },
+  "abstract-docs": {
+    label: "DOCS",
+    lines: ["TISS / TUSS", "OCR / native", "ground", "review"],
+  },
+  "abstract-field": {
+    label: "FIELD",
+    lines: ["quote → OS", "Pix", "NFS-e", "tenant"],
+  },
 };
 
 type Props = {
@@ -128,13 +136,19 @@ export function ProjectVisual({ project, featured = false }: Props) {
 
   const fallbackKind: Exclude<ProjectVisualKind, "screenshot"> =
     project.visualKind === "screenshot"
-      ? project.family === "monokit"
-        ? project.id.includes("api")
-          ? "abstract-api"
-          : "abstract-web"
+      ? project.id.includes("api")
+        ? "abstract-api"
         : project.id === "keynest"
           ? "abstract-vault"
-          : "abstract-cli"
+          : project.id === "intro"
+            ? "abstract-studio"
+            : project.id === "dupin"
+              ? "abstract-docs"
+              : project.id === "flux"
+                ? "abstract-field"
+                : project.id.includes("web")
+                  ? "abstract-web"
+                  : "abstract-cli"
       : project.visualKind;
 
   const showShot =
