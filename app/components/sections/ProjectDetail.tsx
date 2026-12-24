@@ -70,6 +70,10 @@ export function ProjectDetail({ project }: { project: Project }) {
       : t.raw(`${itemPath}.bullets`)
   ) as string[];
 
+  const contribution = t.has(`${itemPath}.contribution`)
+    ? (t.raw(`${itemPath}.contribution`) as string[])
+    : [];
+
   const statusDetail = t.has(`${itemPath}.statusDetail`)
     ? t(`${itemPath}.statusDetail`)
     : null;
@@ -120,6 +124,24 @@ export function ProjectDetail({ project }: { project: Project }) {
         <ProjectStatusPill status={project.status} />
       </Stack>
 
+      {project.owner ? (
+        <Typography
+          color="text.secondary"
+          sx={{ mt: -2, fontSize: { xs: "1rem", md: "1.05rem" } }}
+        >
+          {t("createdBy")}{" "}
+          <MuiLink
+            href={project.owner.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            underline="hover"
+            sx={{ fontWeight: 700 }}
+          >
+            {project.owner.name}
+          </MuiLink>
+        </Typography>
+      ) : null}
+
       <Box>
         <SectionHeading>{t("overviewHeading")}</SectionHeading>
         <Typography
@@ -135,7 +157,11 @@ export function ProjectDetail({ project }: { project: Project }) {
       </Box>
 
       <Box>
-        <SectionHeading>{t("featuresHeading")}</SectionHeading>
+        <SectionHeading>
+          {project.kind === "contribution"
+            ? t("whatItDoesHeading")
+            : t("featuresHeading")}
+        </SectionHeading>
         <BulletList items={features} />
       </Box>
 
@@ -164,6 +190,13 @@ export function ProjectDetail({ project }: { project: Project }) {
           ))}
         </Stack>
       </Box>
+
+      {contribution.length > 0 ? (
+        <Box>
+          <SectionHeading>{t("contributionHeading")}</SectionHeading>
+          <BulletList items={contribution} />
+        </Box>
+      ) : null}
 
       {statusDetail ? (
         <Box>

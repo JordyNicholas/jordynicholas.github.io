@@ -16,9 +16,6 @@ export function ProjectStatusPill({ status }: Props) {
     <Box
       component="span"
       sx={(theme) => {
-        const accent = isOngoing
-          ? theme.palette.status.onGoing
-          : theme.palette.status.completed;
         const surface =
           theme.palette.mode === "dark"
             ? isOngoing

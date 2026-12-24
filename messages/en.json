@@ -357,11 +357,15 @@
   },
   "Projects": {
     "title": "Projects",
-    "intro": "Selected work I’m building, already shipped, or contributed to. Click a card if you want the longer story.",
+    "intro": "Work I own, then open-source I contributed to. Click a card if you want the longer story.",
+    "ownedHeading": "Projects I own",
+    "contributionsHeading": "Open source contributions",
     "status": {
       "ongoing": "Ongoing",
-      "complete": "Complete"
+      "complete": "Complete",
+      "merged": "Merged"
     },
+    "createdBy": "Created and owned by",
     "monokitFamily": "Monokit",
     "github": "GitHub",
     "items": {
@@ -487,15 +491,22 @@
       },
       "fission": {
         "name": "Fission",
-        "description": "Fission is someone else’s binary-analysis toolkit—disassemble, decompile, emulate, fuzz, verify—with an MCP server for agents. I don’t own that product. What I contributed is a merged MCP process-supervision fix: on Windows, a tool timeout used to kill only the direct child, so grandchildren could keep running and hold pipes open. Unix already killed the process group.",
+        "description": "Agents and scripts need a binary analyzer they can drive without a desktop GUI. Fission is that toolkit: ELF, PE, and Mach-O in; disassemble, decompile, emulate, fuzz, and verify out. The main interface is fission_cli, with a versioned JSON contract and an MCP server. There is no native GUI by design—Fission Studio runs the same engine in the browser. I did not create this product. My contribution is a merged MCP process-supervision fix.",
         "features": [
-          "Assign each MCP tool child to a Windows Job Object with kill-on-close, terminate the job on timeout, then wait",
+          "Built for agents: --contract v1 --json returns one JSON envelope and a typed exit code; schema and skill ship in the binary; fission_cli mcp is the MCP server for Claude Code, Codex, and other clients",
+          "Checked by execution: verify interprets the decompiled function and runs the original machine code in Fission’s emulator on the same inputs, then reports Equivalent or Diverged",
+          "Own Rust pipeline: Sleigh processor specifications are read as data; everything after the lift is Fission’s code. It never runs Ghidra",
+          "Whole workflow: disassembly, cross-references, call graphs, patching, scripting, emulator sandbox, fuzzer, debugger, and an analysis project with undo and redo",
+          "Runs on Linux, macOS, Windows, Android (Termux), and the browser; output quality is scored in the open on FreshBench"
+        ],
+        "contribution": [
+          "On Windows, an MCP tool timeout used to kill only the direct child, so grandchildren could keep running and hold pipes open. Unix already killed the process group",
+          "Assign each MCP tool child to a Windows Job Object with kill-on-close, terminate the job on timeout, then wait; if create/assign fails, fall back to the previous direct-child kill",
           "Windows grandchild test asserts the grandchild actually died, not just that the call returned on time",
           "Unix reap-after-timeout test: waitpid returns ECHILD after timeout if the child was not waited",
-          "If Job Object create/assign fails, fall back to the previous direct-child kill. Unix behavior otherwise unchanged",
-          "Windows CI now runs clippy and nextest for fission-mcp"
+          "Windows CI now runs clippy and nextest for fission-mcp. Unix behavior is otherwise unchanged"
         ],
-        "statusDetail": "Complete. Merged upstream as fission-systems/Fission pull request 2469 on 18 Dec 2026 (refs issue 1950). Follow-ups such as sharing the Job Object helper live in later upstream issues—not claimed as shipped here."
+        "statusDetail": "Merged upstream as fission-systems/Fission pull request 2469 on 18 Dec 2026 (refs issue 1950). Follow-ups such as sharing the Job Object helper live in later upstream issues—not claimed as shipped here."
       }
     },
     "backToProjects": "Back to projects",
@@ -514,6 +525,8 @@
       "desktop": "Desktop"
     },
     "featuresHeading": "Features",
+    "whatItDoesHeading": "What it does",
+    "contributionHeading": "My contribution",
     "statusHeading": "Status",
     "roadmapHeading": "Roadmap",
     "liveDemo": "Live demo",

@@ -357,11 +357,15 @@
   },
   "Projects": {
     "title": "Projetos",
-    "intro": "Trabalho selecionado que eu tô construindo, já entreguei, ou contribuí. Clica no card se quiser a história mais longa.",
+    "intro": "Trabalho que é meu, depois open source em que eu contribuí. Clica no card se quiser a história mais longa.",
+    "ownedHeading": "Projetos que são meus",
+    "contributionsHeading": "Contribuições open source",
     "status": {
       "ongoing": "Em andamento",
-      "complete": "Concluído"
+      "complete": "Concluído",
+      "merged": "Mergeado"
     },
+    "createdBy": "Criado e de propriedade de",
     "monokitFamily": "Monokit",
     "github": "GitHub",
     "items": {
@@ -487,15 +491,22 @@
       },
       "fission": {
         "name": "Fission",
-        "description": "Fission é toolkit de análise binária de outro time—disassemble, decompile, emulate, fuzz, verify—com servidor MCP pra agente. Eu não sou dono desse produto. O que eu contribuí é um fix mergeado de supervisão de processo no MCP: no Windows, timeout de tool matava só o filho direto, e neto podia continuar vivo e segurar pipe. Unix já matava o process group.",
+        "description": "Agente e script precisam de um analisador de binário que dê pra dirigir sem GUI de desktop. Fission é esse toolkit: ELF, PE e Mach-O entram; disassemble, decompile, emulate, fuzz e verify saem. A interface principal é o fission_cli, com contrato JSON versionado e servidor MCP. Não tem GUI nativa de propósito—o Fission Studio roda o mesmo motor no browser. Eu não criei esse produto. Minha contribuição é um fix mergeado de supervisão de processo no MCP.",
         "features": [
-          "Cada filho de tool MCP entra num Job Object do Windows com kill-on-close; no timeout o job termina e depois dá wait",
+          "Feito pra agente: --contract v1 --json devolve um envelope JSON e um exit code tipado; schema e skill vão no binário; fission_cli mcp é o servidor MCP pra Claude Code, Codex e outros clientes",
+          "Checado por execução: verify interpreta a função decompilada e roda o código de máquina original no emulator do Fission com as mesmas entradas, depois reporta Equivalent ou Diverged",
+          "Pipeline próprio em Rust: as specs Sleigh entram como dado; depois do lift é código do Fission. Não roda o Ghidra",
+          "Fluxo inteiro: disassembly, cross-references, call graphs, patch, script, sandbox do emulator, fuzzer, debugger e projeto de análise com undo e redo",
+          "Roda no Linux, macOS, Windows, Android (Termux) e no browser; qualidade de saída é medida em aberto no FreshBench"
+        ],
+        "contribution": [
+          "No Windows, timeout de tool MCP matava só o filho direto, então neto podia continuar vivo e segurar pipe. Unix já matava o process group",
+          "Cada filho de tool MCP entra num Job Object do Windows com kill-on-close; no timeout o job termina e depois dá wait. Se create/assign falhar, cai no kill antigo só do filho direto",
           "Teste de neto no Windows afirma que o neto morreu de verdade, não só que a chamada voltou no tempo",
           "Teste de reap no Unix: waitpid devolve ECHILD depois do timeout se o filho não foi esperado",
-          "Se create/assign do Job Object falhar, cai no kill antigo só do filho direto. Comportamento Unix no resto fica igual",
-          "CI do Windows agora roda clippy e nextest do fission-mcp"
+          "CI do Windows agora roda clippy e nextest do fission-mcp. Comportamento Unix no resto fica igual"
         ],
-        "statusDetail": "Concluído. Mergeado no upstream como pull request 2469 do fission-systems/Fission em 18 dez 2026 (refs issue 1950). Follow-up tipo extrair o helper de Job Object está em issue posterior—não entra aqui como entregue."
+        "statusDetail": "Mergeado no upstream como pull request 2469 do fission-systems/Fission em 18 dez 2026 (refs issue 1950). Follow-up tipo extrair o helper de Job Object está em issue posterior—não entra aqui como entregue."
       }
     },
     "backToProjects": "Voltar aos projetos",
@@ -514,6 +525,8 @@
       "desktop": "Desktop"
     },
     "featuresHeading": "Funcionalidades",
+    "whatItDoesHeading": "O que faz",
+    "contributionHeading": "Minha contribuição",
     "statusHeading": "Status",
     "roadmapHeading": "Roadmap",
     "liveDemo": "Demo ao vivo",

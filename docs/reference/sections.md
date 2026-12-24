@@ -17,7 +17,7 @@ Desktop app bar highlights About · Projects · Contact; Experience / Education 
 | Experience | `ExperienceSection` | `experience` | Six outlined cards; Description → Bullets from `experience.ts` + messages. |
 | Education | `EducationSection` | `education` | Four entries (PUC, UNISAL, Bayswater, ETEC) with optional focus/highlights. |
 | Skills | `SkillsSection` | `skills` | Five groups with subgroup chip walls from `skills.ts` (v3 inventory). |
-| Projects | `ProjectsSection` | `projects` | Gallery in `projects.ts` order. Detail: Overview → Features → Stack → Status → Roadmap; GitHub omitted when the repo is private. |
+| Projects | `ProjectsSection` | `projects` | Two galleries: projects Jordy owns, then open-source contributions. Owned detail: Overview → Features → Stack → Status → Roadmap. Contribution detail: Overview (with owner credit) → What it does → Stack → My contribution → Status. GitHub omitted when the repo is private. |
 | Personal | `PersonalSection` | `personal` | Hobbies paragraph + Retrogaming / Fighting games / Anime labels. |
 | Contact | `ContactSection` | `contact` | LinkedIn, Email, WhatsApp, GitHub, CV — no Instagram. |
 

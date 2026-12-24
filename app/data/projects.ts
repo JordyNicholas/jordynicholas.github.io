@@ -1,4 +1,11 @@
-export type ProjectStatus = "ongoing" | "complete";
+export type ProjectStatus = "ongoing" | "complete" | "merged";
+
+export type ProjectKind = "owned" | "contribution";
+
+export type ProjectOwner = {
+  name: string;
+  linkedIn: string;
+};
 
 export type ProjectVisualKind =
   | "abstract-api"
@@ -41,11 +48,14 @@ export type Project = {
   id: string;
   /** URL segment under `/[locale]/projects/[slug]`. */
   slug: string;
+  kind: ProjectKind;
   status: ProjectStatus;
   /** Public source URL. Omit for private repos. */
   github?: string;
   /** Extra public links (live demo, upstream, merged PR). */
   links?: readonly ProjectLink[];
+  /** Upstream creator — contributions only. */
+  owner?: ProjectOwner;
   /** Scoped stack from each repo README — no invented tech. */
   stackGroups: readonly StackGroup[];
   visualKind: ProjectVisualKind;
@@ -56,14 +66,15 @@ export type Project = {
 };
 
 /**
- * Showcase order requested for the portfolio page:
- * Keynest → Intro → Randi → Dupin → TokenForge → Flux →
- * Monokit API → Monokit Web → Fission contribution.
+ * Showcase order: owned work first, then open-source contributions.
+ * Owned: Keynest → Intro → Randi → Dupin → TokenForge → Flux →
+ * Monokit API → Monokit Web. Contribution: Fission.
  */
 export const projects: readonly Project[] = [
   {
     id: "keynest",
     slug: "keynest",
+    kind: "owned",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Keynest",
     links: [
@@ -108,6 +119,7 @@ export const projects: readonly Project[] = [
   {
     id: "intro",
     slug: "intro",
+    kind: "owned",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Intro",
     messageKey: "Projects.items.intro",
@@ -154,6 +166,7 @@ export const projects: readonly Project[] = [
   {
     id: "randi",
     slug: "randi",
+    kind: "owned",
     status: "ongoing",
     github: "https://github.com/JordyNicholas/Randi",
     messageKey: "Projects.items.randi",
@@ -199,6 +212,7 @@ export const projects: readonly Project[] = [
   {
     id: "dupin",
     slug: "dupin",
+    kind: "owned",
     status: "ongoing",
     messageKey: "Projects.items.dupin",
     visualKind: "abstract-docs",
@@ -240,6 +254,7 @@ export const projects: readonly Project[] = [
   {
     id: "tokenforge",
     slug: "tokenforge",
+    kind: "owned",
     status: "complete",
     github: "https://github.com/JordyNicholas/TokenForge",
     messageKey: "Projects.items.tokenforge",
@@ -278,6 +293,7 @@ export const projects: readonly Project[] = [
   {
     id: "flux",
     slug: "flux",
+    kind: "owned",
     status: "ongoing",
     messageKey: "Projects.items.flux",
     visualKind: "abstract-field",
@@ -322,6 +338,7 @@ export const projects: readonly Project[] = [
   {
     id: "monokit-api",
     slug: "monokit-api",
+    kind: "owned",
     status: "complete",
     github: "https://github.com/JordyNicholas/Monokit-API",
     messageKey: "Projects.items.monokitApi",
@@ -362,6 +379,7 @@ export const projects: readonly Project[] = [
   {
     id: "monokit-web",
     slug: "monokit-web",
+    kind: "owned",
     status: "complete",
     github: "https://github.com/JordyNicholas/Monokit-Web",
     messageKey: "Projects.items.monokitWeb",
@@ -387,7 +405,12 @@ export const projects: readonly Project[] = [
   {
     id: "fission",
     slug: "fission",
-    status: "complete",
+    kind: "contribution",
+    status: "merged",
+    owner: {
+      name: "Sung Joo Kim",
+      linkedIn: "https://www.linkedin.com/in/sjkim1127/",
+    },
     links: [
       {
         href: "https://github.com/fission-systems/Fission",
@@ -403,18 +426,18 @@ export const projects: readonly Project[] = [
     stackGroups: [
       {
         scope: "backend",
-        items: [
-          { label: "Rust", iconId: "rust" },
-          { label: "windows-sys" },
-        ],
+        items: [{ label: "Rust", iconId: "rust" }],
       },
       {
         scope: "tooling",
         items: [
-          { label: "fission-mcp" },
-          { label: "cargo nextest" },
-          { label: "clippy" },
+          { label: "fission_cli" },
+          { label: "JSON contract" },
         ],
+      },
+      {
+        scope: "ai",
+        items: [{ label: "MCP server" }],
       },
     ],
   },
@@ -424,6 +447,14 @@ export type ProjectId = (typeof projects)[number]["id"];
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function ownedProjects(): readonly Project[] {
+  return projects.filter((project) => project.kind === "owned");
+}
+
+export function contributionProjects(): readonly Project[] {
+  return projects.filter((project) => project.kind === "contribution");
 }
 
 /** Flat labels for any caller that still wants a simple list. */
