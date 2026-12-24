@@ -51,18 +51,21 @@ Link rows in `data/` to message keys by **`id`**.
 ### Project type
 
 ```ts
-export type ProjectStatus = "ongoing" | "complete";
+export type ProjectStatus = "ongoing" | "complete" | "merged";
+export type ProjectKind = "owned" | "contribution";
 
 export type Project = {
   id: string;
+  kind: ProjectKind;
   status: ProjectStatus; // set in data; do not infer from GitHub
   github?: string; // omit for private repos
   links?: { href: string; labelKey: string }[];
+  owner?: { name: string; linkedIn: string }; // contributions only
   stackGroups: StackGroup[];
 };
 ```
 
-Gallery order lives in `projects.ts`. Private repos keep a detail page and omit the GitHub link.
+Gallery order lives in `projects.ts`: owned work first, then contributions. Private repos keep a detail page and omit the GitHub link. Contribution pages credit the upstream owner and keep Jordy’s work in a separate “My contribution” section.
 
 ### Site links
 
