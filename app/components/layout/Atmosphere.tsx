@@ -17,7 +17,8 @@ export function Atmosphere() {
         zIndex: 0,
         pointerEvents: "none",
         overflow: "hidden",
-        background:
+        bgcolor: "background.default",
+        backgroundImage:
           theme.palette.mode === "dark"
             ? `radial-gradient(55% 45% at 12% 8%, ${theme.palette.primary.main}28 0%, transparent 55%),
                radial-gradient(45% 40% at 88% 75%, ${theme.palette.primary.main}14 0%, transparent 50%),

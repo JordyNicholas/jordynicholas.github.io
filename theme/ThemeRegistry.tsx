@@ -11,7 +11,7 @@ function ThemedApp({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
+      <CssBaseline enableColorScheme />
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
   );

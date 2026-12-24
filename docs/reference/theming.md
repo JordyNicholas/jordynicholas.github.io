@@ -46,6 +46,7 @@ Palette custom keys (see `theme/utils/theme.d.ts`): `status.onGoing`, `status.co
 - First visit (no stored value): **dark**
 - Stored value: `light` or `dark` under `portfolio-color-mode`
 - First client paint may briefly show dark before hydration applies a stored light preference (acceptable FOUC)
+- Toggle writes `color-scheme` plus `html`/`body` background and text color so the canvas follows the in-app theme even when the OS prefers dark. `Atmosphere` paints `background.default` under the grain, not only translucent radials.
 
 ## Related
 
