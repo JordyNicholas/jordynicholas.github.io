@@ -13,12 +13,14 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import { useLocale, useTranslations } from "next-intl";
 import { navItems } from "@/app/data/nav";
+import { projects } from "@/app/data/projects";
 import { cvPathForLocale, type SiteLocale } from "@/app/data/site";
 import { Link } from "@/i18n/navigation";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const t = useTranslations("Nav");
+  const tProjects = useTranslations("Projects");
   const locale = useLocale() as SiteLocale;
   const cvHref = cvPathForLocale(locale === "pt" ? "pt" : "en");
 
@@ -40,15 +42,35 @@ export function MobileNav() {
           aria-label={t("primaryNav")}
         >
           {navItems.map((item) => (
-            <ListItemButton
-              key={item.id}
-              component={Link}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              sx={{ minHeight: 48 }}
-            >
-              <ListItemText primary={t(item.id)} />
-            </ListItemButton>
+            <Box key={item.id}>
+              <ListItemButton
+                component={Link}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                sx={{ minHeight: 48 }}
+              >
+                <ListItemText primary={t(item.id)} />
+              </ListItemButton>
+              {item.id === "projects"
+                ? projects.map((project) => {
+                    const itemPath = project.messageKey.replace(/^Projects\./, "");
+                    return (
+                      <ListItemButton
+                        key={project.id}
+                        component={Link}
+                        href={`/projects/${project.slug}`}
+                        onClick={() => setOpen(false)}
+                        sx={{ minHeight: 44, pl: 4 }}
+                      >
+                        <ListItemText
+                          primary={tProjects(`${itemPath}.name`)}
+                          slotProps={{ primary: { variant: "body2" } }}
+                        />
+                      </ListItemButton>
+                    );
+                  })
+                : null}
+            </Box>
           ))}
           <Divider sx={{ my: 1 }} />
           <ListItemButton
